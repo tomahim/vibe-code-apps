@@ -1,7 +1,8 @@
 # Cultive production project: the public pre-release website and the temporary
 # signup API, in their own Railway project (cultive-app), environment
-# "production". Both services run always-on (serverless = false): production
-# must never sleep. There is deliberately no database here.
+# "production". The website runs always-on (serverless = false). The signup
+# API currently has serverless enabled in Railway and Terraform mirrors the
+# live setting. There is deliberately no database here.
 #
 # Deploys do not come from Terraform. Pushing a release-X.Y.Z tag runs a
 # workflow that uploads the website and the API to these services by name.
@@ -42,7 +43,11 @@ resource "railway_service" "cultive_production_signup_api" {
   healthcheck_path           = "/health/"
   restart_policy_type        = "ALWAYS"
   restart_policy_max_retries = null
-  serverless                 = false
+  serverless                 = true
+  source_repo                = "tomahim/cultive"
+  source_repo_branch         = "main"
+  root_directory             = "/signup-api"
+  watch_patterns             = ["/signup-api/**"]
 }
 
 resource "railway_service" "cultive_production_ui" {
