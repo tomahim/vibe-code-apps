@@ -217,6 +217,7 @@
   .sheet{max-width:820px; margin:0 auto}
   .sheet h1{
     font-size:clamp(1.7rem,4vw,2.6rem); line-height:1.1; margin:0 0 10px; letter-spacing:-.02em; font-weight:600;
+    text-wrap:balance;
   }
   .sheet .lede{color:var(--ink-dim); font-size:.98rem; line-height:1.65; margin:0 0 34px; max-width:62ch}
   .sheet h2{
@@ -312,12 +313,15 @@
 <section id="recipe" role="dialog" aria-modal="true" aria-labelledby="recipeTitle">
   <button class="act close-recipe" id="closeRecipe" type="button">Close</button>
   <div class="sheet">
-    <h1 id="recipeTitle">The rules behind a boulder</h1>
+    <h1 id="recipeTitle">The rules behind every rock and tree</h1>
     <p class="lede">
-      A rock here is not a model. It is a recipe: a handful of steps, each with a range of numbers,
-      and a seed that picks one value in each range. Change the seed and you get a different boulder
-      of the same kind. Change the ranges and you get a different kind of rock.
+      Nothing here is a model. A stone and a tree are both recipes: a handful of steps, each with a
+      range of numbers, and a seed that picks one value in each range. Change the seed and you get a
+      different boulder or tree of the same kind. Change the ranges and you get a different kind.
+      Five stones and four trees are written this way, and they all follow the same two patterns.
     </p>
+
+    <h2>Stones</h2>
 
     <h2>Alpine granite boulder</h2>
     <p>
@@ -361,11 +365,51 @@ for (const cut of cuts) {
       Speckles, veins, strata and moss are all functions of position, not textures.
     </p>
 
+    <h2>Trees</h2>
+    <p>
+      A tree starts as one trunk and grows outward in levels. Every level repeats the same three
+      steps, which is why a seed is enough to make a whole plant:
+    </p>
+    <ol>
+      <li>Grow a trunk of height <code>1.6–4.6</code> with a base radius of <code>0.06–0.30</code>, tapering to <code>0.30–0.95</code> of that at the top.</li>
+      <li>At each level, split into <code>2–8</code> branches, each one <code>45–85%</code> the length of the branch it grew from, thrown out at an angle of <code>0.35–1.35</code> rad.</li>
+      <li>Repeat for <code>2–4</code> levels. Branch radius shrinks with length, so the limbs stay in proportion.</li>
+      <li>Hang leaves only at the tips of the last level, sized <code>0.07–0.34</code>, in a count set by leaf density.</li>
+    </ol>
+    <p>
+      Colour is a function of the same numbers: bark darkens toward the base, moss climbs higher on
+      the wet side, and an autumn value turns a share of the leaves yellow. Nothing is textured.
+    </p>
+    <p>
+      Placement, in the slope view: trees take the flatter shelves and the foot of the slope rather
+      than the steep faces, they avoid each other by a minimum spacing, and each one is sunk a little
+      into the ground so the trunk meets the terrain instead of standing on it.
+    </p>
+
+    <h2>What changes with the tree type</h2>
+    <dl class="kv">
+      <dt>Oak</dt><dd>height 2.4 · 4 branches/level · wide angle 0.72 · big leaves at the tips</dd>
+      <dt>Spruce</dt><dd>height 3.6 · 6 branches/level · narrow 1.18 · small dense foliage, conifer</dd>
+      <dt>Birch</dt><dd>height 3.2 · 3 branches/level · slender 0.52 · small pale-bark leaves</dd>
+      <dt>Willow</dt><dd>height 2.2 · 4 branches/level · drooping 1.02 · heavy moss</dd>
+    </dl>
+
+    <h2>How the slope puts it together</h2>
+    <p>
+      Slope mode is a stack of layers: one per stone type and one per tree type, each with a switch
+      and a density slider. The placement rules run once per layer against the same terrain, and one
+      master seed feeds every layer, so the same number rebuilds the same scene stone for stone and
+      tree for tree. Density sets how many attempts a layer makes; the rules decide which attempts
+      survive, so a steeper slope keeps its stones at the bottom rather than spreading them evenly.
+    </p>
+
     <h2>What this does not do</h2>
     <p>
-      No erosion simulation, no fracture physics, and no level of detail for a whole landscape. Each
-      rock is generated once and drawn from the same code path, so the slope view reuses three rock
-      variants at different scales rather than generating a hundred unique stones.
+      No erosion simulation, no fracture physics, no growth simulation for the trees, and no level of
+      detail for a whole landscape. Each stone and tree is generated once and drawn from the same code
+      path, so the slope reuses a handful of variants at different scales rather than generating a
+      hundred unique objects. The spruce also reuses the broadleaf leaf shape, so it reads by trunk and
+      silhouette rather than by needles.
     </p>
   </div>
 </section>
