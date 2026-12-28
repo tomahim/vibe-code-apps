@@ -2122,7 +2122,21 @@ function render(now) {
   app.cam.dist += (app.cam.distGoal - app.cam.dist) * 0.12;
   for (let i = 0; i < 3; i++) app.cam.target[i] += (app.cam.targetGoal[i] - app.cam.target[i]) * 0.12;
 
-  const w = canvas.width, h = canvas.height;
+  // Safety net: if the drawing buffer ever drifts from the CSS box (a panel
+  // transition, an iframe resize), fix it instead of rendering a squashed view.
+  if (app.frameNo === undefined) app.frameNo = 0;
+  if ((app.frameNo++ % 10) === 0) {
+    const dprNow = Math.min(window.devicePixelRatio || 1, 2);
+    const wantW = Math.floor((canvas.clientWidth || window.innerWidth) * dprNow);
+    const wantH = Math.floor((canvas.clientHeight || window.innerHeight) * dprNow);
+    if (Math.abs(canvas.width - wantW) > 1 || Math.abs(canvas.height - wantH) > 1) resize();
+  }
+
+  const w = canvas.width;
+  const cssH = canvas.clientHeight || window.innerHeight;
+  const dprUsed = w / Math.max(1, canvas.clientWidth || window.innerWidth);
+  const bandCss = app.bandH ? Math.min(cssH, app.bandH) : cssH;
+  const h = Math.max(64, Math.round(bandCss * dprUsed));
   const aspect = w / Math.max(1, h);
   const proj = M4.perspective((38 * Math.PI) / 180, aspect, 0.05, 220);
 
@@ -2131,7 +2145,7 @@ function render(now) {
   // With the rules panel open on a phone the 3D view is a short wide band, so
   // the same camera distance would leave the subject small in a lot of empty
   // ground. Pull in and look down a little instead, so it keeps its size.
-  const compact = app.compact ? (app.tab === 'slope' ? 0.88 : app.tab === 'trees' ? 1.16 : 0.7) : 1;
+  const compact = app.compact ? (app.tab === 'slope' ? 1.4 : app.tab === 'trees' ? 1.05 : 0.9) : 1;
   const phi = Math.min(0.95, app.cam.phi + (app.compact ? 0.12 : 0));
   const theta = app.cam.theta;
   const dist = app.cam.dist * fit * compact;
@@ -2146,7 +2160,7 @@ function render(now) {
   app.proj = proj;
   app.view = view;
 
-  gl.viewport(0, 0, w, h);
+  gl.viewport(0, canvas.height - h, w, h);
   gl.clearColor(0.03, 0.034, 0.04, 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
@@ -2685,14 +2699,30 @@ function updateStats() {
 function layoutViewport() {
   const isMobile = window.matchMedia('(max-width: 900px)').matches;
   const open = els.panel.classList.contains('open');
+  // The canvas stays full-screen (the stylesheet pins it with inset:0 and height:100%),
+  // so instead of resizing it we tell the renderer to draw into the band above the
+  // panel. Resizing the element used to leave the drawing buffer at full height,
+  // which showed up as a squashed scene.
+  app.bandH = 0;
   if (isMobile && open) {
     const h = els.panel.getBoundingClientRect().height;
-    canvas.style.height = Math.max(180, Math.round(window.innerHeight - h - 6)) + 'px';
-  } else {
-    canvas.style.height = '';
+    app.bandH = Math.max(180, Math.round(window.innerHeight - h - 6));
   }
   app.compact = isMobile && open;
   resize();
+}
+
+/* The canvas CSS height animates when the panel opens, and a phone can change
+   the iframe height without a window resize. Watch the element itself so the
+   drawing buffer always matches the box it is displayed in; a mismatch shows
+   up as a vertically squashed scene. */
+function watchSize() {
+  if (typeof ResizeObserver === 'undefined') return;
+  const ro = new ResizeObserver(() => { resize(); });
+  ro.observe(canvas);
+  const panelRO = new ResizeObserver(() => { layoutViewport(); });
+  panelRO.observe(els.panel);
+  canvas.addEventListener('transitionend', () => resize());
 }
 
 function setPanelOpen(open) {
@@ -2852,6 +2882,7 @@ function bindUI() {
   });
 
   window.addEventListener('resize', () => { layoutViewport(); });
+  watchSize();
   window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 }
 
