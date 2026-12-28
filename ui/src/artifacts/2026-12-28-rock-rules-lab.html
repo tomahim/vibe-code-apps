@@ -2126,11 +2126,15 @@ function render(now) {
   const aspect = w / Math.max(1, h);
   const proj = M4.perspective((38 * Math.PI) / 180, aspect, 0.05, 220);
 
-  const phi = app.cam.phi;
-  const theta = app.cam.theta;
   // portrait screens get a wider view so the stone still fits
   const fit = aspect < 1 ? Math.pow(1 / aspect, 0.62) : 1;
-  const dist = app.cam.dist * fit;
+  // With the rules panel open on a phone the 3D view is a short wide band, so
+  // the same camera distance would leave the subject small in a lot of empty
+  // ground. Pull in and look down a little instead, so it keeps its size.
+  const compact = app.compact ? (app.tab === 'slope' ? 0.88 : app.tab === 'trees' ? 1.16 : 0.7) : 1;
+  const phi = Math.min(0.95, app.cam.phi + (app.compact ? 0.12 : 0));
+  const theta = app.cam.theta;
+  const dist = app.cam.dist * fit * compact;
   const eye = [
     app.cam.target[0] + dist * Math.cos(phi) * Math.sin(theta),
     app.cam.target[1] + dist * Math.sin(phi),
@@ -2687,6 +2691,7 @@ function layoutViewport() {
   } else {
     canvas.style.height = '';
   }
+  app.compact = isMobile && open;
   resize();
 }
 
@@ -2871,7 +2876,7 @@ function boot() {
   if (app.kind === 'tree') setTab('trees');
   else if (view === 'slope') setTab('slope');
   else if (view === 'recipe') setTab('recipe');
-  else if (view === 'panel' || typeId === 'panel') setPanelOpen(true);
+  if (view === 'panel' || typeId === 'panel') setPanelOpen(true);
   requestAnimationFrame((t) => {
     app.lastFrame = t;
     render(t);
