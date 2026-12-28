@@ -275,6 +275,7 @@
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" id="tab-boulder" aria-selected="true" aria-controls="gl">Boulder</button>
     <button role="tab" id="tab-slope" aria-selected="false" aria-controls="gl">Slope</button>
+    <button role="tab" id="tab-trees" aria-selected="false" aria-controls="gl">Trees</button>
     <button role="tab" id="tab-recipe" aria-selected="false">Recipe</button>
   </nav>
 </header>
@@ -282,7 +283,7 @@
 <aside id="panel" aria-label="Rule parameters">
   <div class="panel-head">
     <button class="panel-close" id="panelClose" type="button" aria-label="Close the rules panel">×</button>
-    <p class="eyebrow">Rock type</p>
+    <p class="eyebrow" id="typeEyebrow">Rock type</p>
     <div class="select-wrap">
       <select id="rockType" aria-label="Rock type"></select>
     </div>
@@ -1165,6 +1166,379 @@ function program(gl, vs, fs) {
 }
 
 
+/* ================= trees ================= */
+
+const TREE_PARAMS = [
+  { key: 'height', label: 'Trunk height', step: 0.1 },
+  { key: 'radius', label: 'Trunk radius', step: 0.01 },
+  { key: 'taper', label: 'Taper', step: 0.01 },
+  { key: 'levels', label: 'Branch levels', step: 1, int: true },
+  { key: 'branches', label: 'Branches per node', step: 1, int: true },
+  { key: 'angle', label: 'Branch angle', step: 0.01 },
+  { key: 'lengthRatio', label: 'Branch length', step: 0.01 },
+  { key: 'leafSize', label: 'Leaf size', step: 0.005 },
+  { key: 'leafDensity', label: 'Leaf density', step: 0.01 },
+  { key: 'autumn', label: 'Autumn', step: 0.01 },
+  { key: 'moss', label: 'Moss on bark', step: 0.01 },
+];
+
+const TREE_PRESETS = [
+  {
+    id: 'oak',
+    name: 'Oak',
+    note: 'A short thick trunk that splits low, four branches per node, wide angles. Leaves only at the tips of the last level.',
+    conifer: 0,
+    values: { height: 2.4, radius: 0.20, taper: 0.55, levels: 3, branches: 4, angle: 0.72, lengthRatio: 0.66, leafSize: 0.24, leafDensity: 0.75, autumn: 0.12, moss: 0.45 },
+    ranges: { height: [1.8, 3.4], radius: [0.12, 0.30], taper: [0.35, 0.75], levels: [2, 4], branches: [3, 5], angle: [0.45, 1.05], lengthRatio: [0.55, 0.78], leafSize: [0.16, 0.34], leafDensity: [0.4, 1.0], autumn: [0, 0.35], moss: [0.15, 0.75] },
+  },
+  {
+    id: 'spruce',
+    name: 'Spruce',
+    note: 'A tall straight trunk with whorls of short branches that get shorter toward the top, and dense foliage packed along them.',
+    conifer: 1,
+    values: { height: 3.6, radius: 0.13, taper: 0.86, levels: 3, branches: 6, angle: 1.18, lengthRatio: 0.58, leafSize: 0.11, leafDensity: 0.95, autumn: 0.02, moss: 0.25 },
+    ranges: { height: [2.6, 4.6], radius: [0.08, 0.18], taper: [0.7, 0.95], levels: [2, 4], branches: [5, 8], angle: [0.9, 1.35], lengthRatio: [0.45, 0.7], leafSize: [0.07, 0.16], leafDensity: [0.6, 1.2], autumn: [0, 0.1], moss: [0.1, 0.5] },
+  },
+  {
+    id: 'birch',
+    name: 'Birch',
+    note: 'Slender and tall, few branches, small leaves. Pale bark with dark flecks.',
+    conifer: 0,
+    values: { height: 3.2, radius: 0.10, taper: 0.62, levels: 3, branches: 3, angle: 0.52, lengthRatio: 0.7, leafSize: 0.15, leafDensity: 0.8, autumn: 0.35, moss: 0.2 },
+    ranges: { height: [2.4, 4.2], radius: [0.06, 0.15], taper: [0.45, 0.78], levels: [2, 3], branches: [2, 4], angle: [0.35, 0.75], lengthRatio: [0.6, 0.82], leafSize: [0.10, 0.22], leafDensity: [0.5, 1.0], autumn: [0.1, 0.6], moss: [0.05, 0.4] },
+  },
+  {
+    id: 'willow',
+    name: 'Willow',
+    note: 'A leaning trunk, low branches that sweep down, long narrow leaves and a lot of moss.',
+    conifer: 0,
+    values: { height: 2.2, radius: 0.18, taper: 0.48, levels: 3, branches: 4, angle: 1.02, lengthRatio: 0.74, leafSize: 0.20, leafDensity: 0.9, autumn: 0.18, moss: 0.7 },
+    ranges: { height: [1.6, 2.9], radius: [0.12, 0.26], taper: [0.3, 0.62], levels: [2, 4], branches: [3, 5], angle: [0.8, 1.25], lengthRatio: [0.65, 0.85], leafSize: [0.14, 0.28], leafDensity: [0.6, 1.1], autumn: [0.05, 0.4], moss: [0.4, 0.95] },
+  },
+];
+
+function treePreset() {
+  return TREE_PRESETS.find((p) => p.id === app.treePresetId) || TREE_PRESETS[0];
+}
+
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+function buildTree(P, V, seed) {
+  const rnd = mulberry32(((seed * 2246822519) ^ 0x27d4eb2f) >>> 0);
+  const noise = makeNoise(seed >>> 0);
+  const SIDES = 7;
+  const pos = [], nrm = [], kind = [], uv = [], tint = [];
+  const idx = [];
+
+  const pushVert = (p, n, k, u, v, t) => {
+    pos.push(p[0], p[1], p[2]);
+    nrm.push(n[0], n[1], n[2]);
+    kind.push(k); uv.push(u, v); tint.push(t);
+    return pos.length / 3 - 1;
+  };
+
+  function tube(p0, p1, r0, r1, t0, t1) {
+    const dir = normalize3([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
+    const helper = Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const ax = normalize3(cross3(helper, dir));
+    const bx = cross3(dir, ax);
+    const start = pos.length / 3;
+    for (let ring = 0; ring < 2; ring++) {
+      const c = ring === 0 ? p0 : p1;
+      const r = ring === 0 ? r0 : r1;
+      const t = ring === 0 ? t0 : t1;
+      for (let i = 0; i < SIDES; i++) {
+        const ang = (i / SIDES) * TAU;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const nx = ax[0] * ca + bx[0] * sa;
+        const ny = ax[1] * ca + bx[1] * sa;
+        const nz = ax[2] * ca + bx[2] * sa;
+        pushVert(
+          [c[0] + nx * r, c[1] + ny * r, c[2] + nz * r],
+          normalize3([nx, ny, nz]), 0, i / SIDES, t, 0
+        );
+      }
+    }
+    for (let i = 0; i < SIDES; i++) {
+      const a = start + i;
+      const b = start + ((i + 1) % SIDES);
+      const c = start + SIDES + i;
+      const d = start + SIDES + ((i + 1) % SIDES);
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+
+  function leaf(cx, cy, cz, size, droop) {
+    const a1 = rnd() * TAU;
+    const tilt = (rnd() - 0.5) * 1.4 + droop;
+    const ux = Math.cos(a1), uz = Math.sin(a1);
+    const tx = normalize3([ux, tilt * 0.6, uz]);
+    const bx = normalize3(cross3(tx, [0, 1, 0.001]));
+    const nx = cross3(tx, bx);
+    const t = rnd();
+    const start = pos.length / 3;
+    const corners = [[-1, 0], [1, 0], [1, 1], [-1, 1]];
+    const uvs = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (let k = 0; k < 4; k++) {
+      const u = corners[k][0], v = corners[k][1];
+      const px = cx + tx[0] * u * size + bx[0] * v * size;
+      const py = cy + tx[1] * u * size + bx[1] * v * size;
+      const pz = cz + tx[2] * u * size + bx[2] * v * size;
+      pushVert([px, py, pz], normalize3([nx[0], nx[1] + 0.35, nx[2]]), 1, uvs[k][0], uvs[k][1], t);
+    }
+    idx.push(start, start + 1, start + 2, start, start + 2, start + 3);
+  }
+
+  function grow(p, dir, len, rad, depth) {
+    const segs = depth === 0 ? 5 : 2;
+    let cur = p;
+    let d = normalize3(dir);
+    for (let s = 0; s < segs; s++) {
+      const wob = noise(cur[0] * 1.6 + depth * 3.1, cur[1] * 1.2, cur[2] * 1.6) * 0.42;
+      d = normalize3([d[0] + wob * 0.35, d[1] * (1 - 0.02 * s), d[2] + wob * 0.35]);
+      const next = [cur[0] + d[0] * (len / segs), cur[1] + d[1] * (len / segs), cur[2] + d[2] * (len / segs)];
+      const t0 = s / segs, t1 = (s + 1) / segs;
+      tube(cur, next, rad * (1 - t0 * V.taper), rad * (1 - t1 * V.taper), t0, t1);
+      // a conifer keeps its branches along the trunk, in whorls
+      if (P.conifer && depth === 0 && s > 0) {
+        const frac = (s + 1) / segs;
+        const n = Math.round(V.branches);
+        for (let i = 0; i < n; i++) {
+          const ang = (i / n) * TAU + frac * 2.1 + rnd() * 0.3;
+          const tilt = V.angle * (0.85 + rnd() * 0.3);
+          const side = normalize3(cross3(d, [Math.cos(ang), 0, Math.sin(ang)]));
+          const childDir = normalize3([
+            side[0] * Math.sin(tilt) + d[0] * Math.cos(tilt),
+            d[1] * Math.cos(tilt) - 0.22,
+            side[2] * Math.sin(tilt) + d[2] * Math.cos(tilt),
+          ]);
+          const scale = 0.30 + 0.70 * (1 - frac);
+          grow(next, childDir, len * V.lengthRatio * scale * 0.95, rad * 0.42, 1);
+        }
+      }
+      cur = next;
+    }
+    const levels = Math.round(V.levels);
+    if (depth < levels) {
+      if (P.conifer && depth === 0) return;
+      const n = Math.round(V.branches) + (rnd() > 0.6 ? 1 : 0);
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * TAU + rnd() * 0.7;
+        const tilt = V.angle * (0.75 + rnd() * 0.5);
+        const side = normalize3(cross3(d, [Math.cos(ang), 0, Math.sin(ang)]));
+        const childDir = normalize3([
+          d[0] * Math.cos(tilt) + side[0] * Math.sin(tilt),
+          d[1] * Math.cos(tilt) + side[1] * Math.sin(tilt) + (P.conifer ? -0.06 : 0.10),
+          d[2] * Math.cos(tilt) + side[2] * Math.sin(tilt),
+        ]);
+        const shrink = P.conifer ? 1 - 0.16 * depth : 1;
+        grow(cur, childDir, len * V.lengthRatio * (0.82 + rnd() * 0.3) * shrink, rad * 0.60, depth + 1);
+      }
+      if (depth > 0 && !P.conifer && rnd() > 0.7) {
+        leaf(cur[0], cur[1], cur[2], V.leafSize * 0.8, 0);
+      }
+    } else {
+      const count = Math.max(2, Math.round(V.leafDensity * (P.conifer ? 8 : 16)));
+      for (let i = 0; i < count; i++) {
+        const jx = (rnd() - 0.5) * len * 0.55;
+        const jy = (rnd() - 0.5) * len * 0.45;
+        const jz = (rnd() - 0.5) * len * 0.55;
+        leaf(cur[0] + jx, cur[1] + jy, cur[2] + jz, V.leafSize * (0.6 + rnd() * 0.6), P.conifer ? -0.9 : -0.2);
+      }
+    }
+  }
+
+  const lean = (rnd() - 0.5) * 0.22;
+  grow([0, 0, 0], [lean, 1, (rnd() - 0.5) * 0.12], V.height, V.radius, 0);
+
+  let minY = Infinity, maxY = -Infinity, maxR = 0;
+  for (let i = 0; i < pos.length; i += 3) {
+    if (pos[i + 1] < minY) minY = pos[i + 1];
+    if (pos[i + 1] > maxY) maxY = pos[i + 1];
+    const r = Math.hypot(pos[i], pos[i + 2]);
+    if (r > maxR) maxR = r;
+  }
+
+  return {
+    pos: new Float32Array(pos),
+    nrm: new Float32Array(nrm),
+    kind: new Float32Array(kind),
+    uv: new Float32Array(uv),
+    tint: new Float32Array(tint),
+    idx: new Uint32Array(idx),
+    faceCount: idx.length / 3,
+    vertexCount: pos.length / 3,
+    height: maxY - minY,
+    minY, maxY,
+    radius: maxR,
+  };
+}
+
+const TREE_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec3 aNrm;
+layout(location = 2) in float aKind;
+layout(location = 3) in vec2 aUv;
+layout(location = 4) in float aTint;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform mat4 uModel;
+out vec3 vPos;
+out vec3 vNrm;
+out float vKind;
+out vec2 vUv;
+out float vTint;
+void main(){
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vPos = wp.xyz;
+  vNrm = normalize(mat3(uModel) * aNrm);
+  vKind = aKind;
+  vUv = aUv;
+  vTint = aTint;
+  gl_Position = uProj * uView * wp;
+}`;
+
+const TREE_FS = `#version 300 es
+precision highp float;
+in vec3 vPos;
+in vec3 vNrm;
+in float vKind;
+in vec2 vUv;
+in float vTint;
+uniform vec3 uCam;
+uniform vec3 uSun;
+uniform vec3 uSunCol;
+uniform vec3 uSkyCol;
+uniform vec3 uGroundCol;
+uniform vec3 uFogCol;
+uniform float uFogNear;
+uniform float uFogFar;
+uniform float uAutumn;
+uniform float uMoss;
+out vec4 frag;
+${NOISE_GLSL}
+
+void main(){
+  vec3 N = normalize(vNrm);
+  vec3 p = vPos;
+  vec3 albedo;
+  float gloss = 0.2;
+
+  if (vKind < 0.5) {
+    // bark: vertical plates and fissures
+    float vertical = vnoise(vec3(p.x * 26.0, p.y * 3.0, p.z * 26.0));
+    float plates = vnoise(vec3(p.x * 9.0, p.y * 1.2, p.z * 9.0));
+    albedo = mix(vec3(0.068, 0.050, 0.035), vec3(0.175, 0.138, 0.098), plates);
+    albedo *= 0.72 + 0.5 * vertical;
+    albedo = mix(albedo, vec3(0.045, 0.036, 0.028), smoothstep(0.62, 0.9, 1.0 - vertical) * 0.6);
+    // moss on the lower bark
+    float low = 1.0 - clamp(p.y / 1.4, 0.0, 1.0);
+    float mossPatch = smoothstep(0.35, 0.75, fbm3(p * 3.2 + 4.0));
+    albedo = mix(albedo, vec3(0.085, 0.125, 0.055), low * mossPatch * uMoss * 0.9);
+    gloss = 0.16;
+  } else {
+    // leaf: rounded blade with a midrib, tinted per leaf
+    vec2 q = vUv * 2.0 - 1.0;
+    float blade = length(vec2(q.x, q.y * 0.72));
+    if (blade > 0.98) discard;
+    float mid = smoothstep(0.10, 0.0, abs(q.x)) * 0.5;
+    vec3 summer = mix(vec3(0.075, 0.165, 0.055), vec3(0.155, 0.255, 0.080), vTint);
+    vec3 autumn = mix(vec3(0.330, 0.140, 0.035), vec3(0.400, 0.255, 0.055), vTint);
+    albedo = mix(summer, autumn, clamp(uAutumn * (0.6 + 0.8 * vTint), 0.0, 1.0));
+    albedo *= 0.82 + 0.3 * blade;
+    albedo *= 1.0 - mid * 0.35;
+    gloss = 0.5;
+    if (!gl_FrontFacing) N = -N;
+  }
+
+  vec3 L = normalize(uSun);
+  vec3 V = normalize(uCam - p);
+  vec3 H = normalize(L + V);
+  float ndl = max(dot(N, L), 0.0);
+  vec3 ambient = mix(uGroundCol, uSkyCol, N.y * 0.5 + 0.5) * 0.55;
+  vec3 col = albedo * (ambient + uSunCol * ndl);
+
+  if (vKind > 0.5) {
+    // light coming through the blade
+    float through = max(dot(-N, L), 0.0) * 0.55;
+    col += albedo * uSunCol * through;
+  } else {
+    float spec = pow(max(dot(N, H), 0.0), 24.0) * 0.05;
+    col += uSunCol * spec;
+  }
+
+  float d = length(uCam - p);
+  col = mix(col, uFogCol, smoothstep(uFogNear, uFogFar, d));
+  frag = vec4(pow(tone(col), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function ensureTreeProgram() {
+  if (!app.p.tree) {
+    app.p.tree = program(gl, TREE_VS, TREE_FS);
+  }
+  return app.p.tree;
+}
+
+function uploadTreeMesh(mesh) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const buffers = [];
+  const add = (data, location, size) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(location);
+    gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);
+    buffers.push(b);
+  };
+  add(mesh.pos, 0, 3);
+  add(mesh.nrm, 1, 3);
+  add(mesh.kind, 2, 1);
+  add(mesh.uv, 3, 2);
+  add(mesh.tint, 4, 1);
+  const ibo = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+  return { vao, buffers, ibo, count: mesh.idx.length };
+}
+
+function regenerateTree() {
+  ensureTreeProgram();
+  const t0 = performance.now();
+  const mesh = buildTree(treePreset(), app.treeValues, app.seed);
+  freeMesh(app.treeBuffers);
+  app.treeBuffers = uploadTreeMesh(mesh);
+  app.tree = mesh;
+  freeShadow();
+  const shadow = shadowFor([0, 0, 0], { height: mesh.height * 0.75, radius: Math.max(0.7, mesh.radius * 0.55) }, 1, 0.05, 0);
+  shadow.strength = 0.5;
+  app.shadowBuffers = uploadShadowGeometry(buildShadowGeometry([shadow], () => 0));
+  app.cam.distGoal = clamp(mesh.height * 2.7, 6.5, 20);
+  app.cam.targetGoal = [0, mesh.height * 0.60, 0];
+  app.genMs = performance.now() - t0;
+  app.tris = mesh.faceCount;
+  app.dirty = true;
+  updateStats();
+}
+
+function drawTreeMesh(proj, view) {
+  const { prog, u } = ensureTreeProgram();
+  gl.useProgram(prog);
+  setCommon(app.p.tree, proj, view);
+  gl.uniformMatrix4fv(u.uModel, false, M4.identity());
+  gl.uniform1f(u.uAutumn, app.treeValues.autumn);
+  gl.uniform1f(u.uMoss, app.treeValues.moss);
+  gl.uniform1f(u.uFogNear, 6);
+  gl.uniform1f(u.uFogFar, 28);
+  gl.disable(gl.CULL_FACE);
+  gl.bindVertexArray(app.treeBuffers.vao);
+  gl.drawElements(gl.TRIANGLES, app.treeBuffers.count, gl.UNSIGNED_INT, 0);
+  gl.enable(gl.CULL_FACE);
+}
+
+
 /* ---------------- rotation helpers ---------------- */
 
 function mat3Mul(a, b) {
@@ -1361,6 +1735,11 @@ let gl = null;
 const app = {
   tab: 'boulder',
   presetId: 'granite',
+  kind: 'rock',
+  treePresetId: 'oak',
+  treeValues: null,
+  tree: null,
+  treeBuffers: null,
   seed: 4177,
   values: null,
   rock: null,
@@ -1714,7 +2093,11 @@ function render(now) {
   drawBackdrop();
 
   const p = preset();
-  if (app.tab === 'slope' && app.scatter) {
+  if (app.tab === 'trees' && app.tree) {
+    drawGround(proj, view, 0, 6, 26, { center: [0, 0, 0], radius: 0.9, strength: 0.5 });
+    drawShadows(proj, view, app.shadowBuffers);
+    drawTreeMesh(proj, view);
+  } else if (app.tab === 'slope' && app.scatter) {
     drawTerrain(proj, view, 18, 56);
     drawShadows(proj, view, app.shadowBuffers);
     const idx = app.scatter.variants;
@@ -1740,6 +2123,7 @@ function render(now) {
 const els = {
   select: document.getElementById('rockType'),
   note: document.getElementById('typeNote'),
+  eyebrow: document.getElementById('typeEyebrow'),
   body: document.getElementById('panelBody'),
   stats: document.getElementById('stats'),
   reseed: document.getElementById('reseed'),
@@ -1752,11 +2136,36 @@ const els = {
   tabs: {
     boulder: document.getElementById('tab-boulder'),
     slope: document.getElementById('tab-slope'),
+    trees: document.getElementById('tab-trees'),
     recipe: document.getElementById('tab-recipe'),
   },
 };
 
 const sliders = {};
+
+const PANEL_GROUPS = {
+  rock: [
+    ['Shape', ['squash', 'stretch', 'cuts', 'cutDepth', 'noise1', 'noise2', 'noise3', 'crack']],
+    ['Colour & placement', ['burial', 'speckle', 'moss']],
+  ],
+  tree: [
+    ['Shape', ['height', 'radius', 'taper', 'levels', 'branches', 'angle', 'lengthRatio']],
+    ['Leaves & bark', ['leafSize', 'leafDensity', 'autumn', 'moss']],
+  ],
+};
+
+function activeParams() {
+  return app.kind === 'tree' ? TREE_PARAMS : PARAMS;
+}
+function activePresets() {
+  return app.kind === 'tree' ? TREE_PRESETS : PRESETS;
+}
+function activePreset() {
+  return app.kind === 'tree' ? treePreset() : preset();
+}
+function activeValues() {
+  return app.kind === 'tree' ? app.treeValues : app.values;
+}
 
 function fmt(v, step) {
   if (step >= 1) return String(Math.round(v));
@@ -1765,15 +2174,8 @@ function fmt(v, step) {
 }
 
 function buildPanel() {
-  const frag = document.createDocumentFragment();
-
-  const shapeTitle = document.createElement('div');
-  shapeTitle.className = 'group-title';
-  shapeTitle.innerHTML = '<span>Shape</span><span id="shapeHint"></span>';
-  frag.appendChild(shapeTitle);
-
-  const shapeKeys = ['squash', 'stretch', 'cuts', 'cutDepth', 'noise1', 'noise2', 'noise3', 'crack'];
-  const colourKeys = ['burial', 'speckle', 'moss'];
+  els.body.innerHTML = '';
+  for (const key of Object.keys(sliders)) delete sliders[key];
 
   const makeRow = (def) => {
     const row = document.createElement('div');
@@ -1793,26 +2195,29 @@ function buildPanel() {
     row.appendChild(top); row.appendChild(input);
     sliders[def.key] = { input, out, def };
     input.addEventListener('input', () => {
-      app.values[def.key] = Number(input.value);
-      out.textContent = fmt(app.values[def.key], def.step);
+      activeValues()[def.key] = Number(input.value);
+      out.textContent = fmt(activeValues()[def.key], def.step);
       paintSlider(def.key);
       scheduleRebuild();
     });
     return row;
   };
 
-  for (const key of shapeKeys) frag.appendChild(makeRow(PARAMS.find((p) => p.key === key)));
-
-  const colourTitle = document.createElement('div');
-  colourTitle.className = 'group-title';
-  colourTitle.innerHTML = '<span>Colour &amp; placement</span>';
-  frag.appendChild(colourTitle);
-
-  for (const key of colourKeys) frag.appendChild(makeRow(PARAMS.find((p) => p.key === key)));
+  const frag = document.createDocumentFragment();
+  for (const [title, keys] of PANEL_GROUPS[app.kind]) {
+    const groupTitle = document.createElement('div');
+    groupTitle.className = 'group-title';
+    groupTitle.innerHTML = '<span>' + title + '</span>' + (title === 'Shape' && app.kind === 'rock' ? '<span id="shapeHint"></span>' : '');
+    frag.appendChild(groupTitle);
+    for (const key of keys) {
+      const def = activeParams().find((p) => p.key === key);
+      if (def) frag.appendChild(makeRow(def));
+    }
+  }
 
   const seedTitle = document.createElement('div');
   seedTitle.className = 'group-title';
-  seedTitle.innerHTML = '<span>Seed</span><span>same seed, same rock</span>';
+  seedTitle.innerHTML = '<span>Seed</span><span>same seed, same ' + (app.kind === 'tree' ? 'tree' : 'rock') + '</span>';
   frag.appendChild(seedTitle);
 
   const seedRow = document.createElement('div');
@@ -1830,7 +2235,7 @@ function buildPanel() {
     seedInput.value = String(app.seed);
     sampleValues();
     syncSliders();
-    els.hudSeed.textContent = 'seed ' + app.seed + ' · ' + preset().name.toLowerCase();
+    updateHud();
     rebuildNow();
   });
   const seedBtn = document.createElement('button');
@@ -1842,7 +2247,7 @@ function buildPanel() {
     seedInput.value = String(app.seed);
     sampleValues();
     syncSliders();
-    els.hudSeed.textContent = 'seed ' + app.seed + ' · ' + preset().name.toLowerCase();
+    updateHud();
     rebuildNow();
   });
   seedRow.appendChild(seedInput);
@@ -1851,6 +2256,24 @@ function buildPanel() {
 
   els.body.appendChild(frag);
   app.seedInput = seedInput;
+  buildSelect();
+}
+
+function buildSelect() {
+  els.select.innerHTML = '';
+  for (const p of activePresets()) {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    els.select.appendChild(opt);
+  }
+  els.select.value = activePreset().id;
+  els.note.textContent = activePreset().note;
+  if (els.eyebrow) els.eyebrow.textContent = app.kind === 'tree' ? 'Tree type' : 'Rock type';
+}
+
+function updateHud() {
+  els.hudSeed.textContent = 'seed ' + app.seed + ' · ' + activePreset().name.toLowerCase();
 }
 
 function paintSlider(key) {
@@ -1866,24 +2289,25 @@ function paintSlider(key) {
 function syncSliders() {
   for (const key of Object.keys(sliders)) {
     const s = sliders[key];
-    const range = preset().ranges[key] || [0, 1];
+    const range = activePreset().ranges[key] || [0, 1];
     s.input.min = String(range[0]);
     s.input.max = String(range[1]);
-    s.input.value = String(app.values[key]);
+    s.input.value = String(activeValues()[key]);
     paintSlider(key);
   }
   const hint = document.getElementById('shapeHint');
-  if (hint) hint.textContent = 'faces ' + preset().ranges.cuts[0] + '–' + preset().ranges.cuts[1];
+  if (hint && app.kind === 'rock') hint.textContent = 'faces ' + preset().ranges.cuts[0] + '–' + preset().ranges.cuts[1];
 }
 
 function sampleValues() {
   const rnd = mulberry32(app.seed);
-  const ranges = preset().ranges;
-  for (const def of PARAMS) {
+  const ranges = activePreset().ranges;
+  const values = activeValues();
+  for (const def of activeParams()) {
     const range = ranges[def.key];
     if (!range) continue;
     const v = lerp(range[0], range[1], rnd());
-    app.values[def.key] = def.int ? Math.round(v) : v;
+    values[def.key] = def.int ? Math.round(v) : v;
   }
 }
 
@@ -1897,27 +2321,32 @@ function scheduleRebuild() {
 }
 
 function rebuildNow() {
-  if (app.tab === 'slope') regenerateScatter();
+  if (app.kind === 'tree') regenerateTree();
+  else if (app.tab === 'slope') regenerateScatter();
   else regenerateBoulder();
 }
 
 function applyPreset(id) {
-  app.presetId = id;
-  const p = preset();
-  app.values = Object.assign({}, p.values);
-  if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 150));
-  els.note.textContent = p.note;
+  if (app.kind === 'tree') {
+    app.treePresetId = id;
+    app.treeValues = Object.assign({}, treePreset().values);
+  } else {
+    app.presetId = id;
+    app.values = Object.assign({}, preset().values);
+  }
+  if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 190));
+  buildSelect();
   syncSliders();
-  if (app.tab === 'slope') regenerateScatter();
-  else regenerateBoulder();
+  rebuildNow();
   if (app.seedInput) app.seedInput.value = String(app.seed);
-  els.hudSeed.textContent = 'seed ' + app.seed + ' · ' + p.name.toLowerCase();
+  updateHud();
 }
 
 function updateStats() {
-  const verts = app.tab === 'slope'
-    ? (app.scatter ? app.scatter.items.length : 0) + ' stones'
-    : (app.rock ? app.rock.vertexCount.toLocaleString('fr-FR').replace('\u202f', ' ') + ' vertices' : '—');
+  let verts = '—';
+  if (app.kind === 'tree') verts = app.tree ? app.tree.vertexCount.toLocaleString('fr-FR').replace('\u202f', ' ') + ' vertices' : '—';
+  else if (app.tab === 'slope') verts = (app.scatter ? app.scatter.items.length : 0) + ' stones';
+  else if (app.rock) verts = app.rock.vertexCount.toLocaleString('fr-FR').replace('\u202f', ' ') + ' vertices';
   const tris = app.tris >= 1000 ? Math.round(app.tris / 1000) + 'k' : String(app.tris);
   els.stats.innerHTML = '<span>' + verts + '</span><span>' + tris + ' tris</span><span>' + app.genMs.toFixed(0) + ' ms</span>';
 }
@@ -1943,18 +2372,51 @@ function setPanelOpen(open) {
 }
 
 function setTab(tab) {
+  const kind = tab === 'trees' ? 'tree' : 'rock';
+  const changed = app.kind !== kind;
+  app.kind = kind;
   app.tab = tab;
   for (const key of Object.keys(els.tabs)) {
     els.tabs[key].setAttribute('aria-selected', key === tab ? 'true' : 'false');
   }
   els.recipe.classList.toggle('on', tab === 'recipe');
   if (tab === 'recipe') return;
+
+  if (changed) {
+    if (kind === 'tree' && !app.treeValues) app.treeValues = Object.assign({}, treePreset().values);
+    buildPanel();
+    if (app.kind === 'tree') {
+      app.cam.distGoal = 7.4;
+      app.cam.phi = 0.12;
+      app.cam.targetGoal = [0, 1.9, 0];
+      regenerateTree();
+    } else if (tab === 'slope') {
+      if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 190));
+      app.cam.distGoal = 23;
+      app.cam.phi = 0.30;
+      app.cam.targetGoal = [0, -0.2, 0];
+      regenerateScatter();
+    } else {
+      app.cam.distGoal = 3.9;
+      app.cam.phi = 0.20;
+      app.cam.targetGoal = [0, 0.35, 0];
+      regenerateBoulder();
+    }
+    updateHud();
+    return;
+  }
+
   if (tab === 'slope') {
-    if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 150));
-    app.cam.distGoal = 26;
+    if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 190));
+    app.cam.distGoal = 23;
     app.cam.phi = 0.30;
-    app.cam.targetGoal = [0, -0.4, 0];
+    app.cam.targetGoal = [0, -0.2, 0];
     regenerateScatter();
+  } else if (tab === 'trees') {
+    app.cam.distGoal = 7.4;
+    app.cam.phi = 0.12;
+    app.cam.targetGoal = [0, 1.9, 0];
+    regenerateTree();
   } else {
     app.cam.distGoal = 3.9;
     app.cam.phi = 0.20;
@@ -2045,6 +2507,7 @@ function bindUI() {
 
   els.tabs.boulder.addEventListener('click', () => setTab('boulder'));
   els.tabs.slope.addEventListener('click', () => setTab('slope'));
+  els.tabs.trees.addEventListener('click', () => setTab('trees'));
   els.tabs.recipe.addEventListener('click', () => setTab('recipe'));
   els.closeRecipe.addEventListener('click', () => setTab('boulder'));
 
@@ -2068,11 +2531,16 @@ function boot() {
   const [view, typeId] = hash.split(':');
   if (PRESETS.some((p) => p.id === view)) app.presetId = view;
   else if (PRESETS.some((p) => p.id === typeId)) app.presetId = typeId;
+  if (TREE_PRESETS.some((p) => p.id === view)) app.treePresetId = view;
+  else if (TREE_PRESETS.some((p) => p.id === typeId)) app.treePresetId = typeId;
+  if (view === 'trees' || TREE_PRESETS.some((p) => p.id === view)) app.kind = 'tree';
   buildPanel();
   bindUI();
   bindCamera();
-  applyPreset(app.presetId);
-  if (view === 'slope') setTab('slope');
+  if (app.kind === 'tree') app.treeValues = Object.assign({}, treePreset().values);
+  applyPreset(app.kind === 'tree' ? app.treePresetId : app.presetId);
+  if (app.kind === 'tree') setTab('trees');
+  else if (view === 'slope') setTab('slope');
   else if (view === 'recipe') setTab('recipe');
   else if (view === 'panel' || typeId === 'panel') setPanelOpen(true);
   requestAnimationFrame((t) => {
