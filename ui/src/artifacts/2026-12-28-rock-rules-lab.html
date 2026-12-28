@@ -152,6 +152,16 @@
   .row input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(12,14,16,.9), 0 0 0 5px var(--accent)}
   .row input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px rgba(12,14,16,.9), 0 0 0 5px var(--accent)}
 
+  .layer{display:flex; align-items:center; gap:10px; padding:4px 0}
+  .layer input[type=checkbox]{width:15px; height:15px; accent-color:var(--accent); margin:0; cursor:pointer}
+  .layer .name{flex:1; font-size:.83rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .layer.off .name{color:var(--ink-faint)}
+  .layer input[type=range]{width:84px; height:16px; margin:0; appearance:none; background:transparent; cursor:pointer; --pct:50%}
+  .layer input[type=range]::-webkit-slider-runnable-track{height:3px; border-radius:2px; background:linear-gradient(to right, var(--accent) 0 var(--pct), rgba(255,255,255,.13) var(--pct) 100%)}
+  .layer input[type=range]::-webkit-slider-thumb{appearance:none; width:11px; height:11px; border-radius:50%; margin-top:-4px; background:var(--ink); border:0}
+  .layer input[type=range]::-moz-range-track{height:3px; border-radius:2px; background:rgba(255,255,255,.13)}
+  .layer input[type=range]::-moz-range-progress{height:3px; border-radius:2px; background:var(--accent)}
+  .layer input[type=range]::-moz-range-thumb{width:11px; height:11px; border-radius:50%; background:var(--ink); border:0}
   .seed-row{display:flex; gap:8px; align-items:stretch}
   .seed-row input[type=number]{
     flex:1; min-width:0;
@@ -1740,6 +1750,8 @@ const app = {
   treeValues: null,
   tree: null,
   treeBuffers: null,
+  treeScatterBuffers: null,
+  layers: null,
   seed: 4177,
   values: null,
   rock: null,
@@ -2100,10 +2112,8 @@ function render(now) {
   } else if (app.tab === 'slope' && app.scatter) {
     drawTerrain(proj, view, 18, 56);
     drawShadows(proj, view, app.shadowBuffers);
-    const idx = app.scatter.variants;
-    for (const item of app.scatter.items) {
-      drawRockMesh(app.scatterBuffers[idx.indexOf(item.variant)], item.model, p.type, app.values.speckle, app.values.moss, 26, 70);
-    }
+    drawRockLayer(proj, view);
+    drawTreeLayer(proj, view);
   } else if (app.rock && app.rockBuffers) {
     const burial = app.values.burial;
     const rock = app.rock;
@@ -2115,6 +2125,173 @@ function render(now) {
 
   app.dirty = false;
   requestAnimationFrame(render);
+}
+
+
+/* ================= slope layers ================= */
+
+function defaultLayers() {
+  const layers = {};
+  for (const p of PRESETS) layers[p.id] = { on: p.id === 'granite', density: p.id === 'granite' ? 0.75 : 0.4 };
+  for (const p of TREE_PRESETS) layers[p.id] = { on: p.id === 'oak', density: p.id === 'oak' ? 0.5 : 0.35 };
+  return layers;
+}
+
+function layerOn(id) {
+  return app.layers && app.layers[id] && app.layers[id].on;
+}
+
+function layerDensity(id) {
+  return app.layers && app.layers[id] ? app.layers[id].density : 0.5;
+}
+
+function treeValuesFor(preset) {
+  const v = Object.assign({}, preset.values);
+  v.levels = Math.min(3, Math.round(v.levels));
+  v.leafDensity = v.leafDensity * 0.75;
+  return v;
+}
+
+/* Stones and trees on one slope, one pass per layer that is switched on. */
+function regenerateScatter() {
+  const t0 = performance.now();
+  const rnd = mulberry32((app.seed ^ 0x9d2c5680) >>> 0);
+  const rockLayers = PRESETS.filter((p) => layerOn(p.id));
+  const treeLayers = TREE_PRESETS.filter((p) => layerOn(p.id));
+
+  if (app.scatterBuffers) app.scatterBuffers.forEach(freeMesh);
+  if (app.treeScatterBuffers) app.treeScatterBuffers.forEach(freeMesh);
+  app.scatterBuffers = [];
+  app.treeScatterBuffers = [];
+
+  const rockItems = [];
+  const treeItems = [];
+  const shadows = [];
+  const S = 26;
+
+  const place = (minWeight) => {
+    for (let tries = 0; tries < 400; tries++) {
+      const x = (rnd() * 2 - 1) * S;
+      const z = (rnd() * 2 - 1) * S;
+      const h = terrainH(x, z);
+      const n = terrainNormal(x, z);
+      const steep = 1 - n[1];
+      const avg = (terrainH(x + 3, z) + terrainH(x - 3, z) + terrainH(x, z + 3) + terrainH(x, z - 3)) / 4;
+      const bottom = clamp((avg - h) / 2.2, 0, 1);
+      const weight = 0.10 + steep * 1.5 + bottom * 1.15;
+      if (rnd() > Math.max(weight, minWeight)) continue;
+      return { x, z, h, n };
+    }
+    return null;
+  };
+
+  // stones
+  for (const preset of rockLayers) {
+    const values = preset.values;
+    const variants = [0, 1].map((i) => buildRock(preset, values, (app.seed + i * 977 + preset.id.length * 31) >>> 0, 3));
+    app.scatterBuffers.push(...variants.map((v) => uploadMesh(v)));
+    const count = Math.round(20 + layerDensity(preset.id) * 70);
+    for (let i = 0; i < count; i++) {
+      const spot = place(0);
+      if (!spot) continue;
+      const variant = variants[(rnd() * variants.length) | 0];
+      const size = clamp(0.11 * Math.pow(rnd(), -0.62), 0.11, 1.2);
+      const burial = clamp(values.burial + (rnd() - 0.5) * 0.16, 0.12, 0.45);
+      const rWorld = variant.radius * size;
+      const hmin = Math.min(
+        spot.h,
+        terrainH(spot.x - rWorld * 0.55, spot.z),
+        terrainH(spot.x + rWorld * 0.55, spot.z),
+        terrainH(spot.x, spot.z - rWorld * 0.55),
+        terrainH(spot.x, spot.z + rWorld * 0.55)
+      );
+      const y = hmin - variant.minY * size - burial * variant.height * size - 0.03;
+      const spin = rnd() * TAU;
+      const align = rodrigues([spot.n[2], 0, -spot.n[0]], Math.acos(clamp(spot.n[1], -1, 1)) * 0.55);
+      rockItems.push({
+        handle: app.scatterBuffers[app.scatterBuffers.length - variants.length + variants.indexOf(variant)],
+        preset,
+        model: matFromBasis([spot.x, y, spot.z], mat3Mul(align, rotY(spin)), [size, size, size]),
+      });
+      shadows.push({
+        t: [spot.x, hmin, spot.z], ry: spin,
+        s: [variant.radius * size * 0.92, 1, variant.radius * size * 0.92],
+        strength: clamp(0.30 + size * 0.22, 0.26, 0.52),
+      });
+      shadows.push(shadowFor([spot.x, y, spot.z], variant, size, burial, hmin));
+    }
+  }
+
+  // trees
+  for (const preset of treeLayers) {
+    const values = treeValuesFor(preset);
+    const variants = [0, 1].map((i) => buildTree(preset, values, (app.seed + i * 613 + preset.id.length * 17) >>> 0));
+    app.treeScatterBuffers.push(...variants.map((v) => uploadTreeMesh(v)));
+    const count = Math.round(2 + layerDensity(preset.id) * 10);
+    for (let i = 0; i < count; i++) {
+      const spot = place(0.25);
+      if (!spot) continue;
+      const variant = variants[(rnd() * variants.length) | 0];
+      const size = 0.5 + rnd() * 0.5;
+      const y = spot.h - variant.minY * size - 0.05;
+      const tilt = rodrigues([spot.n[2], 0, -spot.n[0]], Math.acos(clamp(spot.n[1], -1, 1)) * 0.35);
+      treeItems.push({
+        handle: app.treeScatterBuffers[app.treeScatterBuffers.length - variants.length + variants.indexOf(variant)],
+        model: matFromBasis([spot.x, y, spot.z], mat3Mul(tilt, rotY(rnd() * TAU)), [size, size, size]),
+        autumn: values.autumn,
+        moss: values.moss,
+        height: variant.height * size,
+      });
+      shadows.push({
+        t: [spot.x, spot.h, spot.z], ry: 0,
+        s: [variant.radius * size * 0.42, 1, variant.radius * size * 0.42],
+        strength: 0.34,
+      });
+    }
+  }
+
+  freeShadow();
+  app.shadowBuffers = uploadShadowGeometry(buildShadowGeometry(shadows, terrainH));
+  app.scatter = { rockItems, treeItems };
+  app.genMs = performance.now() - t0;
+  app.tris = rockItems.reduce((a, it) => a + it.handle.count / 3, 0) + treeItems.reduce((a, it) => a + it.handle.count / 3, 0);
+  app.dirty = true;
+  updateStats();
+}
+
+function drawRockLayer(proj, view) {
+  const { prog, u } = app.p.rock;
+  gl.useProgram(prog);
+  setCommon(app.p.rock, proj, view);
+  gl.uniform1f(u.uFogNear, 26);
+  gl.uniform1f(u.uFogFar, 70);
+  for (const it of app.scatter.rockItems) {
+    gl.uniformMatrix4fv(u.uModel, false, it.model);
+    gl.uniform1i(u.uType, it.preset.type);
+    gl.uniform1f(u.uSpeckle, it.preset.values.speckle);
+    gl.uniform1f(u.uMoss, it.preset.values.moss);
+    gl.uniform1f(u.uCrackAmt, clamp(it.preset.values.crack / 0.02, 0.0, 1.5));
+    gl.bindVertexArray(it.handle.vao);
+    gl.drawElements(gl.TRIANGLES, it.handle.count, gl.UNSIGNED_INT, 0);
+  }
+}
+
+function drawTreeLayer(proj, view) {
+  if (!app.scatter || !app.scatter.treeItems.length) return;
+  const { prog, u } = ensureTreeProgram();
+  gl.useProgram(prog);
+  setCommon(app.p.tree, proj, view);
+  gl.uniform1f(u.uFogNear, 26);
+  gl.uniform1f(u.uFogFar, 70);
+  gl.disable(gl.CULL_FACE);
+  for (const it of app.scatter.treeItems) {
+    gl.uniformMatrix4fv(u.uModel, false, it.model);
+    gl.uniform1f(u.uAutumn, it.autumn);
+    gl.uniform1f(u.uMoss, it.moss);
+    gl.bindVertexArray(it.handle.vao);
+    gl.drawElements(gl.TRIANGLES, it.handle.count, gl.UNSIGNED_INT, 0);
+  }
+  gl.enable(gl.CULL_FACE);
 }
 
 
@@ -2173,7 +2350,99 @@ function fmt(v, step) {
   return v.toFixed(digits);
 }
 
+function buildLayersPanel() {
+  els.body.innerHTML = '';
+  for (const key of Object.keys(sliders)) delete sliders[key];
+
+  const frag = document.createDocumentFragment();
+  const title = (text) => {
+    const d = document.createElement('div');
+    d.className = 'group-title';
+    d.innerHTML = '<span>' + text + '</span>';
+    return d;
+  };
+
+  const layerRow = (id, label) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'layer';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = layerOn(id);
+    cb.setAttribute('aria-label', label + ' layer');
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = label;
+    const dens = document.createElement('input');
+    dens.type = 'range';
+    dens.min = '0';
+    dens.max = '1';
+    dens.step = '0.05';
+    dens.value = String(layerDensity(id));
+    dens.setAttribute('aria-label', label + ' density');
+    dens.style.setProperty('--pct', Math.round(layerDensity(id) * 100) + '%');
+    cb.addEventListener('change', () => {
+      app.layers[id].on = cb.checked;
+      wrap.classList.toggle('off', !cb.checked);
+      rebuildNow();
+    });
+    dens.addEventListener('input', () => {
+      app.layers[id].density = Number(dens.value);
+      dens.style.setProperty('--pct', Math.round(Number(dens.value) * 100) + '%');
+      scheduleRebuild();
+    });
+    wrap.classList.toggle('off', !layerOn(id));
+    wrap.appendChild(cb);
+    wrap.appendChild(name);
+    wrap.appendChild(dens);
+    return wrap;
+  };
+
+  frag.appendChild(title('Stones'));
+  for (const p of PRESETS) frag.appendChild(layerRow(p.id, p.name));
+  frag.appendChild(title('Trees'));
+  for (const p of TREE_PRESETS) frag.appendChild(layerRow(p.id, p.name));
+
+  const seedTitle = document.createElement('div');
+  seedTitle.className = 'group-title';
+  seedTitle.innerHTML = '<span>Master seed</span><span>one number, the whole slope</span>';
+  frag.appendChild(seedTitle);
+
+  const seedRow = document.createElement('div');
+  seedRow.className = 'seed-row';
+  const seedInput = document.createElement('input');
+  seedInput.type = 'number';
+  seedInput.min = '1';
+  seedInput.max = '999999';
+  seedInput.value = String(app.seed);
+  seedInput.setAttribute('aria-label', 'Master seed');
+  seedInput.addEventListener('change', () => {
+    app.seed = Math.abs(parseInt(seedInput.value, 10)) || 1;
+    app.seed = app.seed % 1000000;
+    seedInput.value = String(app.seed);
+    updateHud();
+    rebuildNow();
+  });
+  const seedBtn = document.createElement('button');
+  seedBtn.type = 'button';
+  seedBtn.className = 'act';
+  seedBtn.textContent = 'Randomise';
+  seedBtn.addEventListener('click', () => {
+    app.seed = 1 + Math.floor(Math.random() * 999999);
+    seedInput.value = String(app.seed);
+    updateHud();
+    rebuildNow();
+  });
+  seedRow.appendChild(seedInput);
+  seedRow.appendChild(seedBtn);
+  frag.appendChild(seedRow);
+
+  els.body.appendChild(frag);
+  app.seedInput = seedInput;
+  buildSelect();
+}
+
 function buildPanel() {
+  if (app.kind === 'slope') { buildLayersPanel(); return; }
   els.body.innerHTML = '';
   for (const key of Object.keys(sliders)) delete sliders[key];
 
@@ -2260,6 +2529,14 @@ function buildPanel() {
 }
 
 function buildSelect() {
+  if (app.kind === 'slope') {
+    els.select.innerHTML = '<option>Layers</option>';
+    els.select.disabled = true;
+    els.note.textContent = 'Switch on any stone and any tree, set how many of each, and one master seed keeps the whole slope reproducible.';
+    if (els.eyebrow) els.eyebrow.textContent = 'Layers';
+    return;
+  }
+  els.select.disabled = false;
   els.select.innerHTML = '';
   for (const p of activePresets()) {
     const opt = document.createElement('option');
@@ -2345,7 +2622,11 @@ function applyPreset(id) {
 function updateStats() {
   let verts = '—';
   if (app.kind === 'tree') verts = app.tree ? app.tree.vertexCount.toLocaleString('fr-FR').replace('\u202f', ' ') + ' vertices' : '—';
-  else if (app.tab === 'slope') verts = (app.scatter ? app.scatter.items.length : 0) + ' stones';
+  else if (app.tab === 'slope') {
+    const r = app.scatter ? app.scatter.rockItems.length : 0;
+    const t = app.scatter ? app.scatter.treeItems.length : 0;
+    verts = r + ' stones · ' + t + ' trees';
+  }
   else if (app.rock) verts = app.rock.vertexCount.toLocaleString('fr-FR').replace('\u202f', ' ') + ' vertices';
   const tris = app.tris >= 1000 ? Math.round(app.tris / 1000) + 'k' : String(app.tris);
   els.stats.innerHTML = '<span>' + verts + '</span><span>' + tris + ' tris</span><span>' + app.genMs.toFixed(0) + ' ms</span>';
@@ -2372,7 +2653,7 @@ function setPanelOpen(open) {
 }
 
 function setTab(tab) {
-  const kind = tab === 'trees' ? 'tree' : 'rock';
+  const kind = tab === 'trees' ? 'tree' : tab === 'slope' ? 'slope' : 'rock';
   const changed = app.kind !== kind;
   app.kind = kind;
   app.tab = tab;
@@ -2392,9 +2673,11 @@ function setTab(tab) {
       regenerateTree();
     } else if (tab === 'slope') {
       if (!app.terrainBuffers) app.terrainBuffers = uploadMesh(buildTerrain(60, 190));
-      app.cam.distGoal = 23;
-      app.cam.phi = 0.30;
+      app.cam.distGoal = 30;
+      app.cam.phi = 0.28;
       app.cam.targetGoal = [0, -0.2, 0];
+      if (!app.layers) app.layers = defaultLayers();
+      buildPanel();
       regenerateScatter();
     } else {
       app.cam.distGoal = 3.9;
@@ -2411,6 +2694,7 @@ function setTab(tab) {
     app.cam.distGoal = 23;
     app.cam.phi = 0.30;
     app.cam.targetGoal = [0, -0.2, 0];
+    buildPanel();
     regenerateScatter();
   } else if (tab === 'trees') {
     app.cam.distGoal = 7.4;
@@ -2537,6 +2821,7 @@ function boot() {
   buildPanel();
   bindUI();
   bindCamera();
+  if (!app.layers) app.layers = defaultLayers();
   if (app.kind === 'tree') app.treeValues = Object.assign({}, treePreset().values);
   applyPreset(app.kind === 'tree' ? app.treePresetId : app.presetId);
   if (app.kind === 'tree') setTab('trees');
