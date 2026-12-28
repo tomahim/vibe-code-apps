@@ -29,7 +29,7 @@
     overflow:hidden; -webkit-font-smoothing:antialiased;
     overscroll-behavior:none;
   }
-  #gl{position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+  #gl{position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; transition:height .24s ease}
   #gl.dragging{cursor:grabbing}
   #gl.fallback{display:none}
 
@@ -80,7 +80,14 @@
     box-shadow:0 24px 60px -24px rgba(0,0,0,.8);
     transition:transform .28s ease, opacity .28s ease;
   }
-  .panel-head{padding:16px 16px 12px; border-bottom:1px solid var(--line)}
+  .panel-head{padding:16px 16px 12px; border-bottom:1px solid var(--line); position:relative}
+  .panel-close{
+    display:none; position:absolute; top:8px; right:8px; width:30px; height:30px;
+    place-items:center; border-radius:50%; border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.06); color:var(--ink); cursor:pointer;
+    font-size:1rem; line-height:1; padding:0;
+  }
+  .panel-close:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
   .panel-head .eyebrow{
     font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
     color:var(--ink-faint); margin:0 0 8px; font-weight:600;
@@ -233,9 +240,11 @@
     .tabs button{flex:1; padding:8px 6px; font-size:.76rem}
     aside#panel{
       left:8px; right:8px; width:auto; top:auto; bottom:0;
-      max-height:56vh; border-radius:18px 18px 0 0;
+      max-height:47vh; border-radius:18px 18px 0 0;
       transform:translateY(calc(100% - 0px));
     }
+    .panel-close{display:grid}
+    .panel-head{padding-top:12px}
     aside#panel.open{transform:translateY(0)}
     .drawer-toggle{display:block}
     aside#panel.open ~ .drawer-toggle{opacity:0; pointer-events:none}
@@ -272,6 +281,7 @@
 
 <aside id="panel" aria-label="Rule parameters">
   <div class="panel-head">
+    <button class="panel-close" id="panelClose" type="button" aria-label="Close the rules panel">×</button>
     <p class="eyebrow">Rock type</p>
     <div class="select-wrap">
       <select id="rockType" aria-label="Rock type"></select>
@@ -1437,8 +1447,10 @@ function initGL() {
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.floor(window.innerWidth * dpr);
-  const h = Math.floor(window.innerHeight * dpr);
+  const cssW = canvas.clientWidth || window.innerWidth;
+  const cssH = canvas.clientHeight || window.innerHeight;
+  const w = Math.floor(cssW * dpr);
+  const h = Math.floor(cssH * dpr);
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
@@ -1735,6 +1747,7 @@ const els = {
   panel: document.getElementById('panel'),
   recipe: document.getElementById('recipe'),
   closeRecipe: document.getElementById('closeRecipe'),
+  panelClose: document.getElementById('panelClose'),
   hudSeed: document.getElementById('hudSeed'),
   tabs: {
     boulder: document.getElementById('tab-boulder'),
@@ -1909,6 +1922,26 @@ function updateStats() {
   els.stats.innerHTML = '<span>' + verts + '</span><span>' + tris + ' tris</span><span>' + app.genMs.toFixed(0) + ' ms</span>';
 }
 
+/* On a phone the open panel takes the bottom of the screen, so the 3D view
+   shrinks to the space above it and the stone stays whole. */
+function layoutViewport() {
+  const isMobile = window.matchMedia('(max-width: 900px)').matches;
+  const open = els.panel.classList.contains('open');
+  if (isMobile && open) {
+    const h = els.panel.getBoundingClientRect().height;
+    canvas.style.height = Math.max(180, Math.round(window.innerHeight - h - 6)) + 'px';
+  } else {
+    canvas.style.height = '';
+  }
+  resize();
+}
+
+function setPanelOpen(open) {
+  els.panel.classList.toggle('open', open);
+  els.drawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  layoutViewport();
+}
+
 function setTab(tab) {
   app.tab = tab;
   for (const key of Object.keys(els.tabs)) {
@@ -2015,16 +2048,14 @@ function bindUI() {
   els.tabs.recipe.addEventListener('click', () => setTab('recipe'));
   els.closeRecipe.addEventListener('click', () => setTab('boulder'));
 
-  els.drawer.addEventListener('click', () => {
-    const open = els.panel.classList.toggle('open');
-    els.drawer.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+  els.drawer.addEventListener('click', () => setPanelOpen(!els.panel.classList.contains('open')));
+  els.panelClose.addEventListener('click', () => setPanelOpen(false));
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && els.recipe.classList.contains('on')) setTab('boulder');
   });
 
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { layoutViewport(); });
   window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 }
 
@@ -2043,6 +2074,7 @@ function boot() {
   applyPreset(app.presetId);
   if (view === 'slope') setTab('slope');
   else if (view === 'recipe') setTab('recipe');
+  else if (view === 'panel' || typeId === 'panel') setPanelOpen(true);
   requestAnimationFrame((t) => {
     app.lastFrame = t;
     render(t);
