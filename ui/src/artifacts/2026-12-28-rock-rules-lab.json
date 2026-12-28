@@ -1,0 +1,6 @@
+{
+  "title": "Rock Rules Lab",
+  "description": "Boulders built from seeded rules: alpine granite, river pebble, slate, sandstone and basalt, with every parameter of the recipe on a slider.",
+  "date": "2026-12-28",
+  "tags": ["3d", "procedural", "webgl", "geology", "interactive"]
+}
