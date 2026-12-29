@@ -48,7 +48,7 @@ function ProgressRing({ done, total, size = 44 }) {
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="chess-ring" aria-hidden="true">
       <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(47,74,52,0.16)" strokeWidth="4" />
-      <circle
+      {ratio > 0 && <circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
@@ -58,7 +58,7 @@ function ProgressRing({ done, total, size = 44 }) {
         strokeLinecap="round"
         strokeDasharray={`${circumference * ratio} ${circumference}`}
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
-      />
+      />}
     </svg>
   );
 }
