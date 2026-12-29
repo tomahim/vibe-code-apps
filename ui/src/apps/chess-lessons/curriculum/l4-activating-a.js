@@ -80,8 +80,8 @@ export const activatingPiecesA = [
       { text: "The first rook invades and attacks b7.", fen: "r1r3k1/1p4pp/pP6/P1p5/2P5/7P/6P1/3R1RK1 w - - 0 1", moves: ["Rd7"] },
       { text: "Black defends the pawn with a rook.", fen: "r1r3k1/1p1R2pp/pP6/P1p5/2P5/7P/6P1/5RK1 b - - 1 1", moves: ["Rb8"] },
       { text: "The second rook joins it. Now b7 and g7 are both attacked, and Black has one defender for two targets.", fen: "1rr3k1/1p1R2pp/pP6/P1p5/2P5/7P/6P1/5RK1 w - - 2 2", moves: ["Rf7"] },
-      { text: "Black tries to trade one of the intruders off.", fen: "1rr3k1/1p3Rpp/pP6/P1p5/2P5/7P/6P1/5RK1 b - - 3 2", moves: ["Rf8"] },
-      { text: "And the pigs start eating: the rook takes on g7 with check, and after the king moves the other rook takes on h7. Two pawns in two moves, and the king is left with nothing in front of it.", fen: "1r3rk1/1p3Rpp/pP6/P1p5/2P5/7P/6P1/5RK1 w - - 4 3", moves: ["Rxg7+"] },
+      { text: "Black tries to trade one of the intruders off.", fen: "1rr3k1/1p1R1Rpp/pP6/P1p5/2P5/7P/6P1/6K1 b - - 3 2", moves: ["Rf8"] },
+      { text: "And the pigs start eating: the rook takes on g7 with check, and after the king moves the other rook takes on h7. Two pawns in two moves, and the king is left with nothing in front of it.", fen: "1r3rk1/1p1R1Rpp/pP6/P1p5/2P5/7P/6P1/6K1 w - - 4 3", moves: ["Rxg7+"] },
     ],
     question: {
       "prompt": "Why are two rooks on the seventh rank so strong?",
