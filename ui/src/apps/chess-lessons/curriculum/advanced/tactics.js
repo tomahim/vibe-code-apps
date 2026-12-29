@@ -5,6 +5,69 @@ const topic = {
   lessons: [
     // LESSONS
     {
+      id: "the-quiet-move",
+      title: "The Quiet Move",
+      summary: "A move that makes a threat can beat any check.",
+      steps: [
+        {
+          text: "The strongest move in a combination is often not a check and not a capture. A quiet move that creates a threat the opponent cannot answer is harder to meet than any check.",
+          pieces: { g1: "K", d1: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
+          highlight: ["b7", "f7"],
+          note: "Two loose pawns, one queen: look for a move that hits both.",
+        },
+        {
+          text: "Qb3 is quiet: no check, no capture. It attacks the pawn on b7 and the pawn on f7 at the same time, and Black can only defend one of them.",
+          pieces: { g1: "K", d1: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
+          moves: ["Qb3"],
+          note: "The diagonal b3-c4-d5-e6-f7 and the b-file: two targets from one square.",
+        },
+        {
+          text: "Quiet moves are how combinations are finished when checks run out. Before you give up on a position, look for the move that makes a threat instead of answering one.",
+          pieces: { g1: "K", b3: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
+          turn: "b",
+          arrows: [["b3", "b7"], ["b3", "f7"]],
+          note: "Black to move with two threats on the board: one of the pawns is lost.",
+        },
+      ],
+      question: {
+        prompt: "What makes a quiet move strong?",
+        options: ["It makes a threat the opponent cannot meet", "It keeps the position safe", "It avoids trades"],
+        answer_index: 0,
+        explain: "Checks force a reply for one move. A quiet threat forces a reply that loses something, because the opponent has to solve a problem you chose.",
+      },
+    },
+    {
+      id: "the-rook-lift",
+      title: "The Rook Lift",
+      summary: "Send the rook up the board to join the attack.",
+      steps: [
+        {
+          text: "A rook on its starting square is often out of play. Lifting it to the third rank puts it on a line where it can swing across to the attack.",
+          pieces: { g1: "K", a1: "R", g8: "k", f7: "p", g7: "p", h7: "p" },
+          moves: ["Ra3"],
+          note: "Ra3: the rook is on the third rank, ready to go to g3 or h3.",
+        },
+        {
+          text: "From the third rank the rook reaches the kingside in one move, and it does not get in the way of your own pawns.",
+          pieces: { g1: "K", a3: "R", h2: "P", g8: "k", f7: "p", g7: "p", h7: "p" },
+          arrows: [["a3", "h3"]],
+          note: "Rh3 comes next, and the h-file becomes a road once the h-pawn moves.",
+        },
+        {
+          text: "The lift works best when the centre is closed or quiet: the rook has time to travel, and the opponent cannot open the position in the meantime.",
+          pieces: { g1: "K", h3: "R", d4: "P", e5: "p", g8: "k", f7: "p", g7: "p", h7: "p" },
+          highlight: ["h3"],
+          note: "The centre is locked, so the rook has all the time it needs.",
+        },
+      ],
+      question: {
+        prompt: "Why lift a rook to the third rank?",
+        options: ["To swing it across to the attack without blocking your own pawns", "To defend the third rank", "To trade it for a bishop"],
+        answer_index: 0,
+        explain: "The third rank is a highway: the rook reaches either wing in one move and stays out of the pawns' way.",
+      },
+    },
+    {
       id: "overloaded-defender",
       title: "The Overloaded Defender",
       summary: "One piece, two jobs: attack one of them.",
