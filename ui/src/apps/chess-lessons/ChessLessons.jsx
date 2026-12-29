@@ -111,7 +111,7 @@ function Landing({ progress, onOpen, onHome }) {
           <p className="chess-eyebrow">A complete course, one board at a time</p>
           <h1>Learn chess by playing it.</h1>
           <p className="chess-lede">
-            {LESSON_COUNT} short lessons, from the first move of a king to Lucena and Philidor.
+            {LESSON_COUNT} short lessons across {LEVELS.length} levels, from {LEVELS[0].title.toLowerCase()} to {LEVELS[LEVELS.length - 1].title.toLowerCase()}.
             Open any lesson in any order. Each one puts a position in front of you and lets you play.
           </p>
           <div className="chess-hero-actions">

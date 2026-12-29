@@ -280,7 +280,7 @@
 
 @media (max-width: 820px) {
   .chess-hero { grid-template-columns: 1fr; }
-  .chess-hero-board { justify-self: start; max-width: 300px; order: -1; }
+  .chess-hero-board { justify-self: center; max-width: 320px; width: 100%; order: -1; }
   .chess-lesson-layout { grid-template-columns: 1fr; }
   .chess-board-column { position: static; }
   .chess-panel { max-width: none; }
