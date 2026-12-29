@@ -1,3 +1,5 @@
+import { START_FEN } from "../helpers.js";
+
 const topic = {
   id: "attacking-the-king",
   title: "Attacking the King",
