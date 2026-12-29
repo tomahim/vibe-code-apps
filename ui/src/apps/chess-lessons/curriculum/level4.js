@@ -1,4 +1,5 @@
 import { START_FEN } from "./helpers.js";
+import advancedTopics from "./advanced/index.js";
 
 const level4 = {
   id: "level-4",
@@ -784,6 +785,7 @@ const level4 = {
         },
       ],
     },
+    ...advancedTopics,
   ],
 };
 
