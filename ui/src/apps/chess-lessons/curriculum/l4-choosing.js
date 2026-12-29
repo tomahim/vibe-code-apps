@@ -169,8 +169,8 @@ export const choosingTheBestMove = [
       { text: "Black hits the bishop on c4, gaining a tempo.", fen: "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1", moves: ["Nb6"] },
       { text: "White steps back and keeps the bishop pointed at the kingside.", fen: "r1bq1rk1/pp2bppp/1n2pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 w - - 1 2", moves: ["Bd3"] },
       { text: "Black blockades the pawn, which is the correct plan against an isolated pawn: stop it moving and trade pieces.", fen: "r1bq1rk1/pp2bppp/1n2pn2/6B1/3P4/2NB1N2/PP3PPP/R2Q1R2 b - - 2 2", moves: ["Nd5"] },
-      { text: "White takes the knight on f6, offering the trade of pieces to ease the pressure on the d4 pawn. That is the standard plan for the side with the isolated pawn: trade the pieces that can blockade it.", fen: "r1bq1rk1/pp2bppp/4pn2/3n2B1/3P4/2NB1N2/PP3PPP/R2Q1R2 w - - 3 3", moves: ["Bxf6"] },
-      { text: "Black recaptures with the other knight. The lesson here is not the moves but the state of mind: White kept asking what the position needed while being afraid of the rating, and the position was equal all along.", fen: "r1bq1rk1/pp2bppp/4pB2/3n4/3P4/2NB1N2/PP3PPP/R2Q1R2 b - - 0 3", moves: ["Nxf6"] },
+      { text: "White takes the bishop on e7, because trading pieces is how the side with the isolated pawn eases the blockade: every piece that comes off makes the d4 pawn easier to hold.", fen: "r1bq1rk1/pp2bppp/1n2p3/3n2B1/3P4/2NB1N2/PP3PPP/R2Q1R2 w - - 3 3", moves: ["Bxe7"] },
+      { text: "The queen recaptures, and the game goes on level. The point is not the moves but the state of mind: White kept asking what the position needed instead of playing the rating, and the position was equal all along.", fen: "r1bq1rk1/pp2Bppp/1n2p3/3n4/3P4/2NB1N2/PP3PPP/R2Q1R2 b - - 0 3", moves: ["Qxe7"] },
     ],
     question: {
       "prompt": "What is the right way to face a much higher-rated opponent?",
