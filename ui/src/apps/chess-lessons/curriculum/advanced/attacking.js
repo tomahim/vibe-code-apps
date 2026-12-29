@@ -7,6 +7,99 @@ const topic = {
   lessons: [
     // LESSONS
     {
+      id: "sacrifices-to-open-lines",
+      title: "Sacrifices to Open Lines",
+      summary: "Give material to remove a defender and open the road to the king.",
+      steps: [
+        {
+          text: "When the king is boxed in by its own pieces, lines matter more than material. Bxf6 is the standard door-breaker: the bishop takes the defender and the g-file opens.",
+          pieces: { g1: "K", g5: "B", h5: "Q", g8: "k", f6: "n", g7: "p", h7: "p" },
+          moves: ["Bxf6"],
+          note: "The knight on f6 was holding g4, h5 and the diagonal to the king. Now the queen has room.",
+        },
+        {
+          text: "A real sacrifice gives material for a defender: the exchange is the common price for the piece that keeps the shelter together.",
+          pieces: { g1: "K", e1: "R", h5: "Q", e7: "n", g8: "k", f7: "p", g7: "p", h7: "p" },
+          moves: ["Rxe7"],
+          note: "Rxe7 removes the knight that defended g7 and f7. The rook is worth less than the attack.",
+        },
+        {
+          text: "Sacrifices are sound when what is left is enough. Count the attackers near the king and the defenders near it: two more attackers than defenders is the usual rule of thumb.",
+          pieces: { g1: "K", e1: "R", h5: "Q", g5: "N", g8: "k", f7: "p", g7: "p", h7: "p" },
+          highlight: ["h5", "g5", "e1"],
+          note: "Three attackers (queen, knight, rook) against two defenders (king and h7 pawn).",
+        },
+      ],
+      question: {
+        prompt: "When is a sacrifice to open lines sound?",
+        options: ["When you have more attackers near the king than defenders", "When it wins a pawn", "When it is the only move you can find"],
+        answer_index: 0,
+        explain: "Count first. Sacrifices pay when the pieces you keep are enough to finish the attack, which means more attackers than defenders.",
+      },
+    },
+    {
+      id: "attacking-a-fianchetto",
+      title: "Attacking a Fianchettoed King",
+      summary: "Break the g7 bishop's grip on the dark squares.",
+      steps: [
+        {
+          text: "Against a fianchetto, the bishop on g7 defends the dark squares around the king. The attack is aimed at the pawns in front of the king, not at the king itself.",
+          pieces: { g1: "K", e4: "P", h4: "P", g8: "k", f7: "p", g6: "p", h7: "p", g7: "B" },
+          highlight: ["g6", "h7"],
+          note: "The bishop on g7 is the defender. The pawns on g6 and h7 are the walls.",
+        },
+        {
+          text: "The h-pawn is the battering ram. h4-h5 attacks g6 and prepares to open the h-file, where the rook and queen want to be.",
+          pieces: { g1: "K", h4: "P", g8: "k", f7: "p", g6: "p", h7: "p", g7: "B" },
+          moves: ["h5"],
+          note: "h5 hits g6. After hxg6 the h-file is open for the rook.",
+        },
+        {
+          text: "The other lever is h6, which attacks the bishop itself. Drive the defender away or trade it, and the dark squares around the king become weak.",
+          pieces: { g1: "K", h5: "P", g8: "k", f7: "p", g6: "p", h7: "p", g7: "B" },
+          moves: ["h6"],
+          note: "The bishop on g7 has to move or be defended, and the pawn on h7 is now fixed.",
+        },
+      ],
+      question: {
+        prompt: "How do you attack a fianchettoed king?",
+        options: ["With h-pawns to break the shelter, and by trading off the g7 bishop", "By trading queens early", "By castling queenside"],
+        answer_index: 0,
+        explain: "The g7 bishop and the pawns in front of the king are the targets. h4-h5 and h6 break the shelter, and the h-file carries the rooks.",
+      },
+    },
+    {
+      id: "defending-against-attacks",
+      title: "Defending Against the Attack",
+      summary: "Trade the attackers, keep a defender home, strike in the centre.",
+      steps: [
+        {
+          text: "Defence starts before the attack lands. Keep one defender at home, do not move the pawns in front of your king without a reason, and trade the opponent's best attacking piece when you can.",
+          pieces: { g8: "k", f7: "p", g7: "p", h7: "p", f8: "r", g1: "K", h5: "Q", g5: "N", d1: "B" },
+          turn: "b",
+          note: "Black to move: offering the trade of the h5 queen or the g5 knight is the start of a good defence.",
+        },
+        {
+          text: "The counterattack in the centre is the standard answer. An opponent who throws pawns at your king has usually left the middle of the board to you.",
+          pieces: { g1: "K", h5: "Q", g5: "N", g8: "k", f7: "p", g7: "p", h7: "p", d5: "P", e4: "P", d7: "p", e7: "p" },
+          highlight: ["d5", "e4"],
+          note: "Pawns on d5 and e4: the centre is where White is thin, because the attack took the pieces away.",
+        },
+        {
+          text: "Giving material back to kill the attack is normal. An exchange or a pawn returned for the attacker's queen, or for two attacking pieces, is usually a good deal.",
+          pieces: { g8: "k", f7: "p", g7: "p", h7: "p", h5: "Q", g5: "N", g1: "K", e7: "Q", f8: "r" },
+          turn: "b",
+          note: "Black can offer the exchange of queens: with the queens off, the attack is over and the extra pawns do not matter.",
+        },
+      ],
+      question: {
+        prompt: "What is a good way to meet a kingside attack?",
+        options: ["Push the pawns in front of your king forward", "Counterattack in the centre and trade the attacker's key pieces", "Trade every piece you can"],
+        answer_index: 1,
+        explain: "The centre is where the attacker is weakest, and every attacking piece traded is one less problem. Pushing the pawns in front of the king makes it worse.",
+      },
+    },
+    {
       id: "attacking-the-uncastled-king",
       title: "Attacking the Uncastled King",
       summary: "A king in the centre is a target: open lines and get there first.",
