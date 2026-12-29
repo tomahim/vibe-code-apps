@@ -1,7 +1,7 @@
 // Checks the lesson data: legal move sequences, sensible positions, answerable questions.
 // Run with: node src/apps/chess-lessons/validate.mjs
 import { LEVELS } from "./curriculum/index.js";
-import { applyMove, inCheck, parseFen, parseSan, START_FEN, toFen } from "./engine.js";
+import { applyMove, inCheck, legalMoves, parseFen, parseSan, START_FEN, toFen } from "./engine.js";
 import { pos } from "./curriculum/helpers.js";
 
 const problems = [];
@@ -40,6 +40,12 @@ for (const level of LEVELS) {
             break;
           }
           position = applyMove(position, move);
+          if (san.includes("#")) {
+            const mate = inCheck(position, position.turn) && legalMoves(position).length === 0;
+            if (!mate) problems.push(`${where} step ${index + 1}: ${san} is labelled mate but is not mate in ${toFen(position)}`);
+          } else if (san.includes("+") && !inCheck(position, position.turn)) {
+            problems.push(`${where} step ${index + 1}: ${san} is labelled check but gives no check`);
+          }
         }
         const hasKings = position.board.includes("K") && position.board.includes("k");
         if (hasKings && inCheck(position, position.turn === "w" ? "b" : "w")) {

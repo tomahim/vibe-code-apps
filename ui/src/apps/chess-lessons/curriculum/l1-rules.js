@@ -195,12 +195,12 @@ export const playingTheGame = [
       },
       {
         text: "A king surrounded by his own pieces is not safe either. Here the rook lands on f8 and the black king is smothered by his own army.",
-        pieces: { h8: "k", g7: "p", h7: "p", b6: "r", a5: "q", b5: "r", b4: "p", c4: "b", c3: "n", d3: "n", f1: "R", h1: "K" },
+        pieces: { h8: "k", g7: "p", h7: "p", b6: "r", a5: "q", b5: "r", b4: "p", c4: "p", d4: "b", c3: "n", d3: "n", f1: "R", h1: "K" },
         show: "f1",
       },
       {
-        text: "Rook to f8, checkmate. You never take the king off the board: the game simply stops.",
-        pieces: { h8: "k", g7: "p", h7: "p", b6: "r", a5: "q", b5: "r", b4: "p", c4: "b", c3: "n", d3: "n", f1: "R", h1: "K" },
+        text: "Rook to f8, checkmate. Nothing can take the rook and nothing can step between: the black king has no square left. You never take the king off the board, the game simply stops.",
+        pieces: { h8: "k", g7: "p", h7: "p", b6: "r", a5: "q", b5: "r", b4: "p", c4: "p", d4: "b", c3: "n", d3: "n", f1: "R", h1: "K" },
         moves: ["Rf8#"],
       },
     ],
@@ -432,13 +432,13 @@ export const playingTheGame = [
         show: "h4",
       },
       {
-        text: "Here Black is three pawns up and offers a queen trade to make life easier, forgetting what the eighth rank was doing. White has exactly one check, and it is mate.",
-        fen: "3q2k1/1p3ppp/p7/2p5/1n6/4Q2P/5PP1/5BK1 w - - 0 1",
+        text: "Black is three pawns up and brings the queen to d4, forgetting what the eighth rank was doing. White has exactly one check, and it is mate.",
+        fen: "6k1/1p3ppp/p7/2p5/1n1q4/4Q2P/5PP1/5BK1 w - - 0 1",
         show: "e3",
       },
       {
-        text: "Queen to e8: the black queen has left the back rank undefended. That is a back rank mate.",
-        fen: "3q2k1/1p3ppp/p7/2p5/1n6/4Q2P/5PP1/5BK1 w - - 0 1",
+        text: "Queen to e8: the queen is on the eighth rank, the black king has no square, and nothing can take the queen or block the check. That is a back rank mate.",
+        fen: "6k1/1p3ppp/p7/2p5/1n1q4/4Q2P/5PP1/5BK1 w - - 0 1",
         moves: ["Qe8#"],
       },
       {
