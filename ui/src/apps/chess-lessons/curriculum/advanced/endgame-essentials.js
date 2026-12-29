@@ -1,0 +1,123 @@
+// Level 4, topic 4 - "Endgame Essentials".
+// Positions and moves taken from the course videos board frames.
+const lessons = [
+  {
+    id: "endgame-principles",
+    title: "Endgame Principles",
+    summary: "Don't rush, activate the king, and put your rooks behind passed pawns.",
+    steps: [
+      { text: "Endgames have their own rules. The first one the video gives is the simplest: do not rush. White is winning here, with pawns on a6 and b5 and a bishop against a bishop, and the temptation is to push a pawn at once.", fen: "kb6/8/P7/1P6/1B1K4/8/8/8 w - - 0 1" },
+      { text: "And this is what happens when you do. The pawn goes to b6, and Black has a resource that turns a win into a draw: the bishop comes to a7 and offers itself for the b-pawn. If White takes, the a-pawn falls and the position is a dead draw with the wrong bishop and a rook pawn.", fen: "kb6/8/P7/1P6/1B1K4/8/8/8 w - - 0 1", moves: ["b6"] },
+      { text: "The video's advice is to improve everything first: bring the king up, put the bishop on a better diagonal, and only push the pawn when the opponent has no counterplay left. A winning endgame is won by not allowing the one trick that saves the game.", fen: "kb6/8/PP6/8/1B1K4/8/8/8 b - - 0 1" },
+    ],
+    question: {
+      "prompt": "What is the first rule of a winning endgame?",
+      "options": [
+        "Do not rush: improve everything before you commit",
+        "Push the passed pawn at once",
+        "Trade every piece you can"
+      ],
+      "answer_index": 0,
+      "explain": "Rushing gives the defender the one resource that saves the game. Improve the king and the pieces first, then push."
+    },
+  },
+  {
+    id: "common-rook-endgames",
+    title: "Common Rook Endgames",
+    summary: "Rook against a pawn: cut the king off, or get behind the pawn.",
+    steps: [
+      { text: "Rook against a pawn is the most common ending in chess, and the result usually depends on one idea: the rook has to attack the pawn from behind, and the king has to be cut off from it.", fen: "8/8/8/6P1/8/5K2/8/2r5 w - - 0 1" },
+      { text: "White brings the king up to escort the pawn. The king and the pawn have to travel together; a pawn that runs ahead of its king is lost.", fen: "8/8/8/6P1/8/5K2/8/2r5 w - - 0 1", moves: ["Kf4"] },
+      { text: "Black cuts the king off along the fifth rank. This is the drawing method: keep the rook in front of the pawn, and keep the king away from it.", fen: "8/8/8/6P1/5K2/8/8/2r5 b - - 1 1", moves: ["Rc5"] },
+      { text: "White pushes.", fen: "8/8/8/2r3P1/5K2/8/8/8 w - - 2 2", moves: ["g6"] },
+      { text: "Black keeps the rook in front of the pawn, one rank at a time.", fen: "8/8/6P1/2r5/5K2/8/8/8 b - - 0 2", moves: ["Rc6"] },
+      { text: "White pushes again.", fen: "8/8/2r3P1/8/5K2/8/8/8 w - - 1 3", moves: ["g7"] },
+      { text: "And the rook comes back with check, which is the point of the method. The king has to move, the pawn is left alone, and the rook takes it. That is why rook endings are drawn so often: the defender only needs this one idea.", fen: "8/6P1/2r5/8/5K2/8/8/8 b - - 0 3", moves: ["Rf6+"] },
+    ],
+    question: {
+      "prompt": "How does the rook draw against a lone pawn?",
+      "options": [
+        "Stay in front of the pawn and cut the king off",
+        "Attack the king",
+        "Trade itself for the pawn at once"
+      ],
+      "answer_index": 0,
+      "explain": "The rook stays in front of the pawn and checks the king from behind it. The king can never escort the pawn, and the pawn falls."
+    },
+  },
+  {
+    id: "king-opposition",
+    title: "King Opposition",
+    summary: "Two kings facing each other with one square between them: whoever must move, loses ground.",
+    steps: [
+      { text: "Opposition is the whole theory of king and pawn endings. The kings face each other with one square between them, and the side that has to move must give way. Here White has the pawn and wants to reach one of the three key squares in front of it.", fen: "8/3k4/8/3K4/3P4/8/8/8 w - - 0 1" },
+      { text: "White takes the opposition. Black has to move, so Black must step aside, and White's king gets to a key square.", fen: "8/3k4/8/3K4/3P4/8/8/8 w - - 0 1", moves: ["Ke5"] },
+      { text: "Black retreats, keeping in front of the pawn for as long as possible.", fen: "8/3k4/8/4K3/3P4/8/8/8 b - - 1 1", moves: ["Ke7"] },
+      { text: "And White pushes the pawn with the king in front of it. That is the winning method: the king leads, the pawn follows, and the opposition decides who gets to the key square first.", fen: "8/4k3/8/4K3/3P4/8/8/8 w - - 2 2", moves: ["d5"] },
+    ],
+    question: {
+      "prompt": "Who benefits from the opposition?",
+      "options": [
+        "The side that does not have to move",
+        "The side with the pawn",
+        "The side with more space"
+      ],
+      "answer_index": 0,
+      "explain": "The kings face each other, so the side that must move has to give ground. Having the opposition means your opponent has to move."
+    },
+  },
+  {
+    id: "zugzwang",
+    title: "Zugzwang",
+    summary: "When every move makes the position worse, and you still have to move.",
+    steps: [
+      { text: "Zugzwang is the strange situation where you would be fine if you could pass, but you have to move. Here the kings and pawns are locked together, and whoever has to move must give something up.", fen: "8/8/8/5Kp1/6Pk/8/8/8 w - - 0 1" },
+      { text: "White steps back, and that is the losing move: the king can no longer defend the g4 pawn.", fen: "8/8/8/5Kp1/6Pk/8/8/8 w - - 0 1", moves: ["Ke4"] },
+      { text: "Black takes it, and the pawn ending is won for Black. The lesson is not this move but the idea: in an endgame, the obligation to move is itself a weakness, and you can win by taking every square away from your opponent.", fen: "8/8/8/6p1/4K1Pk/8/8/8 b - - 1 1", moves: ["Kxg4"] },
+      { text: "The second position is the pure version. Black's king is stuck in the corner, White's king and pawn are on the sixth and seventh, and Black has one pawn move left on the queenside.", fen: "7k/8/1p4KP/p7/P7/8/8/8 w - - 0 1" },
+      { text: "White plays the waiting move. Black's king cannot move, and Black's pawn move loses the pawn race, so Black is in zugzwang: every legal move loses.", fen: "7k/8/1p4KP/p7/P7/8/8/8 w - - 0 1", moves: ["h7"] },
+    ],
+    question: {
+      "prompt": "What is zugzwang?",
+      "options": [
+        "Being forced to move when every move is bad",
+        "Being a pawn down",
+        "Having no legal moves at all"
+      ],
+      "answer_index": 0,
+      "explain": "Zugzwang is having to move when any move makes things worse. Having no legal move at all is stalemate, which is a draw."
+    },
+  },
+  {
+    id: "opposite-coloured-bishops",
+    title: "Opposite-Coloured Bishops",
+    summary: "Bishops that never meet: draws that should be lost, and mates that come from nowhere.",
+    steps: [
+      { text: "When the bishops are on opposite colours they can never attack each other, and that changes everything. Endgames that look lost become drawn, and attacks that look impossible become mating attacks. Here White is winning, but only with the right idea.", fen: "k1K5/p7/P2p4/1PbPp3/5p2/6p1/8/5B2 w - - 0 1" },
+      { text: "The bishop takes the long light-squared diagonal. Notice what it does: it watches the black pawn on g3 and it points at the a8 corner where the black king lives.", fen: "k1K5/p7/P2p4/1PbPp3/5p2/6p1/8/5B2 w - - 0 1", moves: ["Bh3"] },
+      { text: "Black pushes the pawn, threatening to promote.", fen: "k1K5/p7/P2p4/1PbPp3/5p2/6pB/8/8 b - - 1 1", moves: ["g2"] },
+      { text: "And White ignores it. The bishop goes to d7, and the threat is Bc6 mate, because the dark-squared bishop on c5 cannot defend a single light square.", fen: "k1K5/p7/P2p4/1PbPp3/5p2/7B/6p1/8 w - - 0 2", moves: ["Bd7"] },
+      { text: "Black promotes, a move too late.", fen: "k1K5/p2B4/P2p4/1PbPp3/5p2/8/6p1/8 b - - 1 2", moves: ["g1=Q"] },
+      { text: "And White mates anyway. A new queen on the board and it does not matter, because the dark-squared bishop was never able to cover the light squares around its own king.", fen: "k1K5/p2B4/P2p4/1PbPp3/5p2/8/8/6q1 w - - 0 3", moves: ["Bc6#"] },
+    ],
+    question: {
+      "prompt": "Why are opposite-coloured bishops so drawish in endgames?",
+      "options": [
+        "Each bishop can never defend the squares the other attacks",
+        "They are weaker than same-coloured bishops",
+        "They cannot be traded"
+      ],
+      "answer_index": 0,
+      "explain": "One bishop covers only light squares and the other only dark ones, so a defender can hold positions that would be lost with the bishops on the same colour."
+    },
+  },
+];
+
+const topic = {
+  id: "endgame-essentials",
+  title: "Endgame Essentials",
+  subtitle: "Technique you need before the endgame arrives",
+  lessons,
+};
+
+export default topic;

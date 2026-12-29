@@ -3,100 +3,7 @@ const topic = {
   title: "Advanced Endgames",
   subtitle: "Technique in the endings that decide games",
   lessons: [
-    // LESSONS
-    {
-      id: "queen-vs-pawn",
-      title: "Queen Against a Pawn",
-      summary: "A queen beats a pawn on the seventh, with two exceptions.",
-      steps: [
-        {
-          text: "A lone queen normally beats a pawn on the seventh. The queen checks from a distance, the attacking king walks closer, and the pawn is lost.",
-          pieces: { h1: "K", d6: "Q", b2: "P", a1: "k" },
-          highlight: ["b2"],
-          note: "Black is one square from promoting, and still loses: the queen has room to check and the white king is coming.",
-        },
-        {
-          text: "The exceptions are the rook pawn and the bishop pawn, when the defending king stands in front of its pawn. The queen has no way in without stalemate.",
-          pieces: { h1: "K", c2: "Q", a1: "k", a2: "P" },
-          arrows: [["c2", "a2"]],
-          note: "Taking the a2 pawn is a draw: king and queen against a bare king is not a win once the queen is gone.",
-        },
-        {
-          text: "Against other pawns the method is patience: check only to gain time, bring the king up, and force the defending king in front of its own pawn. Then the queen takes it.",
-          pieces: { h1: "K", d6: "Q", b2: "P", a1: "k" },
-          arrows: [["h1", "g2"], ["d6", "d1"]],
-          note: "The king comes to g2, then the checks drive the black king to a1 and the pawn falls.",
-        },
-      ],
-      question: {
-        prompt: "Which pawns on the seventh are hardest for a lone queen to beat?",
-        options: ["Centre pawns", "Rook and bishop pawns, with the defending king in front", "Knight pawns"],
-        answer_index: 1,
-        explain: "A rook pawn or bishop pawn with the king in front can hold a draw, because the stronger side has no way to make progress without stalemate.",
-      },
-    },
-    {
-      id: "trading-into-a-win",
-      title: "Trading Into a Winning Endgame",
-      summary: "Simplify when the ending is better, not just because you are ahead.",
-      steps: [
-        {
-          text: "Every trade changes the ending. A queen trade usually helps the side that is ahead in material: the weaker side loses the piece that could create chances.",
-          pieces: { a1: "K", d1: "Q", a8: "k", d8: "q", b5: "P" },
-          highlight: ["d1", "d8"],
-          note: "With the queens off, White is simply a pawn up in a quiet position.",
-        },
-        {
-          text: "Rook trades work the same way. A pawn up with rooks on the board is harder to convert than the same pawn up in a king and pawn ending you can calculate.",
-          pieces: { a1: "K", h1: "R", a8: "k", h8: "r", b4: "P" },
-          highlight: ["h1", "h8"],
-          note: "Trading rooks here leaves White a pawn up, and the pawn ending is a known win.",
-        },
-        {
-          text: "But do not trade into a drawn ending by habit. A rook and pawn against a rook is not always won, and opposite-coloured bishops are usually drawn even two pawns down.",
-          pieces: { a1: "K", c4: "B", a8: "k", f8: "B", b6: "P" },
-          note: "The bishops can never attack each other's squares: a fortress for the defender.",
-        },
-      ],
-      question: {
-        prompt: "When is it right to trade pieces?",
-        options: ["When the ending that results is better for you", "Whenever you are ahead in material", "Always, to reduce risk"],
-        answer_index: 0,
-        explain: "Count the ending first. Trades help the side whose remaining pieces and pawns are better, which is not always the side that is ahead.",
-      },
-    },
-    {
-      id: "rook-endgame-activity",
-      title: "Rook Endgames: The Active Rook",
-      summary: "In rook endings, where the rook stands matters more than a pawn.",
-      steps: [
-        {
-          text: "Rook endings are the most common endings in chess, and most are decided by activity, not by a pawn. A rook that cuts the enemy king off or attacks pawns from behind is worth more than one that sits at home defending.",
-          pieces: { e1: "K", h1: "R", e8: "k", e6: "p", h7: "p" },
-          highlight: ["h1"],
-          note: "This rook defends nothing. It is free to go where the play is.",
-        },
-        {
-          text: "The classic job is to cut the king off. From the fifth rank the rook takes squares away from the black king and lets your own king walk forward.",
-          pieces: { e1: "K", h5: "R", e8: "k", a7: "p", b7: "p" },
-          arrows: [["h5", "e5"]],
-          note: "While the rook sits on the fifth rank, the black king cannot cross it.",
-        },
-        {
-          text: "A rook behind a passed pawn stays active for as long as the pawn lives: it pushes the pawn forward and checks the king from behind.",
-          pieces: { g1: "K", a1: "R", a5: "P", h8: "k" },
-          highlight: ["a1"],
-          note: "Behind the pawn is the good square. In front of it, the rook blocks its own pawn.",
-        },
-      ],
-      question: {
-        prompt: "Which rook is better in a rook ending?",
-        options: ["The one defending the pawns at home", "The one that is active: cutting the king off or attacking pawns", "They are always equal"],
-        answer_index: 1,
-        explain: "Rook endings are won by the active rook. Defence of a pawn matters far less than what the rook is doing.",
-      },
-    },
-    {
+{
       id: "lucena-position",
       title: "The Lucena Position",
       summary: "The standard win with a rook and a pawn on the seventh.",
@@ -127,7 +34,7 @@ const topic = {
         explain: "The rook goes to the fourth rank so that it can block the black rook's check, and the white king has a square to step to. Then the pawn promotes.",
       },
     },
-    {
+{
       id: "philidor-position",
       title: "The Philidor Position",
       summary: "The drawing setup against a rook and pawn.",
@@ -160,7 +67,7 @@ const topic = {
         explain: "The rook on the third rank stops the attacking king, and once the pawn reaches the third rank the rook drops back to check from behind. White draws.",
       },
     },
-  ],
+    ],
 };
 
 export default topic;
