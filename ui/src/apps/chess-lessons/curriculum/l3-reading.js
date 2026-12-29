@@ -210,36 +210,32 @@ export const readingTheBoard = [
   {
     id: "advanced-notation",
     title: "Advanced Chess Notation",
-    summary: "Checks, mates, castling, disambiguation, and the annotation marks.",
+    summary: "Checks, mates, castling, disambiguation and the annotation marks, written the way the video does it.",
     steps: [
-      {
-        text: "You already know the squares and the pieces. Notation adds symbols: + for check, # for mate, 0-0 for castling kingside and 0-0-0 for queenside.",
-        fen: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
-      },
-      {
-        text: "When two pieces can reach the same square, you name the one that moves by its file or rank: Rad1, or R1d2. Without it the move is ambiguous.",
-        fen: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
-      },
-      {
-        text: "Captures use x, promotion uses =, and en passant is written like any other pawn capture. hxg6 is a capture by the h-pawn onto g6.",
-        fen: "4k3/8/8/6pP/8/8/8/4K3 w - g6 0 1",
-        moves: ["hxg6"],
-      },
-      {
-        text: "Annotators add marks: ! for a good move, ? for a mistake, ?? for a blunder, !? for interesting and ?! for dubious. A brilliant move can earn !!.",
-        fen: "4k3/8/8/6pP/8/8/8/4K3 w - g6 0 1",
-      },
+      { text: "Notation is how a game is written down. Here White has given up a piece to drag the black king out, and the move is a pawn push to h5. We write the square the pawn lands on, h5, and add + because it is check: the pawn on h5 hits the king on g6.", fen: "r1bq1r2/pp2n1p1/4p1k1/3pPpN1/1b1n2QP/2N5/PP3PP1/R1B1K2R w - - 0 1", moves: ["h5+"] },
+      { text: "Black has one move. We write the piece letter K and the square, Kh6.", fen: "r1bq1r2/pp2n1p1/4p1k1/3pPpNP/1b1n2Q1/2N5/PP3PP1/R1B1K2R b - - 0 1", moves: ["Kh6"] },
+      { text: "Now the famous move. A capture is written with the piece letter, then x, then the square: Nxe6. The knight left g5, so the bishop on c1 now hits the king on h6 along the diagonal. That is a discovered check, so we add +: Nxe6+.", fen: "r1bq1r2/pp2n1p1/4p2k/3pPpNP/1b1n2Q1/2N5/PP3PP1/R1B1K2R w - - 1 2", moves: ["Nxe6+"] },
+      { text: "Black blocks the bishop by pushing the g-pawn two squares, from g7 to g5. A pawn move needs no piece letter, just the destination: g5.", fen: "r1bq1r2/pp2n1p1/4N2k/3pPp1P/1b1n2Q1/2N5/PP3PP1/R1B1K2R b - - 0 2", moves: ["g5"] },
+      { text: "The pawn on h5 can take it in passing, because the black pawn crossed the square the white pawn attacks. En passant is written like any pawn capture: the file of the capturing pawn, x, the square it lands on. hxg6. The h-file is now open for the rook on h1 and the bishop on c1 is uncovered as well, so it is a double check, and in the video this is the move that finishes the game: hxg6+.", fen: "r1bq1r2/pp2n3/4N2k/3pPppP/1b1n2Q1/2N5/PP3PP1/R1B1K2R w - g6 0 3", moves: ["hxg6+"] },
+      { text: "In the next game both sides castle on opposite wings. Castling is written 0-0 when the king goes to the g-file and the rook jumps to f1: two squares between them on the kingside.", fen: "r3kb1r/ppqb1p1p/2n1p3/2p1P3/2PpPB2/3B1N2/PP4PP/R2QK2R w KQkq - 0 1", moves: ["O-O"] },
+      { text: "On the queenside the king travels three squares, so the notation takes three zeros: 0-0-0. Black's rook from a8 lands on d8.", fen: "r3kb1r/ppqb1p1p/2n1p3/2p1P3/2PpPB2/3B1N2/PP4PP/R2Q1RK1 b kq - 1 1", moves: ["O-O-O"] },
+      { text: "White wants the knight on d2, but both knights, on b1 and f3, can reach that square. So the move names which one: the file the knight comes from, then the destination. Nbd2.", fen: "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 1", moves: ["Nbd2"] },
+      { text: "The same problem with rooks. Both rooks can go to c1, so the one on the a-file is named: Rac1.", fen: "r5k1/5ppp/2p1p3/8/r7/P5P1/1P3P1P/R2R2K1 w - - 0 1", moves: ["Rac1"] },
+      { text: "Now Black has the same choice. The rook on a8 cannot leave, because Rd8 is mate, so the rook on the fourth rank has to do the job. When the two pieces share a file, the notation uses the rank: R4a6.", fen: "r5k1/5ppp/2p1p3/8/r7/P5P1/1P3P1P/2RR2K1 b - - 1 1", moves: ["R4a6"] },
+      { text: "Annotated games add marks after the move to say how good it was. White starts a queenside push here with a4.", fen: "r2q1rk1/ppp2ppp/1bn2n2/1B1p2B1/1P1P4/2P2Q1P/P4PP1/RN3R2 w - - 0 1", moves: ["a4"] },
+      { text: "Black should answer a5 and block. Playing a6 instead is a serious mistake, and an annotator writes it 12...a6? The question mark means the move loses ground.", fen: "r2q1rk1/ppp2ppp/1bn2n2/1B1p2B1/PP1P4/2P2Q1P/5PP1/RN3R2 b - a3 0 1", moves: ["a6"] },
+      { text: "White closes the position on the queenside and shuts the black bishop on b6 out of the game for good. A move that strong gets an exclamation mark: 14.a5!", fen: "r2q1rk1/1pp2ppp/pbn2n2/1B1p2B1/PP1P4/2P2Q1P/5PP1/RN3R2 w - - 0 2", moves: ["a5"] },
+      { text: "The bishop has to go back, and it is now buried behind its own pawns. That is why the marks matter: they record the moment the game turned.", fen: "r2q1rk1/1pp2ppp/pbn2n2/PB1p2B1/1P1P4/2P2Q1P/5PP1/RN3R2 b - - 0 2", moves: ["Ba7"] },
     ],
     question: {
-          "prompt": "What does \"?!\" after a move mean?",
-          "options": [
-                "A dubious move",
-                "A brilliant move",
-                "A blunder"
-          ],
-          "answer_index": 0,
-          "explain": "?! is dubious: it looks like something but is probably not. !? is the interesting one."
+      "prompt": "Two rooks on the a-file can both reach a6. How is the move written?",
+      "options": [
+        "R4a6, naming the rank of the rook that moves",
+        "Ra6, the simplest form",
+        "Raa6, naming the file twice"
+      ],
+      "answer_index": 0,
+      "explain": "When the two pieces share a file, the rank tells them apart: R4a6. When they share a rank, the file does the job: Rac1."
     },
   },
 ];
-
