@@ -223,7 +223,9 @@ export function applyMove(pos, move) {
 
   next.board[move.from] = "";
   if (move.enPassant) {
-    next.board[at(rankOf(move.to) + (color === "w" ? 1 : -1), fileOf(move.to))] = "";
+    // The captured pawn stands on the square the capturing pawn passed over,
+    // one rank behind the destination for White and one rank ahead for Black.
+    next.board[at(rankOf(move.to) + (color === "w" ? -1 : 1), fileOf(move.to))] = "";
   }
   next.board[move.to] = move.promo && kind === "p"
     ? (color === "w" ? move.promo.toUpperCase() : move.promo)
