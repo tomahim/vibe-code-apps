@@ -5,35 +5,133 @@ const topic = {
   lessons: [
     // LESSONS
     {
-      id: "the-quiet-move",
-      title: "The Quiet Move",
-      summary: "A move that makes a threat can beat any check.",
+      id: "exchange-sacrifices",
+      title: "Exchange Sacrifices",
+      summary: "Giving a rook for a minor piece to open lines, to fix a structure, or to keep a bad position alive.",
       steps: [
         {
-          text: "The strongest move in a combination is often not a check and not a capture. A quiet move that creates a threat the opponent cannot answer is harder to meet than any check.",
-          pieces: { g1: "K", d1: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
-          highlight: ["b7", "f7"],
-          note: "Two loose pawns, one queen: look for a move that hits both.",
+          text: "An exchange sacrifice is giving a rook for a minor piece. It sounds like a bad trade, and it usually is if you count material only. The point is what the rook buys: lines, a defender removed, or a structure you can live with. In this position White has just played g4, so the knight has to go back to f6, and Black has two bishops, a rook on c4 and the queen on a5 aimed at White's castled king.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q6n/1br1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
         },
         {
-          text: "Qb3 is quiet: no check, no capture. It attacks the pawn on b7 and the pawn on f7 at the same time, and Black can only defend one of them.",
-          pieces: { g1: "K", d1: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
-          moves: ["Qb3"],
-          note: "The diagonal b3-c4-d5-e6-f7 and the b-file: two targets from one square.",
+          text: "The knight jumps in and hits both the knight on e2 and the rook on h1. White has to deal with two things at once.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q6n/1br1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
+          moves: ["Ng3"],
         },
         {
-          text: "Quiet moves are how combinations are finished when checks run out. Before you give up on a position, look for the move that makes a threat instead of answering one.",
-          pieces: { g1: "K", b3: "Q", g8: "k", b7: "p", f7: "p", h7: "p" },
-          turn: "b",
-          arrows: [["b3", "b7"], ["b3", "f7"]],
-          note: "Black to move with two threats on the board: one of the pawns is lost.",
+          text: "In the game White takes the knight, which is exactly what Black wants: the knight on c3 has just lost the piece that was holding White's position together.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q7/1br1P1P1/2N1BPn1/PPPQN3/1K1R3R w - - 1 2",
+          moves: ["Nxg3"],
+        },
+        {
+          text: "Now the exchange sacrifice works. The rook takes the c3 knight and White cannot accept it: after bxc3 the queen comes to a2 with check and a1 is mate. The video shows the difference from playing it a move earlier: with the knight still on e2 and Black sacrificing at once, White recaptures with the knight, then Qxc3 vacates d2 and the king escapes to c1. Timing is the whole idea.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q7/1br1P1P1/2N1BPN1/PPPQ4/1K1R3R b - - 0 2",
+          moves: ["Rxc3"],
+        },
+        {
+          text: "White takes the rook, because the alternative is losing the knight for nothing.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q7/1b2P1P1/2r1BPN1/PPPQ4/1K1R3R w - - 0 3",
+          moves: ["bxc3"],
+        },
+        {
+          text: "The queen takes the a2 pawn with check.",
+          fen: "r5k1/pp2pppp/2p1b1p1/q7/1b2P1P1/2P1BPN1/P1PQ4/1K1R3R b - - 0 3",
+          moves: ["Qxa2+"],
+        },
+        {
+          text: "The king has to go to the first rank: d2 is taken by White's own queen, so there is no escape square left.",
+          fen: "r5k1/pp2pppp/2p1b1p1/8/1b2P1P1/2P1BPN1/q1PQ4/1K1R3R w - - 0 4",
+          moves: ["Kc1"],
+        },
+        {
+          text: "And the queen drops to a1: mate. Black has the material back and the attack as well, which is the whole point of the sacrifice.",
+          fen: "r5k1/pp2pppp/2p1b1p1/8/1b2P1P1/2P1BPN1/q1PQ4/2KR3R b - - 1 4",
+          moves: ["Qa1+"],
+        },
+        {
+          text: "Not every exchange sacrifice is about mate. In this game Timman has just played f6, hitting the knight on e5, and Andersson ignores it: there is no attack on the king here, so this one is a positional exchange sacrifice.",
+          fen: "2r1kb1r/p5pp/4pp2/npP1N3/bR6/2P1B1P1/P2KPPBP/1R6 w - - 0 1",
+        },
+        {
+          text: "The rook takes the b5 pawn and offers itself.",
+          fen: "2r1kb1r/p5pp/4pp2/npP1N3/bR6/2P1B1P1/P2KPPBP/1R6 w - - 0 1",
+          moves: ["Rxb5"],
+        },
+        {
+          text: "Black takes the rook.",
+          fen: "2r1kb1r/p5pp/4pp2/nRP1N3/b7/2P1B1P1/P2KPPBP/1R6 b - - 0 1",
+          moves: ["Bxb5"],
+        },
+        {
+          text: "The other rook recaptures on b5, and the account is a rook for a bishop and a pawn.",
+          fen: "2r1kb1r/p5pp/4pp2/nbP1N3/8/2P1B1P1/P2KPPBP/1R6 w - - 0 2",
+          moves: ["Rxb5"],
+        },
+        {
+          text: "Black takes the knight while he can.",
+          fen: "2r1kb1r/p5pp/4pp2/nRP1N3/8/2P1B1P1/P2KPPBP/8 b - - 0 2",
+          moves: ["fxe5"],
+        },
+        {
+          text: "And White takes the knight on a5. White has given a rook for a knight and a pawn, and in return has two bishops pointing at the queenside, a passed pawn on c5, and a black army sitting on the back rank.",
+          fen: "2r1kb1r/p5pp/4p3/nRP1p3/8/2P1B1P1/P2KPPBP/8 w - - 0 3",
+          moves: ["Rxa5"],
+        },
+        {
+          text: "Black has to defend the a7 pawn.",
+          fen: "2r1kb1r/p5pp/4p3/R1P1p3/8/2P1B1P1/P2KPPBP/8 b - - 0 3",
+          moves: ["Rc7"],
+        },
+        {
+          text: "White grabs more space and prepares Rxa7. A passed a-pawn is coming, and the black rooks have nowhere to go. Material was not the point of this sacrifice; the position was.",
+          fen: "4kb1r/p1r3pp/4p3/R1P1p3/8/2P1B1P1/P2KPPBP/8 w - - 1 4",
+          moves: ["c6"],
+        },
+        {
+          text: "The third one is the hardest to see: an exchange sacrifice played purely to defend. Botvinnik has the black pieces, his pawns are doubled on the c-file, and White's plan is to win the c5 pawn with Qf2 and Na4 and then simply be a pawn up with no counterplay for Black.",
+          fen: "1r1r2k1/2b1q1pp/b1p3pp/p1p1p3/2P1P3/1PN1BP2/P1Q3PP/1R1R2K1 b - - 0 1",
+        },
+        {
+          text: "The rook steps into the middle of the board and offers itself. Black is not attacking anything: the idea is to fix the pawn structure and keep the position closed.",
+          fen: "1r1r2k1/2b1q1pp/b1p3pp/p1p1p3/2P1P3/1PN1BP2/P1Q3PP/1R1R2K1 b - - 0 1",
+          moves: ["Rd4"],
+        },
+        {
+          text: "White declines for the moment and hits the rook.",
+          fen: "1r4k1/2b1q1pp/b1p3pp/p1p1p3/2PrP3/1PN1BP2/P1Q3PP/1R1R2K1 w - - 1 2",
+          moves: ["Ne2"],
+        },
+        {
+          text: "And Botvinnik ignores it. The bishop on a6 was doing nothing, so it steps to a better diagonal while the rook waits to be taken.",
+          fen: "1r4k1/2b1q1pp/b1p3pp/p1p1p3/2PrP3/1P2BP2/P1Q1N1PP/1R1R2K1 b - - 2 2",
+          moves: ["Bc8"],
+        },
+        {
+          text: "White takes the exchange.",
+          fen: "1rb3k1/2b1q1pp/2p3pp/p1p1p3/2PrP3/1P2BP2/P1Q1N1PP/1R1R2K1 w - - 3 3",
+          moves: ["Nxd4"],
+        },
+        {
+          text: "The c-pawn recaptures, and everything changes: the doubled pawns are gone, Black has a passed pawn on d4, and that pawn sits on the only open file, so White's two rooks have nowhere to come in.",
+          fen: "1rb3k1/2b1q1pp/2p3pp/p1p1p3/2PNP3/1P2BP2/P1Q3PP/1R1R2K1 b - - 0 3",
+          moves: ["cxd4"],
+        },
+        {
+          text: "White plays the bishop to f2. The video points out that Bd2 kept the advantage, with a3 and b4 coming to open the queenside for the rooks.",
+          fen: "1rb3k1/2b1q1pp/2p3pp/p3p3/2PpP3/1P2BP2/P1Q3PP/1R1R2K1 w - - 0 4",
+          moves: ["Bf2"],
+        },
+        {
+          text: "And Black gets a strong pawn centre. White's extra exchange is worth little if the rooks cannot get into the game, and Botvinnik went on to win on the kingside. A defensive exchange sacrifice is a way of turning a lost position into a playable one.",
+          fen: "1rb3k1/2b1q1pp/2p3pp/p3p3/2PpP3/1P3P2/P1Q2BPP/1R1R2K1 b - - 1 4",
+          moves: ["c5"],
         },
       ],
       question: {
-        prompt: "What makes a quiet move strong?",
-        options: ["It makes a threat the opponent cannot meet", "It keeps the position safe", "It avoids trades"],
+        prompt: "What does an exchange sacrifice give up?",
+        options: ["A rook for a minor piece","A queen for two rooks","A bishop for a knight"],
         answer_index: 0,
-        explain: "Checks force a reply for one move. A quiet threat forces a reply that loses something, because the opponent has to solve a problem you chose.",
+        explain: "An exchange sacrifice is a rook for a bishop or knight. You play it for the lines or the structure it buys, not for material, and the video shows it used for attack, for a better position, and for defence.",
       },
     },
     {
