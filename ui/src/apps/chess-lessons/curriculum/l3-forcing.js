@@ -1,0 +1,188 @@
+// Level 3, topic 4 - "Forcing Moves".
+// Follows the course videos: same positions, same order.
+export const forcingMoves = [
+  {
+    id: "powerful-moves",
+    title: "Powerful Moves",
+    summary: "Checks and threats your opponent has to answer.",
+    steps: [
+      {
+        text: "A powerful move is a forcing move: a check, a mate threat, or an attack on something that cannot be ignored. The point is not to win material immediately, but to make the opponent react to you.",
+        fen: "r4r1k/p5p1/1p1b4/2pBR3/2P5/1P1q3P/P4PP1/2R1Q1K1 w - - 0 1",
+      },
+      {
+        text: "Rh5 checks the king, and the bishop on d5 takes away its escape squares. Black has to block with the queen.",
+        fen: "r4r1k/p5p1/1p1b4/2pBR3/2P5/1P1q3P/P4PP1/2R1Q1K1 w - - 0 1",
+        moves: ["Rh5+"],
+      },
+      {
+        text: "Qh7 is the only block, and then the rook simply takes the queen: Rxh7. One check won a queen for a rook.",
+        fen: "r4r1k/p5pQ/1p1b4/2pB3R/2P5/1P6/P4PP1/2R1Q1K1 b - - 0 1",
+      },
+      {
+        text: "A pawn can be a powerful move too. d4 hits the bishop on c5, and after it retreats to d6, e5 forks the bishop and the knight on f6.",
+        fen: "r1b2rk1/p1ppqppp/1pn2n2/2b5/2B1P3/2P2N2/PP1P1PPP/RNBQR1K1 w - - 0 1",
+        moves: ["d4"],
+      },
+      {
+        text: "And a powerful move can simply gain time: develop with a threat, and the opponent spends a move answering instead of developing.",
+        fen: "r1b2rk1/p1ppqppp/1pnb1n2/8/2BPP3/2P2N2/PP3PPP/RNBQR1K1 w - - 0 1",
+      },
+    ],
+    question: {
+          "prompt": "What makes a move powerful?",
+          "options": [
+                "The opponent has to answer it, so you gain time",
+                "It wins material immediately",
+                "It is played with the queen"
+          ],
+          "answer_index": 0,
+          "explain": "Force first. Every move your opponent must answer is a move they cannot use for their own plan."
+    },
+  },
+  {
+    id: "combinations",
+    title: "Combinations",
+    summary: "Forcing moves in a row that end in mate.",
+    steps: [
+      {
+        text: "A combination is a short chain of forcing moves that you can see to the end. The Opera Game finish is the famous example.",
+        fen: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1",
+      },
+      {
+        text: "Qb8+ throws the queen at the knight that guards d8. Black has to take.",
+        fen: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1",
+        moves: ["Qb8+"],
+      },
+      {
+        text: "Nxb8, and the knight has left the d-file. Rd8 is mate, with the bishop on g5 covering the escape square.",
+        fen: "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w - - 0 1",
+        moves: ["Rd8#"],
+      },
+      {
+        text: "The same shape with a bishop at the end: Qxc6+ forces bxc6, and Ba6 is mate.",
+        fen: "2krr3/pp1n1ppp/2p1pn2/8/5B2/2PB1Q1P/PPP2PP1/3RR1K1 w - - 0 1",
+        moves: ["Qxc6+"],
+      },
+    ],
+    question: {
+          "prompt": "What is a combination?",
+          "options": [
+                "A chain of forcing moves with a known end",
+                "Any two-move plan",
+                "A trade of pieces"
+          ],
+          "answer_index": 0,
+          "explain": "Every move in the chain forces the reply, so you can calculate it to the end."
+    },
+  },
+  {
+    id: "checkmate-in-3",
+    title: "Checkmate in 3 Moves",
+    summary: "Three of your moves and two of theirs.",
+    steps: [
+      {
+        text: "Mate in three means three of your moves, with two replies from your opponent in between. Start with your most forcing moves.",
+        fen: "r5k1/1bp3pp/rp6/3N4/4P3/P4R2/6PP/5RK1 w - - 0 1",
+      },
+      {
+        text: "Ne7+ drives the king into the corner. Now f8 is defended only once.",
+        fen: "r5k1/1bp3pp/rp6/3N4/4P3/P4R2/6PP/5RK1 w - - 0 1",
+        moves: ["Ne7+"],
+      },
+      {
+        text: "Kh8, and Rf8+ forces the rook to take.",
+        fen: "r6k/1bp1N1pp/rp6/8/4P3/P4R2/6PP/5RK1 w - - 0 1",
+        moves: ["Rf8+"],
+      },
+      {
+        text: "Rxf8, and the second rook comes down: Rxf8 is mate.",
+        fen: "5r1k/1bp1N1pp/rp6/8/4P3/P7/6PP/5RK1 w - - 0 1",
+        moves: ["Rxf8#"],
+      },
+    ],
+    question: {
+          "prompt": "Where do you start when looking for mate in three?",
+          "options": [
+                "With your most forcing moves: checks first",
+                "With the quietest move",
+                "With a pawn move"
+          ],
+          "answer_index": 0,
+          "explain": "Checks cut the tree down. If the checks do not work, look at the biggest threats."
+    },
+  },
+  {
+    id: "queen-sacrifices",
+    title: "Queen Sacrifices",
+    summary: "Giving the strongest piece to finish the game.",
+    steps: [
+      {
+        text: "Sacrificing the queen feels wrong, which is exactly why it works. If the queen goes and mate follows, the material never mattered.",
+        fen: "5r2/1q3pkp/5Np1/2Q3P1/8/7b/5P1P/4R1K1 w - - 0 1",
+      },
+      {
+        text: "Qxf8+ forces the king to take: the queen buys the back rank.",
+        fen: "5r2/1q3pkp/5Np1/2Q3P1/8/7b/5P1P/4R1K1 w - - 0 1",
+        moves: ["Qxf8+"],
+      },
+      {
+        text: "Kxf8, and Re8 comes with check: the rook takes the eighth rank and the knight covers the escape squares. Black is lost.",
+        fen: "5k2/1q3p1p/5Np1/6P1/8/7b/5P1P/4R1K1 w - - 0 1",
+        moves: ["Re8+"],
+      },
+      {
+        text: "Not every queen sacrifice is brilliancy. Sometimes the queen goes to force a draw by stalemate, and that is just as good a move.",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+      },
+    ],
+    question: {
+          "prompt": "When is a queen sacrifice a good move?",
+          "options": [
+                "When it forces mate or a draw that you could not get otherwise",
+                "When you are losing anyway",
+                "When the queen is attacked"
+          ],
+          "answer_index": 0,
+          "explain": "The queen is a means. If giving her ends the game in your favour, give her."
+    },
+  },
+  {
+    id: "saving-draws",
+    title: "Saving Draws",
+    summary: "Perpetual check, stalemate, and the resources at the end.",
+    steps: [
+      {
+        text: "When you are losing, look for the draw. A perpetual check is the most common rescue: the queen checks from squares the king cannot escape.",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+      },
+      {
+        text: "Rh8+ sacrifices the rook to drag the king out, and the queen starts checking.",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+        moves: ["Rh8+"],
+      },
+      {
+        text: "Kxh8, Qh5+ and the king has no way to hide: Kg8, Qe8+, Kh7, Qh5+ and the game is drawn.",
+        fen: "7k/6p1/r1p5/7Q/1p6/qPp5/P1P5/8 b - - 0 1",
+      },
+      {
+        text: "A skewer can also save the game: Bd5+ hits the king and the pawn that was about to promote, and the bishop takes it next move.",
+        fen: "8/8/8/8/8/1kb5/p5B1/6K1 w - - 0 1",
+        moves: ["Bd5+"],
+      },
+    ],
+    question: {
+          "prompt": "What is a perpetual check?",
+          "options": [
+                "Checking forever so the opponent cannot escape the draw",
+                "A check that wins the queen",
+                "A checkmate in one"
+          ],
+          "answer_index": 0,
+          "explain": "If the checks never stop, the game is drawn by repetition, and a draw beats a loss."
+    },
+  },
+];
+
+// Level 3, topic 5 - "Reading the Board".
+// Follows the course videos: same positions, same order.
