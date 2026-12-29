@@ -4,85 +4,155 @@ export const bookOpenings = [
   {
     id: "e4-openings-white",
     title: "1.e4 Openings for Beginners (White)",
-    summary: "The Italian Game, the Ruy Lopez and the Scotch: White's three main tries after 1.e4 e5.",
+    summary: "The Italian Game, the Ruy Lopez and the Scotch, in the order the video plays them.",
     question: {
-          "prompt": "After 1.e4 e5 2.Nf3 Nc6 3.Bb5, what is the opening called?",
+          "prompt": "After 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6, why is 4.Bxc6 a bad idea?",
           "options": [
-                "The Ruy Lopez",
-                "The Italian Game",
-                "The Scotch"
+                "Black recaptures with the d-pawn and answers Nxe5 with Qd4",
+                "It loses the bishop for nothing",
+                "It allows an immediate checkmate"
           ],
           "answer_index": 0,
-          "explain": "The bishop on b5 presses the knight that defends e5. The Italian puts the bishop on c4, the Scotch plays d4."
+          "explain": "After dxc6 Nxe5, Qd4 hits the knight and the e4 pawn, and Black ends up a pawn up with the better game."
     },
     steps: [
       {
-        text: "1.e4 puts a pawn in the center straight away and opens lines for the queen and the light-squared bishop. It is the most direct first move.",
+        text: "1.e4 puts a pawn in the center and opens lines for the queen and the light-squared bishop.",
         fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
         moves: ["e4"],
       },
       {
-        text: "Black's most solid answer. Black takes a fair share of the center and is ready to meet d4 with a capture.",
+        text: "Black's most solid answer: an equal share of the center, ready to meet d4 with a capture.",
         fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
         moves: ["e5"],
       },
       {
-        text: "White develops with a threat: the knight attacks e5.",
+        text: "White develops with a threat to e5.",
         fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
         moves: ["Nf3"],
       },
       {
-        text: "The knight defends e5 and comes toward the center. From here the game can go three different ways.",
+        text: "Black defends e5 and develops. From here White has three popular ways to continue.",
         fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
         moves: ["Nc6"],
       },
       {
-        text: "The Italian Game, once called the Giuoco Piano, the quiet game. The bishop takes the a2-g8 diagonal and eyes f7, the square only the king defends.",
+        text: "The Italian Game, the old name is Giuoco Piano, the quiet game. The bishop takes the a2-g8 diagonal and points at f7, the square only the king defends.",
         fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
         moves: ["Bc4"],
       },
       {
-        text: "Black answers with the same idea. Both sides are ready to castle. This is not the sharpest opening, but it puts every piece on a good square and prepares the middlegame.",
+        text: "Black copies the idea. Both sides are ready to castle, and the play is solid rather than sharp.",
         fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
         moves: ["Bc5"],
       },
       {
-        text: "The Ruy Lopez. More ambitious than the Italian: the bishop presses the knight on c6, which is the defender of e5.",
+        text: "The Ruy Lopez. The bishop presses the knight on c6, the defender of e5, so the pressure on the pawn is indirect.",
         fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
         moves: ["Bb5"],
       },
       {
-        text: "The most popular reply, and it looks strange. Black asks the bishop what it wants and gets ready for b5.",
+        text: "The most popular answer. Black asks the bishop a question and gets ready for b5.",
         fen: "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
         moves: ["a6"],
       },
       {
-        text: "The bishop steps back on the same line and keeps the pressure. Taking on c6 would not win the e5 pawn: Black recaptures with the d-pawn, opens the d-file for the queen and frees the light-squared bishop. So White waits.",
+        text: "The tempting reply: take the defender and then take the pawn. The video follows it to show why it does not work.",
+        fen: "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+        moves: ["Bxc6"],
+      },
+      {
+        text: "Black recaptures with the d-pawn. The light-squared bishop gets a diagonal, the queen gets the d-file, and White has won nothing at all.",
+        fen: "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+        moves: ["dxc6"],
+      },
+      {
+        text: "White takes the pawn anyway, and now comes the point.",
+        fen: "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+        moves: ["Nxe5"],
+      },
+      {
+        text: "The queen hits the knight on e5 and the pawn on e4 at the same time.",
+        fen: "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+        moves: ["Qd4"],
+      },
+      {
+        text: "The knight has to come back.",
+        fen: "r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+        moves: ["Nf3"],
+      },
+      {
+        text: "The queen takes the pawn with check, and Black has the better game. That is why the bishop does not take on c6.",
+        fen: "r1b1kbnr/1pp2ppp/p1p5/8/3qP3/5N2/PPPP1PPP/RNBQK2R b KQkq - 2 6",
+        moves: ["Qxe4+"],
+      },
+      {
+        text: "So the bishop steps back on the same line and keeps the pressure.",
         fen: "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
         moves: ["Ba4"],
       },
       {
-        text: "Black pushes the bishop once more.",
+        text: "Black pushes it again.",
         fen: "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
         moves: ["b5"],
       },
       {
-        text: "The bishop lands back on the a2-g8 diagonal, aimed at f7. That square is the whole reason the bishop went to b5 in the first place.",
+        text: "The bishop returns to the a2-g8 diagonal, aimed at f7, which was the idea all along.",
         fen: "r1bqkbnr/2pp1ppp/p1n5/1p2p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq b6 0 5",
         moves: ["Bb3"],
       },
       {
-        text: "The Scotch. Instead of preparing slowly, White hits e5 on move three.",
+        text: "The Scotch. White challenges e5 at once.",
         fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
         moves: ["d4"],
       },
       {
-        text: "Black should take. Capturing opens the e-file and keeps the position balanced.",
+        text: "Black can also hold the center with d6 instead of taking.",
+        fen: "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3",
+        moves: ["d6"],
+      },
+      {
+        text: "White opens the d-file.",
+        fen: "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+        moves: ["dxe5"],
+      },
+      {
+        text: "The knight recaptures.",
+        fen: "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+        moves: ["Nxe5"],
+      },
+      {
+        text: "White takes the knight.",
+        fen: "r1bqkbnr/ppp2ppp/3p4/4n3/4P3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+        moves: ["Nxe5"],
+      },
+      {
+        text: "And the d-pawn recaptures, so the d-file is open.",
+        fen: "r1bqkbnr/ppp2ppp/3p4/4N3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+        moves: ["dxe5"],
+      },
+      {
+        text: "The queens come off, with check.",
+        fen: "r1bqkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+        moves: ["Qxd8+"],
+      },
+      {
+        text: "Black has to take with the king and loses the right to castle. The king sits in the middle on an open file, which is exactly what White wanted. Taking with the knight instead keeps the right to castle, but then the pawn on e5 hangs, so Black loses something either way. That is why Black should take on d4.",
+        fen: "r1bQkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+        moves: ["Kxd8"],
+      },
+      {
+        text: "Back to the Scotch, played the normal way.",
+        fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        moves: ["d4"],
+      },
+      {
+        text: "Black takes the pawn. This is the move the video recommends.",
         fen: "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3",
         moves: ["exd4"],
       },
       {
-        text: "White recaptures, and both sides have an open file: d for White, e for Black. The game can open up quickly and both kings will need care.",
+        text: "White recaptures, and both sides have an open file: d for White, e for Black.",
         fen: "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
         moves: ["Nxd4"],
       },
@@ -92,7 +162,7 @@ export const bookOpenings = [
         moves: ["Bc5"],
       },
       {
-        text: "White develops and defends the knight a second time. Both sides finish development, castle, and prepare for a sharp middlegame.",
+        text: "White develops and defends it a second time. Both sides will finish development and castle, and the middlegame will be sharp.",
         fen: "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
         moves: ["Be3"],
       },
