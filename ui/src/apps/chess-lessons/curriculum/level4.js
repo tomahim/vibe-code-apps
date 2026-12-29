@@ -4,6 +4,7 @@ import { keyOpenings } from "./l4-openings.js";
 import { choosingTheBestMove } from "./l4-choosing.js";
 import { activatingPiecesA } from "./l4-activating-a.js";
 import { activatingPiecesB } from "./l4-activating-b.js";
+import { pawnsInMiddlegame } from "./l4-pawns-mid.js";
 
 const level4 = {
   id: "level-4",
@@ -28,7 +29,7 @@ const level4 = {
       title: "Activating Your Pieces",
       subtitle: "Getting every piece into the game",
       lessons: [
-        {
+{
             id: "breakthrough",
             title: "Breakthrough",
             summary: "A pawn sacrifice that opens the road for another pawn.",
@@ -48,36 +49,27 @@ const level4 = {
               "explain": "You give one pawn so another can get through. The defender cannot stop both, which is why the wall breaks."
             },
           },
-{
-          id: "pawns-in-the-middlegame",
-          title: "Pawns in the Middlegame",
-          summary: "Pawn moves make squares for pieces.",
-          steps: [
-            {
-              text: "Pawns are not just material: they create the squares your pieces use. A pawn on e5 gives a knight on f3 the d4 square.",
-              pieces: { e5: "P", f3: "N", a1: "K", h8: "k" },
-              highlight: ["d4"],
-            },
-            {
-              text: "A pawn break is a push that challenges the enemy structure. It is usually the moment the middlegame plan starts.",
-              pieces: { e4: "P", d5: "p", a1: "K", h8: "k" },
-              moves: ["e5"],
-              note: "e5 gains space and takes d6 and f6 away from the black knight.",
-            },
-            {
-              text: "Every push weakens something behind it. Push when the squares you gain are worth more than the ones you leave.",
-              pieces: { g2: "P", g3: "P", h2: "P", a1: "K", g8: "k", f7: "p", g7: "p", h7: "p" },
-              highlight: ["f3", "h3"],
-            },
-          ],
-          question: {
-            prompt: "What does a pawn move give your pieces?",
-            options: ["Squares", "Extra moves", "Protection from checks"],
-            answer_index: 0,
-            explain: "Pawns make the map. Their moves decide which squares your pieces can use.",
-          },
-        },
         {
+            id: "pawns-in-the-middlegame",
+            title: "Pawns in the Middlegame",
+            summary: "Pawn majorities and the minority attack: which side of the board to play on.",
+            steps: [
+              { text: "Pawns decide which side of the board you play on. Here White has three pawns on the queenside against Black's four, and the video's idea is the minority attack: attack where you are weaker in pawns, because every trade there leaves the defender with a weakness.", fen: "r1bq1rk1/p2nbppp/2p2n2/1p1p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 1" },
+              { text: "Black has blocked with b5, and this is the move that keeps the attack going. White hits the b5 pawn, and if Black takes, White gets a passed pawn on the b-file; if Black holds, the c6 pawn stays as the long-term target on the open c-file.", fen: "r1bq1rk1/p2nbppp/2p2n2/1p1p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 1", moves: ["a4"] },
+              { text: "That is the whole plan of the minority attack: you are not trying to win with the pawns you have on that side, you are trying to leave your opponent with a pawn that cannot be defended by another pawn. The video then follows the same idea in the other direction, where Black has the majority and pushes it to make a passed pawn.", fen: "r1bq1rk1/p2nbppp/2p2n2/1p1p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 b - a3 0 1" },
+            ],
+            question: {
+              "prompt": "What is the minority attack?",
+              "options": [
+                "Attacking the side where you have fewer pawns, to create a weakness",
+                "Attacking with your smallest piece",
+                "Trading all your pawns on one side"
+              ],
+              "answer_index": 0,
+              "explain": "You attack where you are weaker in pawns. Every trade there leaves the defender with a pawn no other pawn can defend, and that pawn becomes the target."
+            },
+          },
+{
             id: "blockading-pawns",
             title: "Blockading Pawns",
             summary: "A piece in front of a pawn stops it for good.",
@@ -141,7 +133,7 @@ const level4 = {
               "explain": "An outpost is a square no enemy pawn can attack. A knight there is safe from the one piece that can always chase a knight away."
             },
           },
-        {
+{
             id: "using-the-bishop-pair",
             title: "Using the Bishop Pair",
             summary: "Two bishops cover both colours, and the pawns push to open the diagonals.",
@@ -166,7 +158,7 @@ const level4 = {
               "explain": "Bishops are long-range pieces, so they need lines. The pawns push to open diagonals, and then the pair covers every square on the board."
             },
           },
-        {
+{
             id: "bishops-vs-knights",
             title: "Bishops vs Knights",
             summary: "Open positions favour the bishop, closed ones favour the knight.",
