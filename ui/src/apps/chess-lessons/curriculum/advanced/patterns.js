@@ -5,6 +5,100 @@ const topic = {
   lessons: [
     // LESSONS
     {
+      id: "wrong-bishop",
+      title: "The Wrong Bishop",
+      summary: "A bishop that cannot control the promotion square wins nothing.",
+      steps: [
+        {
+          text: "A bishop and a rook pawn win only if the bishop controls the promotion square. If it does not, the position is a draw, whatever the material says.",
+          pieces: { a6: "K", a7: "P", c3: "B", a8: "k" },
+          highlight: ["a8", "c3"],
+          note: "The bishop on c3 is dark-squared and a8 is a light square: the bishop can never control it.",
+        },
+        {
+          text: "The defender just keeps the king in front of the pawn. There is no way to force it out, and the pawn can never promote.",
+          pieces: { a6: "K", a7: "P", c3: "B", a8: "k" },
+          highlight: ["a8"],
+          note: "The black king stays on a8 and White has nothing to attack it with.",
+        },
+        {
+          text: "With the bishop on the right colour the same position is won: now the bishop covers the promotion square and the king can be driven away.",
+          pieces: { a6: "K", a7: "P", b5: "B", a8: "k" },
+          highlight: ["b5", "a8"],
+          note: "The bishop on b5 is on the a8 colour and controls the queening square.",
+        },
+      ],
+      question: {
+        prompt: "When is a bishop and rook pawn only a draw?",
+        options: ["When the bishop does not control the promotion square", "When the pawn is on the seventh", "When the defender has a knight"],
+        answer_index: 0,
+        explain: "The wrong bishop cannot attack the promotion square or drive the king off it. Know this one before you trade into it.",
+      },
+    },
+    {
+      id: "opposite-coloured-bishops",
+      title: "Opposite-Coloured Bishops",
+      summary: "Two bishops that never meet: the classic drawing material.",
+      steps: [
+        {
+          text: "Bishops on opposite colours cannot attack each other or the same squares. That makes them the classic drawing material, even a pawn or two down.",
+          pieces: { a1: "K", c4: "B", b6: "P", a8: "k", f8: "B" },
+          highlight: ["c4", "f8"],
+          note: "White's bishop can never touch the squares the black bishop defends.",
+        },
+        {
+          text: "The defender puts pawns on the colour of the opponent's bishop, so the bishop has nothing to attack, and the king covers the rest.",
+          pieces: { a1: "K", c4: "B", b6: "P", a8: "k", f8: "B", h7: "p" },
+          turn: "b",
+          note: "Black's pawns belong on the colour of White's bishop, where they are safe from it.",
+        },
+        {
+          text: "This is why opposite-coloured bishops are a fortress in the middlegame too: an attack on one colour cannot be supported by the bishop on the other.",
+          pieces: { a1: "K", c4: "B", b6: "P", a8: "k", f8: "B", h7: "p", g6: "p" },
+          turn: "b",
+          note: "The pawns on h7 and g6 are both on dark squares: White's dark-squared bishop is a spectator.",
+        },
+      ],
+      question: {
+        prompt: "Why are opposite-coloured bishops so drawish?",
+        options: ["Neither bishop can attack the squares the other defends", "They are worth less than knights", "They cannot be traded"],
+        answer_index: 0,
+        explain: "Each bishop only works on its own colour. The defender puts everything on the other colour and the stronger side has no way in.",
+      },
+    },
+    {
+      id: "zugzwang",
+      title: "Zugzwang",
+      summary: "When having the move is the problem.",
+      steps: [
+        {
+          text: "Zugzwang means the side to move must make a move that makes its position worse. Having the move is a disadvantage.",
+          pieces: { e4: "K", e6: "k" },
+          turn: "w",
+          note: "White to move has to step aside: Black takes the square White needed.",
+        },
+        {
+          text: "It is the same idea as the opposition, one level up: the side with a spare move wins, the side without one loses ground.",
+          pieces: { e3: "K", e5: "k" },
+          turn: "b",
+          highlight: ["e4"],
+          note: "Black to move must give way on e4.",
+        },
+        {
+          text: "Before you trade into a pawn ending, count the spare moves each side has. Zugzwang decides those endings far more often than an extra pawn does.",
+          pieces: { e3: "K", e5: "k", a2: "P", a7: "p" },
+          turn: "b",
+          note: "Both sides have a pawn move in reserve: whoever runs out first is in zugzwang.",
+        },
+      ],
+      question: {
+        prompt: "What is zugzwang?",
+        options: ["Being forced to move when every move is bad", "A repetition of moves", "A position with no legal moves"],
+        answer_index: 0,
+        explain: "A position with no legal moves is stalemate. Zugzwang is having moves and wishing you did not have to make one.",
+      },
+    },
+    {
       id: "rook-behind-the-pawn",
       title: "Rook Behind the Pawn",
       summary: "The one square a rook wants in a pawn ending.",
