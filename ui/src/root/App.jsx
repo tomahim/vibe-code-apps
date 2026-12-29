@@ -18,6 +18,7 @@ const Hockey = lazy(() => import("../apps/hockey/Hockey.jsx"));
 const Lithotheque = lazy(() => import("../apps/lithotheque/Lithotheque.jsx"));
 const KnobConservatory = lazy(() => import("../apps/knob-conservatory/KnobConservatory.jsx"));
 const GarminStats = lazy(() => import("../apps/garmin-stats/GarminStats.jsx"));
+const ChessLessons = lazy(() => import("../apps/chess-lessons/ChessLessons.jsx"));
 const MusicLibrary = lazy(() => import("../apps/music-library/MusicLibrary.jsx"));
 const MusicEditor = lazy(() => import("../apps/music-library/MusicEditor.jsx"));
 const InstrumentBrowser = lazy(() => import("../apps/music-library/InstrumentBrowser.jsx"));
@@ -84,6 +85,10 @@ export default function App() {
 
   if (path.startsWith("/apps/knob-conservatory")) {
     return <Suspense fallback={<div style={{ minHeight: "100vh", background: "#17140f", color: "#f5c96b", display: "grid", placeItems: "center" }}>Warming up the oscillators…</div>}><KnobConservatory onHome={() => navigate("/")} /></Suspense>;
+  }
+
+  if (path.startsWith("/apps/chess-lessons")) {
+    return <Suspense fallback={<div style={{ minHeight: "100vh", background: "#f7f4ea", color: "#2f4a34", display: "grid", placeItems: "center" }}>Setting up the board…</div>}><ChessLessons path={path} onHome={() => navigate("/")} onNavigate={navigate} /></Suspense>;
   }
 
   if (path.startsWith("/apps/garmin-stats")) {

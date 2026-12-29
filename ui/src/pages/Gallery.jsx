@@ -21,6 +21,7 @@ const TAB_BY_SLUG = {
   "db-dashboard": "Tech tools",
   "livetrail-scrap": "Sports",
   "garmin-stats": "Sports",
+  "chess-lessons": "Learning",
   "little-grains": "Learning",
 };
 
@@ -118,6 +119,13 @@ const initialApps = [
     description: "Estimate checkpoint times for trail races and explore the elevation profile.",
     category: "Sports",
     icon: "↗",
+  },
+  {
+    slug: "chess-lessons",
+    name: "Chess Lessons",
+    description: "Learn chess on the board: 136 short lessons from the first move to Lucena, in any order, with progress saved.",
+    category: "Learning",
+    icon: "♞",
   },
   {
     slug: "garmin-stats",
