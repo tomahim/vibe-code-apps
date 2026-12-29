@@ -1,7 +1,6 @@
 // Level 4, topic 2 - "Choosing the Best Move".
-// Lessons how-to-choose-a-move, good-and-bad-pieces, when-youre-losing, winning-the-won-game
-// and overcoming-your-emotions are rebuilt from the course videos (positions and moves from
-// the board frames). The other three are still the earlier versions.
+// All lessons except playing-a-bad-position are rebuilt from the course videos, with the
+// positions and moves taken from the board frames. That one still has its earlier text.
 export const choosingTheBestMove = [
     {
         id: "how-to-choose-a-move",
@@ -25,65 +24,49 @@ export const choosingTheBestMove = [
         },
       },
     {
-              id: "making-a-plan",
-              title: "Making a Plan",
-              summary: "A plan comes from the position, not from taste.",
-              steps: [
-                {
-                  text: "A plan answers one question: where is my play? It comes from the pawn structure, not from which piece you like.",
-                  pieces: { d4: "P", e5: "P", d5: "p", e6: "p", a1: "K", h8: "k" },
-                  highlight: ["f2", "f3", "f4"],
-                  note: "The centre is locked, so play happens on the wings: White pushes f4-f5 on the kingside.",
-                },
-                {
-                  text: "When you have a space advantage on one side, that is where the plan lives. When you are cramped, your plan is to trade and free your position.",
-                  pieces: { c4: "P", d5: "P", e4: "P", c7: "p", e7: "p", a1: "K", h8: "k" },
-                  highlight: ["b2", "b3", "b4"],
-                },
-                {
-                  text: "A plan does not need to be deep. 'Put my rook on the open file and my knight on the outpost' is a plan.",
-                  pieces: { d1: "R", d4: "N", a1: "K", e8: "k", d7: "p" },
-                  highlight: ["d1", "d4"],
-                },
-              ],
-              question: {
-                prompt: "Where does a plan come from?",
-                options: ["The pawn structure and the position's features", "The piece you like best", "The opening you played"],
-                answer_index: 0,
-                explain: "Structure decides where the play is. Pieces follow the plan, not the other way round.",
-              },
-            },
+        id: "making-a-plan",
+        title: "Making a Plan",
+        summary: "When there is no tactic: find the worst piece and give it a job.",
+        steps: [
+          { text: "Material is level and nothing is hanging, so there is no tactic to find. Black has to make a plan. The first question the video asks is where the tension is: both sides are pushing on d4, and the white knight on f3 is the piece holding that square together.", fen: "3q1rk1/pp1bn1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3R1RK1 b - - 0 1" },
+          { text: "Then look for the worst piece. Black's bishop on d7 defends e6 and does nothing else. The odd-looking Be8 starts a two-move plan: the bishop is heading for h5, where it will hit the knight on f3.", fen: "3q1rk1/pp1bn1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3R1RK1 b - - 0 1", moves: ["Be8"] },
+          { text: "White takes the open file with the rook, which is what a good player does while waiting.", fen: "3qbrk1/pp2n1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3R1RK1 w - - 1 2", moves: ["Rfe1"] },
+          { text: "There it is. The bishop pins the knight on f3 to the queen on d2, and the rook on f8 is connected to the rest of the army. The worst piece has become one of the best.", fen: "3qbrk1/pp2n1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3RR1K1 b - - 2 2", moves: ["Bh5"] },
+          { text: "White defends the knight and clears the d-file.", fen: "3q1rk1/pp2n1p1/2n1pb1p/3p3b/3P4/2NBBNP1/PP1Q1P1P/3RR1K1 w - - 3 3", moves: ["Be2"] },
+          { text: "And the second worst piece follows: the knight on e7 comes to f5, where it eyes d4 and g3 and cannot be pushed away. Two small improving moves, and Black has a comfortable game with every piece working.", fen: "3q1rk1/pp2n1p1/2n1pb1p/3p3b/3P4/2N1BNP1/PP1QBP1P/3RR1K1 b - - 4 3", moves: ["Nf5"] },
+        ],
+        question: {
+          "prompt": "What is a good plan when there is no tactic in the position?",
+          "options": [
+            "Improve your worst-placed piece",
+            "Trade queens",
+            "Push a pawn on the side you are strongest"
+          ],
+          "answer_index": 0,
+          "explain": "Find the piece that does the least and give it a job. Two improving moves in a row can change a position more than one clever one."
+        },
+      },
     {
-              id: "positional-play",
-              title: "Positional Play",
-              summary: "Small improvements, one move at a time.",
-              steps: [
-                {
-                  text: "Positional play is improving your position without a tactical idea: better squares, safer king, worse pawns for the opponent.",
-                  fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1",
-                  moves: ["d3"],
-                  note: "One small move: it protects e4, prepares Be3, and does not commit anything.",
-                },
-                {
-                  text: "The most useful positional question is: which of my pieces is worst placed? Fix that piece.",
-                  pieces: { c1: "B", d2: "P", e3: "P", a1: "K", e8: "k", c8: "b" },
-                  highlight: ["c1"],
-                },
-                {
-                  text: "Prophylaxis is the other half: stop your opponent's plan before you start yours.",
-                  pieces: { g8: "k", f7: "p", g7: "p", h7: "p", a1: "K", e1: "R", h4: "Q" },
-                  turn: "b",
-                  moves: ["h6"],
-                  note: "h6 stops Qh5 and gives the king a square: one move that answers two threats.",
-                },
-              ],
-              question: {
-                prompt: "What is prophylaxis?",
-                options: ["Stopping your opponent's plan before playing yours", "Attacking first", "Trading pieces"],
-                answer_index: 0,
-                explain: "It means taking away their idea. Often the strongest move is the one that stops theirs.",
-              },
-            },
+        id: "positional-play",
+        title: "Positional Play",
+        summary: "Small positional edges: the worst piece, and trading your bad piece for their good one.",
+        steps: [
+          { text: "White has a pawn chain from b2 to e5, more space, and a bishop on d3 staring at the kingside. Black is cramped. The video's advice for the cramped side is to find the piece that is worse than its opposite number and get rid of it.", fen: "rn1q1rk1/p1nb1ppp/bp2p3/2ppP3/3P4/P1PB2NN/1P3PPP/R1BQ1RK1 w - - 0 1" },
+          { text: "Black has just played the bishop to a6, offering the trade. The bishop on d3 is one of White's best pieces; the bishop on a6 is one of Black's worst. Trading them is a gain even though the material is equal.", fen: "rn1q1rk1/p1nb1ppp/bp2p3/2ppP3/3P4/P1PB2NN/1P3PPP/R1BQ1RK1 w - - 0 1", moves: ["Bxa6"] },
+          { text: "White takes, and Black recaptures with the knight. Black's knight is not on a great square now, but the pressure on the kingside is gone, because the bishop that was aimed at h7 is off the board.", fen: "rn1q1rk1/p1nb1ppp/Bp2p3/2ppP3/3P4/P1P3NN/1P3PPP/R1BQ1RK1 b - - 0 1", moves: ["Nxa6"] },
+          { text: "White has to spend time improving that knight: here the queen steps aside and Black will bring the knight back through b8 to c6, where it finally does something. A piece can look bad on the way to a good square; judge the plan, not the move.", fen: "r2q1rk1/p1nb1ppp/np2p3/2ppP3/3P4/P1P3NN/1P3PPP/R1BQ1RK1 w - - 0 2", moves: ["Qe2"] },
+        ],
+        question: {
+          "prompt": "When your pieces are worse than your opponent's, what helps?",
+          "options": [
+            "Trading your bad piece for their good one",
+            "Attacking at once",
+            "Pushing pawns on the wing"
+          ],
+          "answer_index": 0,
+          "explain": "With less space, every trade of a good enemy piece for a bad one of yours improves your position. Equal material is not equal value."
+        },
+      },
     {
         id: "good-and-bad-pieces",
         title: "Good and Bad Pieces",
@@ -107,35 +90,35 @@ export const choosingTheBestMove = [
         },
       },
     {
-              id: "playing-a-bad-position",
-              title: "Playing a Bad Position",
-              summary: "Defend with small moves and no new weaknesses.",
-              steps: [
-                {
-                  text: "In a bad position, do not try to solve everything at once. Make the position solid and wait for a chance.",
-                  pieces: { e1: "K", f2: "P", g2: "P", h2: "P", e8: "k", d5: "q", h5: "r" },
-                  highlight: ["f2", "g2", "h2"],
-                  note: "Keep the pawns together and the king covered. No new holes.",
+                  id: "playing-a-bad-position",
+                  title: "Playing a Bad Position",
+                  summary: "Defend with small moves and no new weaknesses.",
+                  steps: [
+                    {
+                      text: "In a bad position, do not try to solve everything at once. Make the position solid and wait for a chance.",
+                      pieces: { e1: "K", f2: "P", g2: "P", h2: "P", e8: "k", d5: "q", h5: "r" },
+                      highlight: ["f2", "g2", "h2"],
+                      note: "Keep the pawns together and the king covered. No new holes.",
+                    },
+                    {
+                      text: "Trade what you can. Every piece off the board is one fewer attacker against your king.",
+                      pieces: { e1: "K", d1: "R", e8: "k", d8: "r", h5: "q" },
+                      highlight: ["d1", "d8"],
+                    },
+                    {
+                      text: "Defence is a skill of its own: look for the move that keeps you in the game, not the move that wins it.",
+                      pieces: { g8: "k", f7: "p", g7: "p", h7: "p", a1: "K", e1: "R" },
+                      turn: "b",
+                      moves: ["h6"],
+                    },
+                  ],
+                  question: {
+                    prompt: "What is the right approach in a bad position?",
+                    options: ["Stay solid, trade, and wait for a chance", "Attack immediately", "Resign"],
+                    answer_index: 0,
+                    explain: "Defend without creating new weaknesses. Bad positions are often saved by patience, not brilliance.",
+                  },
                 },
-                {
-                  text: "Trade what you can. Every piece off the board is one fewer attacker against your king.",
-                  pieces: { e1: "K", d1: "R", e8: "k", d8: "r", h5: "q" },
-                  highlight: ["d1", "d8"],
-                },
-                {
-                  text: "Defence is a skill of its own: look for the move that keeps you in the game, not the move that wins it.",
-                  pieces: { g8: "k", f7: "p", g7: "p", h7: "p", a1: "K", e1: "R" },
-                  turn: "b",
-                  moves: ["h6"],
-                },
-              ],
-              question: {
-                prompt: "What is the right approach in a bad position?",
-                options: ["Stay solid, trade, and wait for a chance", "Attack immediately", "Resign"],
-                answer_index: 0,
-                explain: "Defend without creating new weaknesses. Bad positions are often saved by patience, not brilliance.",
-              },
-            },
     {
         id: "when-youre-losing",
         title: "When You're Losing",
