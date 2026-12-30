@@ -33,16 +33,77 @@ export const choosingTheBestMove = [
       { text: "There it is. From h5 the bishop hits the knight on f3, and nothing defends that knight, so White has to spend a move on it. The piece that was doing nothing is now the one making the threats.", fen: "3qbrk1/pp2n1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3RR1K1 b - - 2 2", moves: ["Bh5"] },
       { text: "White defends the knight and clears the d-file.", fen: "3q1rk1/pp2n1p1/2n1pb1p/3p3b/3P4/2NBBNP1/PP1Q1P1P/3RR1K1 w - - 3 3", moves: ["Be2"] },
       { text: "And the second worst piece follows: the knight on e7 comes to f5, where it eyes d4 and g3 and cannot be pushed away. Two small improving moves, and Black has a comfortable game with every piece working.", fen: "3q1rk1/pp2n1p1/2n1pb1p/3p3b/3P4/2N1BNP1/PP1QBP1P/3RR1K1 b - - 4 3", moves: ["Nf5"] },
+      {
+        "text": "A second position, and the same question: what is the plan? Both sides are fighting for d4 again. White has just played the odd-looking Bd3, which attacks the bishop on f5 and, more to the point, cuts the queen's line to d4. Before you plan anything, check the tactics, because the position is asking for one.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1"
+      },
+      {
+        "text": "The obvious move is the trap: if Black takes the pawn, the knight comes back, the queen takes the knight, and then Bb5+ arrives. The bishop leaves d3, the d-file opens, and the white queen on d1 is suddenly looking straight at the black queen on d4. Black loses the queen. Taking on d4 is not available, so the plan has to be something else.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "Nxd4",
+          "Nxd4",
+          "Qxd4",
+          "Bb5+"
+        ]
+      },
+      {
+        "text": "There are two ways to play it. The safe way is to take the bishop on d3 and castle kingside, and the position stays solid. The better way is to notice that every black minor piece is already developed and the queen is active on d6, which means the king can go to the other side.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "O-O-O"
+        ]
+      },
+      {
+        "text": "Castling queenside turns the tactic around: now Nxd4 really is a threat, because the bishop can no longer come to b5 with check. White has to spend a move on defence, and the knight goes to e2 to hold d4.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "O-O-O",
+          "Ne2"
+        ]
+      },
+      {
+        "text": "When the kings are on opposite sides, both players should attack as hard as they can against the enemy king, and the pawns are the way in. g5 starts the storm: the white pawn on h3 is a hook, and Black is going to rip the lines open around it.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "O-O-O",
+          "Ne2",
+          "g5"
+        ]
+      },
+      {
+        "text": "White has no time to do the same on the other wing. c3 holds d4 and prepares b4, which is the right idea and a move too slow.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "O-O-O",
+          "Ne2",
+          "g5",
+          "c3"
+        ]
+      },
+      {
+        "text": "g4 hits the knight on f3 and the pawn on h3 at the same time, and the next move opens a file against the king. Black's pieces were better placed for this race, which is why the plan was castling queenside in the first place.",
+        "fen": "r3k2r/1pp2pp1/p1nqpn1p/5b2/P2P4/2NB1N1P/1PP2PP1/R2Q1RK1 b kq - 0 1",
+        "moves": [
+          "O-O-O",
+          "Ne2",
+          "g5",
+          "c3",
+          "g4"
+        ]
+      },
     ],
     question: {
-      "prompt": "What is a good plan when there is no tactic in the position?",
+      "prompt": "Black's bishop on d7 is the worst piece on the board. What is the two-move plan that improves it and attacks the knight on f3?",
+      "fen": "3q1rk1/pp1bn1p1/2n1pb1p/3p4/3P4/2NBBNP1/PP1Q1P1P/3R1RK1 b - - 0 1",
+      "turn": "b",
       "options": [
-        "Improve your worst-placed piece",
-        "Trade queens",
-        "Push a pawn on the side you are strongest"
+        "Be8, then Bh5",
+        "Rc8, then Rd8",
+        "Ne7, then Nf5"
       ],
       "answer_index": 0,
-      "explain": "Find the piece that does the least and give it a job. Two improving moves in a row can change a position more than one clever one."
+      "explain": "The bishop was only guarding e6. Be8 is the first step of a two-move plan that puts it on h5, where it hits the knight on f3, the piece holding d4 together. The knight on e7 comes to f5 afterwards."
     },
   },
     {
