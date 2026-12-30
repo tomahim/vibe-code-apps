@@ -165,10 +165,11 @@ export const openingPrinciples = [
       },
     ],
     question: {
-      prompt: "Which move develops a piece towards the center?",
-      options: ["Nf3", "a3", "h6"],
-      answer_index: 0,
-      explain: "Nf3 brings a knight out to a square that controls d4 and e5. The pawn moves on the edge do neither.",
+      fen: "r1bqkb1r/pppnn1pp/3p1p2/4p1N1/2B1P3/2N5/PPPP1PPP/R1BQK2R w KQkq - 0 1",
+      prompt: "This is the position the video ends on. Play the move that finishes it.",
+      answer: "Bxf7#",
+      hint: "The knight on g5 and the bishop on c4 both point at the same weak square.",
+      explain: "Bxf7 is mate. The bishop takes the pawn next to the king, the knight covers the escape squares, and nothing can take the bishop.",
     },
   },
   {
