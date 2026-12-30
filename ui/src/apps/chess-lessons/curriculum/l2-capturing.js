@@ -241,10 +241,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "Why add attackers to a pinned piece instead of taking it at once?",
-      options: ["So the defender cannot recapture profitably", "Because pins expire", "Because captures are illegal while pinned"],
-      answer_index: 0,
-      explain: "With more attackers than defenders, the pinned piece falls and you keep your own.",
+      fen: "r2q1rk1/ppp1bppp/2np1n2/4p3/2B1P1b1/2NP1NP1/PPP2P1P/R1BQK2R b KQ - 0 1",
+      prompt: "This is the position the video ends on. Play the move that adds another attacker to the square White is defending.",
+      answer: "Nxd4",
+      hint: "Count how many of your pieces can reach d4, and how many of White's can defend it.",
+      explain: "Nxd4 takes the pawn and piles up on d4: more of Black's pieces can reach that square than White's, so the pawn was not really defended.",
     },
   },
   {
