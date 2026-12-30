@@ -399,7 +399,7 @@ const topic = {
     {
       "id": "underpromotion",
       "title": "Underpromotion",
-      "summary": "The queen is not always the piece to promote to. The video's first two examples: a rook that avoids stalemate and a knight that forks king and queen.",
+      "summary": "The queen is not always the piece to promote to. The video's three examples: a rook that avoids stalemate, a knight that forks king and queen, and an endgame where a rook promotion beats a stalemate trick.",
       "steps": [
         {
           "text": "A pawn one square from promoting and the enemy king in the corner. The reflex is to make a queen. Look at what that queen covers: g8 and g7 along its lines, while the white king covers g6 and h6. Every square around the black king is covered, and the black king is not in check.",
@@ -468,6 +468,141 @@ const topic = {
         {
           "text": "And the knight takes the queen. Black has given up a queen for a knight and comes out of it a queen ahead, with nothing left to defend.",
           "fen": "8/6pk/7p/1p6/p7/P3n2P/6P1/6K1 w - - 0 4"
+        },
+        {
+          "text": "Third example. The pawn is one square from promoting, and the white king is in check from the rook on the third rank. Several king moves are legal; only one of them wins.",
+          "fen": "8/2P5/8/8/8/1K1r4/8/k7 w - - 0 1",
+          "moves": [
+            "Kc2"
+          ]
+        },
+        {
+          "text": "The king steps to c2, where it attacks the rook. That is the point: from here no rook check can skewer the king and the new queen on the c-file.",
+          "fen": "8/2P5/8/8/8/3r4/2K5/k7 b - - 1 1",
+          "moves": [
+            "Rd4"
+          ]
+        },
+        {
+          "text": "The rook slides to d4, which looks pointless. It is a trap, and it works if White promotes automatically.",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 2 2",
+          "moves": [
+            "c8=Q"
+          ]
+        },
+        {
+          "text": "The queen arrives, and the rook comes to c4 with check.",
+          "fen": "2Q5/8/8/8/3r4/8/2K5/k7 b - - 0 2",
+          "moves": [
+            "Rc4+"
+          ]
+        },
+        {
+          "text": "The queen has to take it.",
+          "fen": "2Q5/8/8/8/2r5/8/2K5/k7 w - - 1 3",
+          "moves": [
+            "Qxc4"
+          ]
+        },
+        {
+          "text": "The queen takes, and Black has no legal move while not in check. Stalemate: the extra queen has drawn the game.",
+          "fen": "8/8/8/8/2Q5/8/2K5/k7 b - - 0 3"
+        },
+        {
+          "text": "Back to the trap, and promote to a rook instead. With a rook on c8 the stalemate idea fails, because after the rooks come off the black king can still go to a2.",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 2 2",
+          "moves": [
+            "c8=R"
+          ]
+        },
+        {
+          "text": "Black's only defence: the rook goes to a4, guarding the a-file so that Ra8 is no longer mate.",
+          "fen": "2R5/8/8/8/3r4/8/2K5/k7 b - - 0 2",
+          "moves": [
+            "Ra4"
+          ]
+        },
+        {
+          "text": "The king goes to b3. It covers a2, attacks the rook on a4, and Rc1 is mate. Black cannot answer both.",
+          "fen": "2R5/8/8/8/r7/8/2K5/k7 w - - 1 3",
+          "moves": [
+            "Kb3"
+          ]
+        },
+        {
+          "text": "One square covered and one piece attacked: that is the endgame in a single move.",
+          "fen": "2R5/8/8/8/r7/1K6/8/k7 b - - 2 3"
+        },
+        {
+          "text": "Second try from the start, for comparison: the king runs to b4.",
+          "fen": "8/2P5/8/8/8/1K1r4/8/k7 w - - 0 1",
+          "moves": [
+            "Kb4"
+          ]
+        },
+        {
+          "text": "Black answers with the king to b2, giving itself room on the a-file.",
+          "fen": "8/2P5/8/8/1K6/3r4/8/k7 b - - 1 1",
+          "moves": [
+            "Kb2"
+          ]
+        },
+        {
+          "text": "White promotes anyway, and the rook checks on b3.",
+          "fen": "8/2P5/8/8/1K6/3r4/1k6/8 w - - 2 2",
+          "moves": [
+            "c8=Q"
+          ]
+        },
+        {
+          "text": "The king has to run.",
+          "fen": "2Q5/8/8/8/1K6/3r4/1k6/8 b - - 0 2",
+          "moves": [
+            "Rb3+"
+          ]
+        },
+        {
+          "text": "The rook checks again on a3.",
+          "fen": "2Q5/8/8/8/1K6/1r6/1k6/8 w - - 1 3",
+          "moves": [
+            "Ka5"
+          ]
+        },
+        {
+          "text": "The king steps back towards the pawn.",
+          "fen": "2Q5/8/8/K7/8/1r6/1k6/8 b - - 2 3",
+          "moves": [
+            "Ra3+"
+          ]
+        },
+        {
+          "text": "The rook returns to b3, and the checks never stop: the king can never step onto the c-file without losing the queen. Draw.",
+          "fen": "2Q5/8/8/K7/8/r7/1k6/8 w - - 3 4",
+          "moves": [
+            "Kb6"
+          ]
+        },
+        {
+          "text": "That is the line the underpromotion avoids.",
+          "fen": "2Q5/8/1K6/8/8/r7/1k6/8 b - - 4 4"
+        },
+        {
+          "text": "Third try from the start: the king goes to c4.",
+          "fen": "8/2P5/8/8/8/1K1r4/8/k7 w - - 0 1",
+          "moves": [
+            "Kc4"
+          ]
+        },
+        {
+          "text": "Black's rook drops to d1, and the king and pawn are lined up on the c-file, so White cannot promote without a skewer.",
+          "fen": "8/2P5/8/8/2K5/3r4/8/k7 b - - 1 1",
+          "moves": [
+            "Rd1"
+          ]
+        },
+        {
+          "text": "Same story: the rook checks from behind and the game is drawn.",
+          "fen": "8/2P5/8/8/2K5/8/8/k2r4 w - - 2 2"
         }
       ],
       "question": {
