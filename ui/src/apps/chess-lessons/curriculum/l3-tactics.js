@@ -319,9 +319,34 @@ export const winningWithTactics = [
         moves: ["Qh7#"],
       },
       {
-        text: "Decoys also win material. Here the bishop on b5 is offered: Qxb5 walks onto a square where the knight forks the queen and king.",
-        fen: "6k1/2q2ppp/8/8/2B5/2N5/5PPP/6K1 w - - 0 1",
+        text: "Decoys do not have to end in mate. A pawn works just as well: here White is a whole rook down, but the queen on c7 keeps the black king off the seventh rank, so the g-pawn can walk up and give itself away.",
+        fen: "8/2Q5/1r2q1pk/7p/6P1/6K1/6P1/8 w - - 0 1",
+        moves: ["g5+"],
+      },
+      {
+        text: "The pawn is check, and the king has to take it. Kxg5 drags the king into the open, away from the shelter of h6.",
+        fen: "8/2Q5/1r2q1pk/6Pp/8/6K1/6P1/8 b - - 0 1",
+        moves: ["Kxg5"],
+      },
+      {
+        text: "Qf4 is mate. The king has no square left, and the queen on f4 is untouchable.",
+        fen: "8/2Q5/1r2q1p1/6kp/8/6K1/6P1/8 w - - 0 2",
+        moves: ["Qf4#"],
+      },
+      {
+        text: "Decoys also win material. The bishop steps to b5 and pins the queen to the king, and Black cannot resist taking it.",
+        fen: "3rkb1r/pp1q1ppp/3p2n1/3Np3/4P3/3B4/PP3PPP/R2Q1RK1 w - - 0 1",
         moves: ["Bb5"],
+      },
+      {
+        text: "Qxb5 takes the bait, and the queen lands on a square where the knight on d5 can reach her.",
+        fen: "3rkb1r/pp1q1ppp/3p2n1/1B1Np3/4P3/8/PP3PPP/R2Q1RK1 b - - 1 1",
+        moves: ["Qxb5"],
+      },
+      {
+        text: "Nc7+ forks the king on e8 and the queen on b5. White wins the queen for the bishop that was offered.",
+        fen: "3rkb1r/pp3ppp/3p2n1/1q1Np3/4P3/8/PP3PPP/R2Q1RK1 w - - 0 2",
+        moves: ["Nc7+"],
       },
     ],
     question: {
