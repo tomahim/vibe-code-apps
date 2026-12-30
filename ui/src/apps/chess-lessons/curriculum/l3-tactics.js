@@ -138,6 +138,35 @@ export const winningWithTactics = [
         fen: "2k3r1/pp3p2/1p3n2/7p/2N3q1/8/PP1Q1PPP/2R3K1 w - - 0 1",
         moves: ["Ne5"],
       },
+      {
+        text: "The king has to step off the file, and the knight has all the time in the world to help itself to the queen.",
+        fen: "2k3r1/pp3p2/1p3n2/4N2p/6q1/8/PP1Q1PPP/2R3K1 b - - 1 1",
+        moves: ["Kb8"],
+      },
+      {
+        text: "Nxg4, and White is a queen up. The check paid for the knight's trip.",
+        fen: "1k4r1/pp3p2/1p3n2/4N2p/6q1/8/PP1Q1PPP/2R3K1 w - - 2 2",
+        moves: ["Nxg4"],
+      },
+      {
+        text: "The same idea works in a middlegame. Black has just grabbed the bishop on b5, and the open e-file runs straight to his king with only the knight on e5 in the way.",
+        fen: "r1bqkb1r/pppp1ppp/2n5/1n2N3/8/8/PPPP1PPP/RNBQR1K1 w - - 0 1",
+      },
+      {
+        text: "There are several good moves here, and the best takes something on the way out: Nxc6 removes the knight on c6, hits the queen on d8 and uncovers the rook's check at the same time.",
+        fen: "r1bqkb1r/pppp1ppp/2n5/1n2N3/8/8/PPPP1PPP/RNBQR1K1 w - - 0 1",
+        moves: ["Nxc6"],
+      },
+      {
+        text: "Black can only put something in the way. The queen on e7 holds the file for a move.",
+        fen: "r1bqkb1r/pppp1ppp/2N5/1n6/8/8/PPPP1PPP/RNBQR1K1 b - - 0 1",
+        moves: ["Qe7"],
+      },
+      {
+        text: "Nxe7 wins the queen. The knight has taken a knight and a queen in two moves, and the check is what bought the time.",
+        fen: "r1b1kb1r/ppppqppp/2N5/1n6/8/8/PPPP1PPP/RNBQR1K1 w - - 1 2",
+        moves: ["Nxe7"],
+      },
     ],
     question: {
           "prompt": "Why is a discovered check worth so much?",
@@ -278,6 +307,16 @@ export const winningWithTactics = [
         moves: ["Nxf6+"],
       },
       {
+        text: "Taking is forced: the pawn on g7 has to deal with the check, and the rook on d7 loses the piece that was covering it.",
+        fen: "6k1/3r1ppp/5N2/8/8/5P2/3R2PP/6K1 b - - 0 1",
+        moves: ["gxf6"],
+      },
+      {
+        text: "Rxd7, and White is a whole rook up. Removing the guard by taking it is the simple version of the idea.",
+        fen: "6k1/3r1p1p/5p2/8/8/5P2/3R2PP/6K1 w - - 0 2",
+        moves: ["Rxd7"],
+      },
+      {
         text: "Here the rook on c8 guards the queen on c4. Rd8+ deflects it: the rook must take, and the queen hangs.",
         fen: "2r3k1/pp3pp1/7p/8/2q5/7P/PPQ2PP1/3R2K1 w - - 0 1",
         moves: ["Rd8+"],
@@ -286,6 +325,36 @@ export const winningWithTactics = [
         text: "Rxd8, and Qxc4 wins the queen for a rook.",
         fen: "3r2k1/pp3pp1/7p/8/2q5/7P/PPQ2PP1/6K1 w - - 0 1",
         moves: ["Qxc4"],
+      },
+      {
+        text: "Sometimes the guard you have to move is the king itself. Here the black king on e7 is the only thing holding the queen on d7, and the trade on c7 is all Black is expecting.",
+        fen: "r7/p1Qqk1pp/4p3/1p6/8/P6P/1P4P1/5RK1 w - - 0 1",
+        moves: ["Rf7+"],
+      },
+      {
+        text: "The rook is offered and the king has to take it. Stepping aside with Ke8 walks into Qxd7 mate, because the rook on f7 covers d7 along the seventh rank.",
+        fen: "r7/p1QqkRpp/4p3/1p6/8/P6P/1P4P1/6K1 b - - 1 1",
+        moves: ["Kxf7"],
+      },
+      {
+        text: "Qxd7+ wins the queen for a rook. The king that was guarding her is two files away and cannot come back in time.",
+        fen: "r7/p1Qq1kpp/4p3/1p6/8/P6P/1P4P1/6K1 w - - 0 2",
+        moves: ["Qxd7+"],
+      },
+      {
+        text: "One more, and here the two rooks stare at each other on the f-file. White's rook is defended by the king on g1 and by nothing else. With Black to move, the question is how to pull that king away.",
+        fen: "5rk1/2pq2pp/1p1b4/8/3P4/2N4P/1P1Q2P1/5RK1 b - - 0 1",
+        moves: ["Bh2+"],
+      },
+      {
+        text: "The bishop is lost and Black knows it. Kxh2 is forced, and the king has left the defence of the rook behind.",
+        fen: "5rk1/2pq2pp/1p6/8/3P4/2N4P/1P1Q2Pb/5RK1 w - - 1 2",
+        moves: ["Kxh2"],
+      },
+      {
+        text: "Rxf1, and Black has won a rook for the bishop. The king on h2 is two files away and cannot take back.",
+        fen: "5rk1/2pq2pp/1p6/8/3P4/2N4P/1P1Q2PK/5R2 b - - 0 2",
+        moves: ["Rxf1"],
       },
     ],
     question: {
