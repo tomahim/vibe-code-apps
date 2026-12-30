@@ -326,14 +326,15 @@ const level4 = {
               { text: "This time White does not take anything. With the f7 pawn gone, the bishop on b3 points at g8, so the rook goes to g8 and both pieces check the king at once: double check, and mate. That is the difference between turning the windmill and knowing when to stop.", fen: "r4r1k/1p1n2Rp/p1b5/5P2/3BP3/1BP4q/P1P4P/1K6 w - - 3 5", moves: ["Rg8#"] },
             ],
             question: {
-              "prompt": "What makes a windmill work?",
+              "prompt": "The windmill has already won the f7 pawn. It is tempting to keep it turning with Rxd7+, but there is something stronger. What is it?",
+              "fen": "r4r1k/1p1n2Rp/p1b5/5P2/3BP3/1BP4q/P1P4P/1K6 w - - 3 5",
               "options": [
-                "A discovered check the rook can repeat on different squares",
-                "A queen sacrifice",
-                "Two rooks on the seventh rank"
+                "Rg8#",
+                "Rxd7+",
+                "Rxh7+"
               ],
               "answer_index": 0,
-              "explain": "The bishop gives the check, so the rook is free to take something on every turn of the wheel. Each move wins material and comes back with check again."
+              "explain": "With the f7 pawn gone, the bishop on b3 covers g8, so the rook ends the windmill there: discovered double check and mate. Keeping the windmill going with Rxd7+ wins material but misses the mate."
             },
           },
       ],
