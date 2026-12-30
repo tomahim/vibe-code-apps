@@ -323,21 +323,27 @@ export const playingTheGame = [
     summary: "Agreement, repetition, not enough pieces, and fifty moves.",
     steps: [
       {
-        text: "Stalemate is only one way to draw. The simplest is agreement: one player offers, and the other accepts or declines. Usually it happens when neither side can see a way to win.",
-        fen: "6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+        text: "Stalemate is only one of the ways a game can be drawn. This is the stalemate from before: White has no legal move and is not in check.",
+        fen: "6K1/8/5q1k/8/8/8/8/8 b - - 0 1",
+        note: "White is stuck: no legal move, and no check.",
       },
       {
-        text: "The same position three times is also a draw: after the third repetition either player can claim it, and online it is usually called automatically.",
-        pieces: { g1: "K", g8: "k", c1: "R", c8: "r" },
-        note: "Shuffling the rooks back and forth is how a repetition happens.",
+        text: "The simplest draw is agreement: one player offers, and the other accepts or declines. It usually happens when neither side can see a way to win, as here, where the pawns are jammed against each other and both kings are stuck behind them.",
+        fen: "8/8/6p1/k1p1pP1p/1pPpP2P/1P1P4/K7/8 w - - 0 1",
       },
       {
-        text: "If neither side has enough material to mate, it is a draw too. King against king cannot be won by anyone.",
+        text: "The same position three times is also a draw. Either player can claim it on their turn, and online it is usually called automatically. Shuffling a queen and king back and forth is how it happens.",
+        fen: "k7/2Q5/pp6/8/8/8/4rq2/7K w - - 0 1",
+        moves: ["Qc8+", "Ka7", "Qc7+", "Ka8"],
+        note: "Same position, third time: drawn.",
+      },
+      {
+        text: "If neither side has enough material to mate, the game is drawn too. A lone king against a lone king cannot be won by anyone.",
         pieces: { h2: "K", e1: "k" },
       },
       {
-        text: "And if fifty moves go by with no capture and no pawn move, either player can claim a draw. It stops a game from going on forever.",
-        pieces: { h8: "k", h1: "K", d1: "R", d8: "r" },
+        text: "And if fifty moves go by with no capture and no pawn move, either player can claim a draw. It stops a game going on forever, with rooks shuffling back and forth like this.",
+        fen: "kr6/8/8/8/8/8/8/K2R4 w - - 0 1",
       },
     ],
     question: {
