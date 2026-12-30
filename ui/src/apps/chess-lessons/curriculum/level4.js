@@ -158,6 +158,9 @@ const level4 = {
               { text: "Jumping in at once loses: the knight on f6 takes on d5, and on its way out it opens the bishop on e7 against the bishop on g5.", fen: "r3r1k1/1p1qbppp/p2p1n2/4pPB1/4P3/2NQ4/PPP3PP/R4RK1 w - - 0 1", moves: ["Nd5", "Nxd5"] },
               { text: "Trying to rescue the bishop does not work either: it takes on e7, and the knight takes back. A piece down for nothing.", fen: "r3r1k1/1p1qbppp/p2p4/3npPB1/4P3/3Q4/PPP3PP/R4RK1 w - - 0 2", moves: ["Bxe7", "Nxe7"] },
               { text: "So take the defender off first. Bxf6, Bxf6, and only then Nd5: the knight is posted in the middle of the board, it attacks the bishop that recaptured on f6, and it is looking at a fork on b6. Securing the square comes before occupying it.", fen: "r3r1k1/1p1qbppp/p2p1n2/4pPB1/4P3/2NQ4/PPP3PP/R4RK1 w - - 0 1", moves: ["Bxf6", "Bxf6", "Nd5"] },
+              { text: "The third example turns it around: now Black owns the outpost, on f4, right in front of White's castled king. Nh5 heads for it, and moving the knight off f6 clears the f-file so the rook on f8 starts hitting f3.", fen: "3q1rk1/2p3bp/1p1p1np1/3Pp3/2P5/1BP2P2/3Q1P1P/3N1RK1 b - - 0 1", moves: ["Nh5", "Qe3"] },
+              { text: "Qe3 defends the f3 pawn, but nothing stops the knight. Nf4 and Black is threatening Qg5 check and Qg2 mate, so White has to put the king in the corner.", fen: "3q1rk1/2p3bp/1p1p2p1/3Pp2n/2P5/1BP1QP2/5P1P/3N1RK1 b - - 2 2", moves: ["Nf4", "Kh1"] },
+              { text: "The queen comes to h4 and the attack plays itself. The knight on f4 covers the escape squares, and the rook lift Rf5 then Rh5 threatens mate on h2. That is what an outpost is worth when it sits next to the enemy king.", fen: "3q1rk1/2p3bp/1p1p2p1/3Pp3/2P2n2/1BP1QP2/5P1P/3N1R1K b - - 4 3", moves: ["Qh4"] },
             ],
             question: {
               "prompt": "What makes a square a good outpost?",
