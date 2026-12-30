@@ -202,14 +202,11 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "Why can a double check only be answered by moving the king?",
-          "options": [
-                "You cannot block or capture two checking pieces at once",
-                "Because the king is in check from a knight",
-                "Because double checks are always mate"
-          ],
-          "answer_index": 0,
-          "explain": "One move can deal with one threat. Two checks leave only the king."
+      fen: "5bk1/3b2pp/8/3N4/r1Q5/7P/3r2P1/5B1K w - - 0 1",
+      prompt: "This is the position the video ends on. Play the double check.",
+      answer: "Ne7+",
+      hint: "One knight move can uncover the queen and give check with the knight at the same time.",
+      explain: "Ne7+ is double check: the knight checks the king and uncovers the queen's line. Nothing can block two checks at once, so the king has to move.",
     },
   },
   {

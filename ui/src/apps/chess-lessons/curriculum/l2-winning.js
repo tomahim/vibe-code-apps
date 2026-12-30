@@ -63,10 +63,11 @@ export const winningTheGame = [
       },
     ],
     question: {
-      prompt: "How do you defend against the four-move checkmate?",
-      options: ["Block f7 with g6, then with Nf6", "Play Nf6 at once", "Trade queens"],
-      answer_index: 0,
-      explain: "g6 attacks the queen and closes the diagonal; Nf6 blocks the second attack and develops.",
+      fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+      prompt: "This is the position the video ends on. Play the move that starts the four-move mate.",
+      answer: "Qh5",
+      hint: "The queen comes out early and aims at the weakest square in front of the black king.",
+      explain: "Qh5 threatens Qxf7 mate at once. It is a cheap trick, and the way to meet it is ...Nc6 and ...g6, which the lesson covers.",
     },
   },
   {
