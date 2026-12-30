@@ -39,6 +39,39 @@ const lessons = [
         fen: "k7/8/P1K5/1P6/1B6/8/5b2/8 w - - 4 3",
         moves: ["Bc5", "Bg3", "b6"],
       },
+      {
+        text: "The second position has connected passed pawns on both sides, so it looks like a straight race. Before pushing anything, the question to ask is what the opponent wants to do. Black would like to play a4, or bring the knight to c6 or d7, and all three of those moves end up on the same diagonal, the one running from a4 to e8.",
+        fen: "1n4k1/8/1p6/p7/6P1/7P/7K/5B2 w - - 0 1",
+      },
+      {
+        text: "So White takes that diagonal away with Bb5. Black's counterplay never happens, and now the plan of walking the king up in front of the pawns is the only plan on the board. Stopping the opponent's idea first makes your own idea stronger.",
+        fen: "1n4k1/8/1p6/p7/6P1/7P/7K/5B2 w - - 0 1",
+        moves: ["Bb5"],
+      },
+      {
+        text: "The third position looks fine for White: the bishop on c5 is active and Black's knight has no good square. But the endgame rule that decides it is that the king is a piece. White's king is still tucked in the corner and the a3 pawn has nothing defending it, while the black king has a clear road to it.",
+        fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
+      },
+      {
+        text: "Black starts the march. The king is not needed on the kingside any more, so it walks towards the only weakness on the board.",
+        fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
+        moves: ["Kf7"],
+      },
+      {
+        text: "White tries to bring the king over to help, but it is a race White cannot win: the black king is four moves from the pawn and the white king is five.",
+        fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
+        moves: ["Kf7", "Kg1", "Ke6", "Kf2", "Kd5"],
+      },
+      {
+        text: "The king arrives, the a3 pawn falls, and with it the game. That is what an active king is worth in an endgame.",
+        fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
+        moves: ["Kf7", "Kg1", "Ke6", "Kf2", "Kd5", "Ke3", "Kc4", "Kd2", "Kb3"],
+      },
+      {
+        text: "White's other try is to defend the pawn with the bishop. It holds for a while, but the black king simply keeps coming: it attacks the bishop, forces it to a worse square, and then takes the pawn anyway, and it also covers c1 so the bishop cannot come back to defend.",
+        fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
+        moves: ["Kf7", "Kg1", "Ke6", "Kf2", "Kd5", "Be3", "Kc4", "Bc1", "Kb3", "Ke2", "Kc2", "Bd2", "Kb2"],
+      },
     ],
     question: {
       "prompt": "What is the first rule of a winning endgame?",
