@@ -322,7 +322,7 @@ const topic = {
     {
       "id": "interference",
       "title": "Interference",
-      "summary": "Block the line a defender needs. Two of the video's examples: the rook that cuts the h-file, and the bishop that lands on a square three pieces can capture and cannot be taken.",
+      "summary": "Block the line a defender needs. All three of the video's examples: the rook that cuts the h-file, Karpov's rook on f5, and the bishop that lands on a square three pieces can capture and cannot be taken.",
       "steps": [
         {
           "text": "White's queen on d3 and bishop on b1 share the long diagonal that ends on h7, the square in front of the black king. Black has just played the queen to h4, where it guards h7 and threatens mate on h1, a square the bishop on b7 covers. Checking the king does not work here. What works is standing in the way of the defence.",
@@ -384,6 +384,63 @@ const topic = {
         {
           "text": "White has won a queen for a rook, and the black king is left with nothing around it to defend with.",
           "fen": "2r1r2k/pb3pp1/1p5P/8/8/1P1Q4/P4P2/1B3RK1 b - - 0 2"
+        },
+        {
+          "text": "Second example, the video's Karpov position. White's queen on h7 and bishop on b3 both point at f7, the square beside the black king, but the black queen on f3 guards f7 along the f-file. Black is also threatening to take the knight on e2.",
+          "fen": "r4k2/pp1b1p1Q/3pp1n1/7R/4P3/1B3q2/P1P1N3/1K6 w - - 0 1",
+          "moves": [
+            "Rf5"
+          ]
+        },
+        {
+          "text": "Karpov's move is the rook to f5. It attacks nothing: it stands on the f-file between the black queen and f7, so the guard is gone and Qxf7 is mate.",
+          "fen": "r4k2/pp1b1p1Q/3pp1n1/5R2/4P3/1B3q2/P1P1N3/1K6 b - - 1 1",
+          "moves": [
+            "exf5"
+          ]
+        },
+        {
+          "text": "The pawn on e6 can take the rook, but that pawn was the only thing standing between the bishop on b3 and f7. Taking opens the diagonal.",
+          "fen": "r4k2/pp1b1p1Q/3p2n1/5p2/4P3/1B3q2/P1P1N3/1K6 w - - 0 2",
+          "moves": [
+            "Qxf7#"
+          ]
+        },
+        {
+          "text": "Mate. The rook on f5 protects the queen, and the king has no square.",
+          "fen": "r4k2/pp1b1Q2/3p2n1/5p2/4P3/1B3q2/P1P1N3/1K6 b - - 0 2"
+        },
+        {
+          "text": "Karpov's opponent found the best move in a bad position: the queen takes on b3 with check, giving itself up for the rook.",
+          "fen": "r4k2/pp1b1p1Q/3pp1n1/5R2/4P3/1B3q2/P1P1N3/1K6 b - - 1 1",
+          "moves": [
+            "Qxb3+"
+          ]
+        },
+        {
+          "text": "The pawn recaptures. Black is a queen down, but the attack is gone.",
+          "fen": "r4k2/pp1b1p1Q/3pp1n1/5R2/4P3/1q6/P1P1N3/1K6 w - - 0 2",
+          "moves": [
+            "axb3"
+          ]
+        },
+        {
+          "text": "Black takes the rook on f5 with the pawn.",
+          "fen": "r4k2/pp1b1p1Q/3pp1n1/5R2/4P3/1P6/2P1N3/1K6 b - - 0 2",
+          "moves": [
+            "exf5"
+          ]
+        },
+        {
+          "text": "The knight comes to f4, attacking the black knight on g6.",
+          "fen": "r4k2/pp1b1p1Q/3p2n1/5p2/4P3/1P6/2P1N3/1K6 w - - 0 3",
+          "moves": [
+            "Nf4"
+          ]
+        },
+        {
+          "text": "That knight cannot leave g6: if it does, Qh8 checks the king on f8 and skewers the rook on a8 behind it. Karpov converted from there.",
+          "fen": "r4k2/pp1b1p1Q/3p2n1/5p2/4PN2/1P6/2P5/1K6 b - - 1 3"
         },
         {
           "text": "Third example. Black is putting White under pressure: the queen is ready to take on g2 and on g1. Both squares are covered, by the bishop on d5 and the rook on e1, so neither idea works yet. Black's bishop lands on e4, a square three white pieces can capture, and not one of those captures saves the game.",
