@@ -254,10 +254,11 @@ export const findingCheckmate = [
       },
     ],
     question: {
-      prompt: "Where do you start looking for a mate in two?",
-      options: ["At every check you can give", "At your most valuable piece", "At the opponent's threats only"],
-      answer_index: 0,
-      explain: "Checks first: the first move usually forces the king, and the second one mates.",
+      fen: "1r1qrk2/p1p1bppQ/2ppb3/4p1N1/4P3/2NPB3/PPP2PPP/R4RK1 w - - 0 1",
+      prompt: "This is the position the video ends on: the queen has landed on h7 with check. Play the mate.",
+      answer: "Qh8#",
+      hint: "The king is boxed in by its own pawns. The queen only needs the last square on the file.",
+      explain: "Qh8 is mate. The queen drops to the back rank, the king has no square left on g8 or h7, and nothing can take her.",
     },
   },
 ];
