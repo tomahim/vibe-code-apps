@@ -54,8 +54,10 @@ export const winningWithTactics = [
         show: "c6",
       },
       {
-        text: "Here the knight is cut off, and Na5 does not save it: the black king simply walks over and takes it.",
-        fen: "8/2k5/6PK/N7/8/5b1p/6p1/8 w - - 0 1",
+        text: "The knight grabs the pawn on a5, which looks free. It is not free: ...Bd5 takes away every square the knight can jump to, b3, c4, c6 and b7, and the king walks up to collect it.",
+        fen: "8/2k5/2N3PK/p7/8/5b1p/6p1/8 w - - 0 1",
+        moves: ["Nxa5", "Bd5"],
+        note: "A knight on the rim has no escape once a bishop covers its squares.",
       },
       {
         text: "A second trap, and this one starts from a normal-looking position. White castles, which looks like a good move, and Black plays c5, hitting the knight on d4.",
