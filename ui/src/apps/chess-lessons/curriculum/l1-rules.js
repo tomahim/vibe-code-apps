@@ -205,10 +205,11 @@ export const playingTheGame = [
       },
     ],
     question: {
-      prompt: "When is it checkmate?",
-      options: ["The king is in check and has no way out", "The king has no legal moves", "One side has captured more pieces"],
-      answer_index: 0,
-      explain: "Check plus no escape: no move, no block, no capture of the checking piece.",
+      fen: "7k/6pp/1r6/qr6/1ppb4/2nn4/8/5R1K w - - 0 1",
+      prompt: "This is the position at the end of the video. White is winning, but not yet: play the move that ends the game.",
+      answer: "Rf8#",
+      hint: "The black king is boxed in by its own pieces. Which piece can reach the eighth rank?",
+      explain: "Rf8 is mate. Nothing can take the rook and nothing can block the check, because the king's own pieces fill every square it could run to.",
     },
   },
   {
