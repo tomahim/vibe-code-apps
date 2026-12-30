@@ -96,6 +96,30 @@ const lessons = [
         fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
         moves: ["Rg5", "Kh4", "Rg1", "Kh5", "Rg2", "Kh6", "Rh2+", "Kg6", "Rg2+", "Kf7", "Rf2+", "Ke7", "Rg2"],
       },
+      {
+        text: "The last position is the same ending with one difference that decides it: now the defending rook is in front of the pawn and the attacking rook is behind it. The rook in front has no room. It has to stay in contact with the pawn, which means it has almost no squares, and the king has to look after it.",
+        fen: "4k3/6r1/6P1/7K/8/8/6R1/8 w - - 0 1",
+      },
+      {
+        text: "White simply brings the king up to h6. The pawn is protected, the rook is free behind it, and Black has to find something for the rook to do.",
+        fen: "4k3/6r1/6P1/7K/8/8/6R1/8 w - - 0 1",
+        moves: ["Kh6"],
+      },
+      {
+        text: "If Black tries to hold the rook with the king, Rf2+ wins: the king has to stay next to its rook, so it goes to g8, and then Ra2 threatens mate on a8 with nothing to stop it.",
+        fen: "4k3/6r1/6P1/7K/8/8/6R1/8 w - - 0 1",
+        moves: ["Kh6", "Kf8", "Rf2+", "Kg8", "Ra2"],
+      },
+      {
+        text: "If the rook retreats instead, the king walks forward and the rook simply runs out of squares to defend the pawn from.",
+        fen: "4k3/6r1/6P1/7K/8/8/6R1/8 w - - 0 1",
+        moves: ["Kh6", "Rg8", "Kh7"],
+      },
+      {
+        text: "And shuffling the rook to g8 and then f8 does not save it either: the king walks to h7 and the simplest move of all finishes the job, the pawn stepping to g7. A rook in front of a passed pawn is a rook with nowhere to go, which is why both sides want theirs behind it.",
+        fen: "4k3/6r1/6P1/7K/8/8/6R1/8 w - - 0 1",
+        moves: ["Kh6", "Rg8", "Kh7", "Rf8", "g7"],
+      },
     ],
     question: {
       "prompt": "What is the first rule of a winning endgame?",
