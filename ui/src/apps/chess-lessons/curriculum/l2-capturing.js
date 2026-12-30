@@ -314,9 +314,9 @@ export const capturingPieces = [
         moves: ["Bxf2+"],
       },
       {
-        text: "After Kxf2 White's king cannot castle, but a couple of checks later he is safe on g1 and Black is simply a piece down.",
-        fen: "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/2N2N2/PPPP1KPP/R1BQ3R w kq - 0 1",
-        moves: ["Kg1"],
+        text: "After Kxf2 White's king cannot castle, and Black throws the checks in anyway: ...Nf6 and ...Ng4+. White simply plays Rf1 and then Kg1, where two pawns guard the king, and Black is a piece down for nothing.",
+        fen: "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/2N2N2/PPPP1KPP/R1BQ3R b kq - 0 1",
+        moves: ["Nf6", "Rf1", "Ng4+", "Kg1"],
       },
       {
         text: "Trading a developed piece for an undeveloped one usually helps the opponent. Bxb8 Rxb8 leaves White with two pieces out against Black's whole army.",
