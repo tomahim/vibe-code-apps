@@ -690,9 +690,34 @@ const topic = {
           moves: ["Kd8"],
         },
         {
-          text: "The pinned bishop falls, and the defence has collapsed. That is why the video's advice is to respect a sound attack instead of racing it: here the practical try was the exchange sacrifice Rxg6+, giving the rook for the knight to take the pressure off, and only then pushing the queenside pawns with b3, c2 and Ba3.",
+          text: "The pinned bishop falls and the king is dragged out, so hiding on the back rank loses by force. Black's attack never got started.",
           fen: "2rk1b1R/4R3/2r3N1/4pP2/4P3/1pp5/2P3K1/8 w - - 6 5",
           moves: ["Rxf8+"],
+        },
+        {
+          text: "The other try is the one the video calls forced: the king walks out to f6, and White simply takes the bishop with the knight. The knight now threatens Nh7 mate, and the black king is far too exposed for the queenside pawns to matter.",
+          fen: "2r2b1R/3R1k2/2r3N1/4pP2/4P3/1pp5/2P3K1/8 b - - 3 3",
+          moves: ["Kf6","Nxf8"],
+        },
+        {
+          text: "So pushing the pawns first loses. The defence the video recommends is the opposite idea: give up material to take the pressure off. Rxg6+ sacrifices the exchange, and after fxg6 White's attack has lost its most dangerous piece.",
+          fen: "2r2bk1/8/2r3N1/4pP2/1p2P3/2p5/2P3K1/3R3R b - - 0 1",
+          moves: ["Rxg6+","fxg6"],
+        },
+        {
+          text: "Now the pawns can move, and Black stays as active as possible. b3 asks White a question: leave it alone and b2 keeps a rook tied to the pawn for the rest of the game.",
+          fen: "2r2bk1/8/2r3N1/4pP2/1p2P3/2p5/2P3K1/3R3R b - - 0 1",
+          moves: ["Rxg6+","fxg6","b3"],
+        },
+        {
+          text: "Taking the pawn also gives Black what he wants. After cxb3 the c-pawn runs to c2 and the bishop comes out to a3 to support it: a passed pawn on the second rank that White has to answer.",
+          fen: "2r2bk1/8/2r3N1/4pP2/1p2P3/2p5/2P3K1/3R3R b - - 0 1",
+          moves: ["Rxg6+","fxg6","b3","cxb3","c2","Ra1","Ba3"],
+        },
+        {
+          text: "With the rook on a1, Black keeps creating problems: Bb4 threatens Bd2 and the bishop that was doing nothing is suddenly a piece in the attack. Careful defence combined with counterplay has turned a lost position into a playable one, and the more difficult choices you give your opponent, the better your chances of holding.",
+          fen: "2r2bk1/8/2r3N1/4pP2/1p2P3/2p5/2P3K1/3R3R b - - 0 1",
+          moves: ["Rxg6+","fxg6","b3","cxb3","c2","Ra1","Ba3"],
         },
       ],
       question: {
