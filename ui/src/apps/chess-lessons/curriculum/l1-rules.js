@@ -36,8 +36,9 @@ export const playingTheGame = [
         moves: ["Ne6"],
       },
       {
-        text: "Pawns have no letter at all. A pawn move is written as the square it lands on, so e4 means a pawn went to e4.",
-        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        text: "Pawns have no letter at all. A pawn move is written as the square it lands on: this pawn goes from e2 to e4, so the move is written e4.",
+        pieces: { e2: "P" },
+        show: "e2",
         moves: ["e4"],
       },
     ],
