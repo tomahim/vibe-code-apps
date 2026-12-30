@@ -104,14 +104,11 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "Why are discovered attacks so strong?",
-          "options": [
-                "The moving piece gets a free move while the opponent deals with the other threat",
-                "Because two pieces attack the same square",
-                "Because they always win a queen"
-          ],
-          "answer_index": 0,
-          "explain": "Two threats, one reply. The piece you moved has done its work for free."
+      fen: "r1b1k1nr/1ppp1ppp/p1n5/2b1p1q1/2B1P3/8/PPPP1PPP/RNBQ1RK1 w kq - 0 1",
+      prompt: "This is the position the video ends on. Play the move that sets the discovered attack going.",
+      answer: "d4",
+      hint: "One of White's pieces is standing in the way of another. Move the small one.",
+      explain: "d4 takes the centre and clears the d2 square, so the bishop on c1 comes into the game at the same time.",
     },
   },
   {
@@ -241,14 +238,11 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "What does \"remove the defender\" mean?",
-          "options": [
-                "Eliminate the piece that guards the target, then take the target",
-                "Trade your own defender away",
-                "Attack the king directly"
-          ],
-          "answer_index": 0,
-          "explain": "No guard, no defence. Capture it, or force it to move."
+      fen: "5rk1/R5np/3q2p1/8/3PQ3/7P/6P1/6K1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the move that removes the defender.",
+      answer: "Rxg7+",
+      hint: "The mate square is guarded by one piece. Take that piece, and take it with tempo.",
+      explain: "Rxg7+ removes the knight that was defending the square White needs, and it comes with check, so Black has no time to save anything.",
     },
   },
   {
@@ -282,14 +276,11 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "What makes the smothered mate work?",
-          "options": [
-                "The king has no squares, and the piece that blocks it in cannot defend the mating square",
-                "The queen is sacrificed",
-                "The knight attacks from the corner"
-          ],
-          "answer_index": 0,
-          "explain": "The queen sacrifice is the trick, but the condition is a king with no escape squares."
+      fen: "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the smothered mate.",
+      answer: "Nf7#",
+      hint: "The king is walled in by its own pieces. The knight is the one piece that can reach inside.",
+      explain: "Nf7 is mate: the king cannot move, and not one of the pieces around it can take the knight or block the check.",
     },
   },
   {
