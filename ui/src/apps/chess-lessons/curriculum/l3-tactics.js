@@ -57,6 +57,17 @@ export const winningWithTactics = [
         fen: "8/2k5/6PK/N7/8/5b1p/6p1/8 w - - 0 1",
       },
       {
+        text: "A second trap, and this one starts from a normal-looking position. White castles, which looks like a good move, and Black plays c5, hitting the knight on d4.",
+        fen: "r2q1rk1/1bp2pbp/p2p1np1/1p6/3NP3/1BN1Q3/PPP2PPP/R3K2R w KQ - 0 1",
+        moves: ["O-O", "c5"],
+      },
+      {
+        text: "The knight retreats to f3, and the pawn keeps walking: c4. Now look at the bishop on b3. a4 is covered by the b5 pawn, a2 and c2 are its own pawns, c4 is the black pawn, and the knight on f6 covers d5. A bishop that looked free three moves ago is lost.",
+        fen: "r2q1rk1/1b3pbp/p2p1np1/1pp5/3NP3/1BN1Q3/PPP2PPP/R4RK1 w - - 1 2",
+        moves: ["Nf3", "c4"],
+        note: "Every square the bishop can reach is taken away.",
+      },
+      {
         text: "Bishops get trapped the same way. This one looked free three moves ago; now the pawn on b4 has taken its squares and the next move takes the bishop.",
         fen: "r1b1r1k1/1p1nbppp/pq1ppn2/8/3NP3/P1NBBP2/1PPQ2PP/R4RK1 w - - 0 1",
         show: "d3",
