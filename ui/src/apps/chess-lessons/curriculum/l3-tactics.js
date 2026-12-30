@@ -408,11 +408,12 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "What is a decoy?",
+          "prompt": "A check on h7 only drives the king to f8. How does White drag it to h8 instead?",
+          "fen": "4q1k1/5pp1/8/5Q2/4B3/8/6K1/7R w - - 0 1",
           "options": [
-                "Forcing a piece onto a square where it can be attacked",
-                "A pawn sacrifice in the opening",
-                "A piece that cannot move"
+                "Rh8+",
+                "Qh7+",
+                "Qh5"
           ],
           "answer_index": 0,
           "explain": "You choose the square for the opponent's piece, and it is the wrong one."
