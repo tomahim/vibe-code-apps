@@ -9,6 +9,36 @@ const lessons = [
       { text: "Endgames have their own rules. The first one the video gives is the simplest: do not rush. White is winning here, with pawns on a6 and b5 and a bishop against a bishop, and the temptation is to push a pawn at once.", fen: "kb6/8/P7/1P6/1B1K4/8/8/8 w - - 0 1" },
       { text: "And this is what happens when you do. The pawn goes to b6, and Black has a resource that turns a win into a draw: the bishop comes to a7 and offers itself for the b-pawn. If White takes, the a-pawn falls and the position is a dead draw with the wrong bishop and a rook pawn.", fen: "kb6/8/P7/1P6/1B1K4/8/8/8 w - - 0 1", moves: ["b6"] },
       { text: "The video's advice is to improve everything first: bring the king up, put the bishop on a better diagonal, and only push the pawn when the opponent has no counterplay left. A winning endgame is won by not allowing the one trick that saves the game.", fen: "kb6/8/PP6/8/1B1K4/8/8/8 b - - 0 1" },
+      {
+        text: "Black's resource is Ba7. The bishop blockades the pawn from the side and attacks it at the same time, the white king is too far away to defend b6, and the win is gone: this is the position the video shows as a draw.",
+        fen: "kb6/8/PP6/8/1B1K4/8/8/8 b - - 0 1",
+        moves: ["Ba7"],
+      },
+      {
+        text: "So White improves first. The king walks towards the corner and the bishop does not move at all: the pawn break is only worth playing when the king is there to support it.",
+        fen: "kb6/8/P7/1P6/1B1K4/8/8/8 w - - 0 1",
+        moves: ["Kd5"],
+      },
+      {
+        text: "The black bishop has to keep an eye on the b-pawn, and there is nothing better for it than to swing round the back.",
+        fen: "kb6/8/P7/1P1K4/1B6/8/8/8 b - - 1 1",
+        moves: ["Bg3"],
+      },
+      {
+        text: "The king reaches c6, where it covers b6 and b7 both.",
+        fen: "k7/8/P7/1P1K4/1B6/6b1/8/8 w - - 2 2",
+        moves: ["Kc6"],
+      },
+      {
+        text: "The bishop tries the other diagonal.",
+        fen: "k7/8/P1K5/1P6/1B6/6b1/8/8 b - - 3 2",
+        moves: ["Bf2"],
+      },
+      {
+        text: "And now b6 works, because the king on c6 defends the pawn the bishop was attacking. Same move as before, one king move later, and this time it wins.",
+        fen: "k7/8/P1K5/1P6/1B6/8/5b2/8 w - - 4 3",
+        moves: ["b6"],
+      },
     ],
     question: {
       "prompt": "What is the first rule of a winning endgame?",
