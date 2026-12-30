@@ -50,13 +50,13 @@ export const winningWithTactics = [
     steps: [
       {
         text: "Sixty-four squares can still run out. A knight on the rim has few places to go, and it does not take much to take them all away.",
-        fen: "8/2k5/2N3PK/p7/8/5b1p/6p1/8 w - - 0 1",
-        show: "c6",
+        fen: "8/1p6/p1b5/8/7p/KP3N2/5k2/8 w - - 0 1",
+        show: "h4",
       },
       {
-        text: "The knight grabs the pawn on a5, which looks free. It is not free: ...Bd5 takes away every square the knight can jump to, b3, c4, c6 and b7, and the king walks up to collect it.",
-        fen: "8/2k5/2N3PK/p7/8/5b1p/6p1/8 w - - 0 1",
-        moves: ["Nxa5", "Bd5"],
+        text: "The knight grabs the pawn on h4, which looks free. It is not free: ...Be4 covers every square the knight can jump to, f3, f5, g2 and g6, and the king walks up to collect it.",
+        fen: "8/1p6/p1b5/8/7p/KP3N2/5k2/8 w - - 0 1",
+        moves: ["Nxh4", "Be4"],
         note: "A knight on the rim has no escape once a bishop covers its squares.",
       },
       {
