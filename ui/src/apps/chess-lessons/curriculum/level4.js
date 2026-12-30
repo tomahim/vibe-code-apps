@@ -36,6 +36,26 @@ const level4 = {
             steps: [
               { text: "The breakthrough is the purest pawn idea in chess: when your pawns face a solid wall, you give one up to make a hole for the others. White has pawns on a5, b6 and c4 against the black pawns on a6, b7 and d6. Nothing can move.", fen: "6k1/1p4b1/pP1p1p2/P4Pp1/2P1P2p/8/6P1/5B1K w - - 0 1" },
               { text: "So White offers the c-pawn. If Black takes it, the d6 pawn leaves the sixth rank, and White's b-pawn has a path. If Black does not take, the pawn goes to c6 and breaks the wall from the side. That is the whole idea: a breakthrough works because the defender cannot answer both.", fen: "6k1/1p4b1/pP1p1p2/P4Pp1/2P1P2p/8/6P1/5B1K w - - 0 1", moves: ["c5"] },
+      {
+        text: "Black takes, which is the main line. Declining loses differently: the pawn marches to c6 and then either the c-pawn or the b-pawn breaks through, so the wall falls from the side instead.",
+        fen: "6k1/1p4b1/pP1p1p2/P1P2Pp1/4P2p/8/6P1/5B1K b - - 0 1",
+        moves: ["dxc5"],
+      },
+      {
+        text: "And now the second sacrifice. The bishop gives itself up for the a6 pawn, which opens the way for the b-pawn and frees the a-file for the a5 pawn at the same time.",
+        fen: "6k1/1p4b1/pP3p2/P1p2Pp1/4P2p/8/6P1/5B1K w - - 0 2",
+        moves: ["Bxa6"],
+      },
+      {
+        text: "Black has to take, because leaving the bishop alone loses the b7 pawn and lets the a-pawn run.",
+        fen: "6k1/1p4b1/BP3p2/P1p2Pp1/4P2p/8/6P1/7K b - - 0 2",
+        moves: ["bxa6"],
+      },
+      {
+        text: "The b-pawn is through. Nothing on the board can catch it, so White promotes and wins: two pawn sacrifices bought a queen.",
+        fen: "6k1/6b1/pP3p2/P1p2Pp1/4P2p/8/6P1/7K w - - 0 3",
+        moves: ["b7"],
+      },
               { text: "Once the wall is open, the pawns that are left are worth more than the pieces trying to stop them. The video plays it out to a winning endgame where White's extra pawns decide the game.", fen: "6k1/1p4b1/pP1p1p2/P1P2Pp1/4P2p/8/6P1/5B1K b - - 0 1" },
             ],
             question: {
