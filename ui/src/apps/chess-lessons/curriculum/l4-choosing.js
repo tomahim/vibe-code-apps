@@ -2,25 +2,138 @@
 // Rebuilt from the course videos: positions and moves come from the board frames.
 export const choosingTheBestMove = [
   {
-    id: "how-to-choose-a-move",
-    title: "How to Choose a Move",
-    summary: "Look for the tactic, then ask what changed after every move.",
-    steps: [
-      { text: "White is much better here: the rooks are doubled on the f-file and the black king is the weaker one. The tactic looks obvious, and it is real: the rook takes on f7 with check.", fen: "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1", moves: ["Rxf7+"] },
-      { text: "Black steps into the corner.", fen: "q1r3r1/p2n1Rkp/1p2p3/2p1P3/2P5/P3Q3/1P1N2PP/5R1K b - - 0 1", moves: ["Kh8"] },
-      { text: "And this is the mistake the lesson is built around. White has just calculated that the knight on d7 can be won, so he takes it. But he never asked what changed on the board after his last move.", fen: "q1r3rk/p2n1R1p/1p2p3/2p1P3/2P5/P3Q3/1P1N2PP/5R1K w - - 1 2", moves: ["Rxd7"] },
-      { text: "The black queen drops onto g2 with check, and White has no answer. The lesson is simple and it applies to every move you make: after the tactic lands, stop and ask what your opponent can do now.", fen: "q1r3rk/p2R3p/1p2p3/2p1P3/2P5/P3Q3/1P1N2PP/5R1K b - - 0 2", moves: ["Qxg2+"] },
+    "id": "how-to-choose-a-move",
+    "title": "How to Choose a Move",
+    "summary": "Look for the tactic, then ask what changed after every move.",
+    "steps": [
+      {
+        "text": "A position where White is winning and the tactic is real: the rooks are doubled on the f-file and Black's king is the weaker one. Rxf7+ looks obvious and it is good.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+"
+        ]
+      },
+      {
+        "text": "Black steps into the corner.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+",
+          "Kh8"
+        ]
+      },
+      {
+        "text": "And this is the mistake the lesson is built around. White has calculated that the knight on d7 can be won, so he takes it, and never asks what changed on the board after his last move.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+",
+          "Kh8",
+          "Rxd7"
+        ]
+      },
+      {
+        "text": "What changed is the g-file. With the black king off g7, the rook on g8 now looks straight down at g2, and the queen on a8 joins it. Qxg2 is mate, and White has lost a position that was winning.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+",
+          "Kh8",
+          "Rxd7",
+          "Qxg2#"
+        ]
+      },
+      {
+        "text": "So back up. After Kh8, the question is not only what you can do but what your opponent can do, and the answer is mate on g2. White has to deal with that and keep the attack: Qh3 defends g2 and threatens mate of its own.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+",
+          "Kh8",
+          "Qh3"
+        ]
+      },
+      {
+        "text": "Black has to stop it, and Nf8 is the only way to cover h7. Now White brings the other rook in with Re7, threatening Rxf8#: Black's pieces are all on the back rank and none of them can help.",
+        "fen": "q1r3r1/p2n1pkp/1p2p3/2p1P3/2P2R2/P3Q3/1P1N2PP/5R1K w - - 0 1",
+        "moves": [
+          "Rxf7+",
+          "Kh8",
+          "Qh3",
+          "Nf8",
+          "Re7"
+        ]
+      },
+      {
+        "text": "A second position, and the same question with no tactics in sight. White is more active, and the tempting move is Qf3, hitting the rook on a8 and clearing the way for g4. Before playing it, ask what Black can do.",
+        "fen": "r7/2qr3k/3pb1p1/p4pBp/Pp1b1P2/1P1P2QP/2P3P1/1KNR3R w - - 0 1"
+      },
+      {
+        "text": "Qc3 is the answer. Black ignores the attacked rook, because the rook does not matter: the queen lands next to the white king, and there is no defence to Qb2 mate. A move that makes a threat is not the same as a move that answers your opponent's.",
+        "fen": "r7/2qr3k/3pb1p1/p4pBp/Pp1b1P2/1P1P2QP/2P3P1/1KNR3R w - - 0 1",
+        "moves": [
+          "Qf3",
+          "Qc3"
+        ]
+      },
+      {
+        "text": "So White has to see it first. Ne2 covers c3 and attacks the bishop on d4 at the same time, which is the move: defend and improve. Black saves the bishop with Bg7.",
+        "fen": "r7/2qr3k/3pb1p1/p4pBp/Pp1b1P2/1P1P2QP/2P3P1/1KNR3R w - - 0 1",
+        "moves": [
+          "Ne2",
+          "Bg7"
+        ]
+      },
+      {
+        "text": "And now Qf3 works, because the c3 square is covered. After Rc8 and the threat of Qc2, Rd2 holds everything together. Sometimes the right move is the patient one.",
+        "fen": "r7/2qr3k/3pb1p1/p4pBp/Pp1b1P2/1P1P2QP/2P3P1/1KNR3R w - - 0 1",
+        "moves": [
+          "Ne2",
+          "Bg7",
+          "Qf3",
+          "Rc8",
+          "Rd2"
+        ]
+      },
+      {
+        "text": "A third position, and this one is an endgame. Material is level; Black's one weakness is the doubled pawns on c6 and c7, and the c6 pawn is the target. The tempting move is Ne5, hitting it at once.",
+        "fen": "5bk1/2p2ppp/2p1pn2/3p4/2PP4/1P2PN2/2N1KPPP/8 w - - 0 1"
+      },
+      {
+        "text": "But Ne5 lets Black play c5, and the doubled pawns are fixed: next comes cxd4 and Black's position is solid. If you attack a weakness before you have frozen it, the weakness often walks away.",
+        "fen": "5bk1/2p2ppp/2p1pn2/3p4/2PP4/1P2PN2/2N1KPPP/8 w - - 0 1",
+        "moves": [
+          "Ne5",
+          "c5"
+        ]
+      },
+      {
+        "text": "So the first move is c5, which freezes the c6 pawn and takes the square away from Black's own c-pawn. Now the target cannot move, and the knights can take their time.",
+        "fen": "5bk1/2p2ppp/2p1pn2/3p4/2PP4/1P2PN2/2N1KPPP/8 w - - 0 1",
+        "moves": [
+          "c5"
+        ]
+      },
+      {
+        "text": "Nd7 tries to stop Ne5, but Nb4 attacks c6 anyway, and after Nb8 the last piece arrives: Ne5, and the c6 pawn falls. Freeze the weakness first, then attack it.",
+        "fen": "5bk1/2p2ppp/2p1pn2/3p4/2PP4/1P2PN2/2N1KPPP/8 w - - 0 1",
+        "moves": [
+          "c5",
+          "Nd7",
+          "Nb4",
+          "Nb8",
+          "Ne5"
+        ]
+      }
     ],
-    question: {
-      "prompt": "What did White forget before playing Rxd7?",
+    "question": {
+      "prompt": "White is winning and has just played Rxf7+. Black replies Kh8. What should White do?",
+      "fen": "q1r3rk/p2n1R1p/1p2p3/2p1P3/2P5/P3Q3/1P1N2PP/5R1K w - - 1 2",
+      "turn": "w",
       "options": [
-        "To ask what had changed for Black",
-        "To count the material",
-        "To move his king"
+        "Qh3, defending g2 and threatening mate",
+        "Rxd7, winning the knight while the rook is there",
+        "Rf3, saving the rook and keeping the pressure"
       ],
       "answer_index": 0,
-      "explain": "The tactic was good; the follow-up was not checked. Every move changes the position, and the new threats are the ones that decide games."
-    },
+      "explain": "After Kh8 the rook on g8 and the queen on a8 both look at g2. Qh3 covers g2 and threatens mate on h7, so White keeps the attack and stops Black's."
+    }
   },
   {
     id: "making-a-plan",
