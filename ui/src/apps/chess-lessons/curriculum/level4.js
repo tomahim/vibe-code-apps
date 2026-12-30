@@ -277,6 +277,13 @@ const level4 = {
               { text: "And the queen finally comes back. The sacrifice has been repaid with interest.", fen: "r3rn1k/p7/3ppB1p/6Rq/1P1P4/4N3/P4PPP/4R1K1 b - - 4 7", moves: ["Kh7", "Rxh5"] },
               { text: "Black forks the rook and the bishop with the king, and the rook simply steps away.", fen: "r3rn2/p6k/3ppB1p/7R/1P1P4/4N3/P4PPP/4R1K1 b - - 5 8", moves: ["Kg6", "Rh3"] },
               { text: "The king takes the bishop, and the rook takes h6 with check. Torre gave up his queen and came out three pawns ahead: that is what one repeatable discovered check is worth.", fen: "r3rn2/p7/3ppBkp/8/1P1P4/4N2R/P4PPP/4R1K1 b - - 1 9", moves: ["Kxf6", "Rxh6+"] },
+              { text: "The second example is the same tactic from the other side. Black is a pile of material down and White is threatening Bxg7 mate, but the bishop on b7 and the rook on g2 sit on the same diagonal as White's king on h1: the rook is in the bishop's way, and every time it steps off that diagonal the bishop gives check.", fen: "7k/1b4pp/p3B3/1pp5/6P1/6NP/PPB3r1/Q4N1K b - - 0 1", moves: ["Rg3+", "Kh2"] },
+              { text: "The rook comes back to g2 and checks along the second rank, so the king has to return to h1.", fen: "7k/1b4pp/p3B3/1pp5/6P1/6rP/PPB4K/Q4N2 b - - 1 2", moves: ["Rg2+", "Kh1"] },
+              { text: "Now the eating starts: the rook takes the g4 pawn and the bishop checks again.", fen: "7k/1b4pp/p3B3/1pp5/6P1/7P/PPB3r1/Q4N1K b - - 3 3", moves: ["Rxg4+", "Kh2"] },
+              { text: "Back to g2, back to h1, and the windmill is turning.", fen: "7k/1b4pp/p3B3/1pp5/6r1/7P/PPB4K/Q4N2 b - - 1 4", moves: ["Rg2+", "Kh1"] },
+              { text: "This time the rook takes the bishop on c2. The king has to go to g1, because the bishop on b7 still covers h1.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/PPB3r1/Q4N1K b - - 3 5", moves: ["Rxc2+", "Kg1"] },
+              { text: "Round again: g2, h1, and the rook takes the pawn on b2.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/PPr5/Q4NK1 b - - 1 6", moves: ["Rg2+", "Kh1", "Rxb2+", "Kg1"] },
+              { text: "And one last turn takes a2 and then the queen on a1. A position that looked hopeless has been turned into a winning one by one bishop and a rook that keeps coming back to the same square.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/Pr6/Q4NK1 b - - 1 8", moves: ["Rg2+", "Kh1", "Rxa2+", "Kg1", "Rxa1"] },
             ],
             question: {
               "prompt": "What makes a windmill work?",
