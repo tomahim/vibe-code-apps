@@ -32,11 +32,12 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "When is a sacrifice clearly right?",
+          "prompt": "White can give up the queen for a forced mate here. What is the move?",
+          "fen": "r5k1/5ppp/q7/4Q3/8/7P/5PP1/4R1K1 w - - 0 1",
           "options": [
-                "When it forces checkmate or wins more than it gives",
-                "Whenever you are attacking",
-                "When you have more pieces than your opponent"
+                "Qe8+",
+                "Qxa6",
+                "Qh8+"
           ],
           "answer_index": 0,
           "explain": "Material is a means, not the score. If the sacrifice ends the game or wins more, take it."
