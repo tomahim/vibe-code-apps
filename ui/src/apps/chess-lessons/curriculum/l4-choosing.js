@@ -102,6 +102,20 @@ export const choosingTheBestMove = [
           moves: ["Nab8"],
           highlight: ["b8","c6"],
         },
+      {
+        text: "White is comfortable here: Black's c pawns are doubled, the bishop on f3 points straight at the weak c6 pawn, and White only has to finish developing and take the centre. The good plan is to play d3 first, opening the dark-squared bishop, and only then c3 and d4.",
+        fen: "r1bq2k1/p1p2ppp/2p1r3/1pb5/8/5B2/PPPP1PPP/R1BQ1RK1 w - - 0 1",
+      },
+      {
+        text: "The tempting shortcut is c3 at once, threatening d4, which would hit the bishop on c5 and take over the centre. But look at what the c2 pawn was doing: it covered d3. Push it to c3 and d3 is a hole.",
+        fen: "r1bq2k1/p1p2ppp/2p1r3/1pb5/8/5B2/PPPP1PPP/R1BQ1RK1 w - - 0 1",
+        moves: ["c3"],
+      },
+      {
+        text: "Black takes the hole at once. The queen on d3 stops d4 for good, because the pawn cannot jump over it, and from there the queen dominates the whole position. Every pawn push gives up squares as well as taking them, and this is what it costs.",
+        fen: "r1bq2k1/p1p2ppp/2p1r3/1pb5/8/2P2B2/PP1P1PPP/R1BQ1RK1 b - - 0 1",
+        moves: ["Qd3"],
+      },
       ],
       question: {
         prompt: "Your pieces are worse than your opponent's and you have less space. What is the most reliable way to improve your position?",
