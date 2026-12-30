@@ -66,12 +66,12 @@ export const capturingPieces = [
         moves: ["Rxc7"],
       },
       {
-        text: "And the other side of the lesson: here White is one move from promoting on b8 and expecting mate. But the bishop on f3 covers b8, so the new queen is hanging the moment she appears.",
-        pieces: { g8: "k", b7: "P", f7: "p", g7: "p", h7: "p", a4: "p", e2: "r", g3: "b", f2: "P", g2: "P", h3: "P", f1: "R", g1: "K" },
+        text: "And the other side of the lesson: here White is one move from promoting on b8 and expecting mate. But the bishop on g3 covers b8, so the new queen is hanging the moment she appears.",
+        pieces: { g8: "k", b7: "P", f7: "p", g7: "p", h7: "p", a4: "p", e2: "r", g3: "b", f3: "P", g2: "P", h3: "P", f1: "R", g1: "K" },
       },
       {
         text: "b8=Q and Bxb8: the promotion square was covered all along.",
-        fen: "6k1/1P3ppp/8/8/p7/5P1P/4r1P1/5RK1 w - - 0 1",
+        fen: "6k1/1P3ppp/8/8/p7/5PbP/4r1P1/5RK1 w - - 0 1",
         moves: ["b8=Q"],
       },
     ],
