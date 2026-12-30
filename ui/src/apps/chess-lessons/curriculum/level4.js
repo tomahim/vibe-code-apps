@@ -112,14 +112,15 @@ const level4 = {
               { text: "And if White takes with the a-pawn, a4 comes anyway, the b3 pawn goes next, and with it the last defender of c4. A blockade only holds for as long as the blockading side can keep the opponent's other pieces quiet.", fen: "r1r3k1/5b2/3b1p1p/ppp1p1p1/P1PpP1P1/1P1N1P1P/7B/3R1RK1 w - - 0 2", moves: ["axb5", "a4"] },
             ],
             question: {
-              "prompt": "Where should a piece go to stop a passed pawn?",
+              "prompt": "The knight is the best blockader here, but d6 is not available yet. How does it get there to stop the d5 pawn?",
+              "fen": "1r1r2k1/p4p2/1p3npp/2pPp3/2P1P3/P1P2B2/6PP/1R1R2K1 b - - 0 1",
               "options": [
-                "On the square directly in front of it",
-                "On the file beside it",
-                "Behind it"
+                "Ne8",
+                "Nd7",
+                "Nh5"
               ],
               "answer_index": 0,
-              "explain": "On the square in front. A pawn cannot attack that square, so the blockading piece is safe there and the pawn never moves again."
+              "explain": "Ne8 prepares Nd6, where the knight blocks the d5 pawn and also hits the c4 and e4 pawns. A rook on d6 blocks the pawn too, but a knight is the better blockader because it stays active."
             },
           },
 {
