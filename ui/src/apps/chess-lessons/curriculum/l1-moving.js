@@ -238,10 +238,12 @@ export const howToMove = [
       },
     ],
     question: {
-      prompt: "Which piece can jump over other pieces?",
-      options: ["The knight", "The bishop", "The rook"],
+      fen: "8/8/8/3N4/8/8/8/8 w - - 0 1",
+      prompt: "This is the board the video finishes on: one white knight on d5. How many squares can it reach from there?",
+      options: ["Eight", "Six", "Four", "Two"],
       answer_index: 0,
-      explain: "Only the knight. It is also the only piece that changes square colour with every move.",
+      hint: "Count the squares two across and one up or down, then two up or down and one across.",
+      explain: "Eight: b4, b6, c3, c7, e3, e7, f4 and f6. In the middle of the board a knight reaches its maximum.",
     },
   },
   {
