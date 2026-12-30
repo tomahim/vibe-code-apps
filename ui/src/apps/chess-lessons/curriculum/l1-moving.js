@@ -283,10 +283,11 @@ export const howToMove = [
       },
     ],
     question: {
-      prompt: "How does a pawn capture?",
-      options: ["One square diagonally forward", "Straight ahead", "Two squares forward"],
-      answer_index: 0,
-      explain: "One square diagonally forward. That is why a pawn can never take the piece standing directly in front of it.",
+      fen: "8/8/8/8/3p4/5p2/3P1P2/8 w - - 0 1",
+      prompt: "This is the position at the end of the video. Only one of White's pawns has a move, and it has only one square to go to. Play it.",
+      answer: "d3",
+      hint: "Check each pawn: is the square in front of it free, and is the square two ahead free as well?",
+      explain: "d3. The pawn on f2 is blocked by the black pawn on f3, and d2 can only go one square because the black pawn on d4 stops it going two.",
     },
   },
   {
