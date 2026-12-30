@@ -220,6 +220,7 @@ const level4 = {
               { text: "The knight arrives, and it dominates: it attacks b7, c8, e8 and f5 at once.", fen: "2b4k/1p6/1Pp1p2p/P1P1Ppp1/2N2P2/6P1/6K1/8 w - - 0 3", moves: ["Nd6"] },
               { text: "Black has to defend.", fen: "2b4k/1p6/1PpNp2p/P1P1Ppp1/5P2/6P1/6K1/8 b - - 1 3", moves: ["Bd7"] },
               { text: "And the knight simply takes the pawn. In a closed position the knight is the better piece, and the video's point is that the pawn structure decides which piece you want, not the piece itself.", fen: "7k/1p1b4/1PpNp2p/P1P1Ppp1/5P2/6P1/6K1/8 w - - 2 4", moves: ["Nxb7"] },
+              { text: "Now the bishop's side of it. Black's bishop has the long dark diagonal and White's knight is stuck on d1, so the move that wins the battle is Bd4: from there the bishop covers every square the knight can jump to - c3, b2, e3 and f2 - and takes it the moment it moves. With the knight paralysed, Black simply walks the king up and picks off the a5 and b6 pawns, which leaves two passed pawns on the queenside.", fen: "8/1p1k2b1/pP4p1/P4p1p/5P1P/5PP1/8/3N3K b - - 0 1", moves: ["Bd4"] },
             ],
             question: {
               "prompt": "When is the knight usually better than the bishop?",
