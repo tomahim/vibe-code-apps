@@ -133,6 +133,9 @@ const level4 = {
               { text: "A useful little move first. It stops ...Nb4, which is exactly how Black would blockade the pawn from the front.", fen: "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2N2N2/PPB2PPP/R1BQR1K1 w - - 0 1", moves: ["a3"] },
               { text: "Black blockades anyway. The square in front of an isolated pawn is the square to occupy, because no pawn can attack a piece there and the pawn itself is stopped for good.", fen: "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/P1N2N2/1PB2PPP/R1BQR1K1 b - - 0 1", moves: ["Nd5"] },
               { text: "White answers by aiming the queen at the kingside. That is the trade in these positions: Black blockades and trades pieces, White attacks with whatever is left.", fen: "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/P1N2N2/1PB2PPP/R1BQR1K1 w - - 1 2", moves: ["Qd3"] },
+              { text: "The other structure in the video is hanging pawns: White's c4 and d4 pawns stand on neighbouring files with no pawns beside them. In an endgame that is two targets; in the middlegame it is a weapon, because they can advance and open lines. White starts with d5.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5"] },
+              { text: "The pawn on d5 hits the knight on c6 and the pawn on e6, and it opens the long diagonal for the bishop on b2, which now points at Black's king. If Black takes with exd5, the e-file opens for the rook on e1.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5", "exd5"] },
+              { text: "White's other hanging pawn recaptures with cxd5. The pawn that was supposed to be a weakness is now a passed pawn on d5, with the rooks behind it on open files, and Black is the one with problems.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5", "exd5", "cxd5"] },
             ],
             question: {
               "prompt": "What is the best way to fight an isolated pawn?",
