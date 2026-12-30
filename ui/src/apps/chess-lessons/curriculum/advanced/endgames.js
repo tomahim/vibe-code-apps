@@ -157,40 +157,198 @@ const topic = {
         "explain": "The rook on the fourth rank is the bridge: the king walks out from in front of the pawn, the black rook checks from behind, and the white rook steps between them on the fourth rank. With the king shielded and the pawn guarded, the pawn promotes."
       }
     },
-{
-      id: "philidor-position",
-      title: "The Philidor Position",
-      summary: "The drawing setup against a rook and pawn.",
-      steps: [
+    {
+      "id": "philidor-position",
+      "title": "Philidor Position",
+      "summary": "The drawing method with a rook and pawn against a rook: the king in front of the pawn, the rook on the third rank, and the checks from the first rank once the pawn moves.",
+      "steps": [
         {
-          text: "The Philidor position is the defender's drawing method: the rook holds the third rank so the attacking king can never come forward to help the pawn.",
-          pieces: { e1: "K", a3: "R", f4: "k", e4: "p", h2: "r" },
-          turn: "b",
-          highlight: ["a3"],
-          note: "The white rook on the third rank keeps the black king off it.",
+          "text": "Defending a rook and pawn against a rook is hard, and this is the position that shows why. Black's king is doing its job, standing on the promotion square of the pawn, but the rook on g8 is doing nothing at all. It is Black to move and there is no way to save this.",
+          "fen": "4k1r1/7R/3KP3/8/8/8/8/8 b - - 0 1"
         },
         {
-          text: "Without the king, the pawn alone cannot win. If Black checks from the side, White just steps the king back and forth in front of the pawn.",
-          pieces: { e1: "K", a3: "R", f4: "k", e4: "p", h2: "r" },
-          turn: "b",
-          arrows: [["h2", "e2"]],
-          note: "Checks from the side do not help Black: the white king stays in front of the pawn.",
+          "text": "The natural try is to activate the rook, sending it to the first rank to start checking the white king.",
+          "fen": "4k1r1/7R/3KP3/8/8/8/8/8 b - - 0 1",
+          "moves": [
+            "Rg1"
+          ]
         },
         {
-          text: "When the pawn finally reaches the third rank, the defender changes plan: the rook goes to the first rank and checks from behind. The king shelters in front of its pawn and the checks run out.",
-          pieces: { e1: "K", a3: "R", f4: "k", e3: "p", h2: "r" },
-          moves: ["Ra1"],
-          note: "Rook to the first rank: the defence switches from the third rank to checks from behind.",
+          "text": "It does not work: the white rook goes to the eighth rank with check. The black rook has to come straight back to block on g8, and White still has Ra7 with mate on the next move.",
+          "fen": "4k3/7R/3KP3/8/8/8/8/6r1 w - - 1 2",
+          "moves": [
+            "Rh8+"
+          ]
         },
+        {
+          "text": "The only legal move: the rook returns to g8 to block the check.",
+          "fen": "4k2R/8/3KP3/8/8/8/8/6r1 b - - 2 2",
+          "moves": [
+            "Rg8"
+          ]
+        },
+        {
+          "text": "The rook is back where it started, but White has the move and Ra7 decides. A passive rook on the back rank is what loses this ending, and that is the whole point of the defence that follows.",
+          "fen": "4k1r1/7R/3KP3/8/8/8/8/8 w - - 3 2"
+        },
+        {
+          "text": "Now the same ending with the black rook playing properly. White is a pawn up, the rook is on the seventh rank and the king is active, yet this is a draw with the right defence. The first job is the same as in every rook ending: the king stays in front of the pawn. The second job is the move to find here. Where does the rook belong?",
+          "fen": "4k1r1/7R/8/3KP3/8/8/8/8 b - - 0 1",
+          "moves": [
+            "Rg6"
+          ]
+        },
+        {
+          "text": "The third rank defence. The rook on g6 is active, it covers the squares in front of the white king, and it stops the king from advancing. The idea is to make White push the pawn, because then the white king can no longer get in front of it.",
+          "fen": "4k3/7R/6r1/3KP3/8/8/8/8 w - - 1 2"
+        },
+        {
+          "text": "White refuses to push the pawn and waits instead, with the rook on a7. The rule is simple: keep the rook on your third rank until the pawn moves.",
+          "fen": "4k3/7R/6r1/3KP3/8/8/8/8 w - - 1 2",
+          "moves": [
+            "Ra7"
+          ]
+        },
+        {
+          "text": "So Black waits as well, moving the rook along the rank to h6.",
+          "fen": "4k3/R7/6r1/3KP3/8/8/8/8 b - - 2 2",
+          "moves": [
+            "Rh6"
+          ]
+        },
+        {
+          "text": "White tries the king instead, stepping across to e4.",
+          "fen": "4k3/R7/7r/3KP3/8/8/8/8 w - - 3 3",
+          "moves": [
+            "Ke4"
+          ]
+        },
+        {
+          "text": "The rook comes back to g6. It is the same third rank, and the white king still cannot pass.",
+          "fen": "4k3/R7/7r/4P3/4K3/8/8/8 b - - 4 3",
+          "moves": [
+            "Rg6"
+          ]
+        },
+        {
+          "text": "The white king goes to f5, still hoping the rook will leave the sixth rank.",
+          "fen": "4k3/R7/6r1/4P3/4K3/8/8/8 w - - 5 4",
+          "moves": [
+            "Kf5"
+          ]
+        },
+        {
+          "text": "It does not leave the rank: the rook slides along it to b6. Keeping the Philidor simple means staying on that rank.",
+          "fen": "4k3/R7/6r1/4PK2/8/8/8/8 b - - 6 4",
+          "moves": [
+            "Rb6"
+          ]
+        },
+        {
+          "text": "Checking the black king is no help to White, because the black king always has e7 or e8 in front of the pawn. So White finally pushes the pawn to e6.",
+          "fen": "4k3/R7/1r6/4PK2/8/8/8/8 w - - 7 5",
+          "moves": [
+            "e6"
+          ]
+        },
+        {
+          "text": "This is the moment Black has been waiting for, and the only moment the rook leaves the third rank: the pawn is now on the same rank as the rook, so the rook goes to the first rank.",
+          "fen": "4k3/R7/1r2P3/5K2/8/8/8/8 b - - 0 5",
+          "moves": [
+            "Rb1"
+          ]
+        },
+        {
+          "text": "White brings the king up to f6, threatening mate on the move.",
+          "fen": "4k3/R7/4P3/5K2/8/8/8/1r6 w - - 1 6",
+          "moves": [
+            "Kf6"
+          ]
+        },
+        {
+          "text": "The rook checks from the first rank, and now the white king cannot hide in front of its own pawn.",
+          "fen": "4k3/R7/4PK2/8/8/8/8/1r6 b - - 2 6",
+          "moves": [
+            "Rf1+"
+          ]
+        },
+        {
+          "text": "The king steps aside.",
+          "fen": "4k3/R7/4PK2/8/8/8/8/5r2 w - - 3 7",
+          "moves": [
+            "Ke5"
+          ]
+        },
+        {
+          "text": "The rook shadows it: another check, from the side.",
+          "fen": "4k3/R7/4P3/4K3/8/8/8/5r2 b - - 4 7",
+          "moves": [
+            "Re1+"
+          ]
+        },
+        {
+          "text": "The king keeps walking.",
+          "fen": "4k3/R7/4P3/4K3/8/8/8/4r3 w - - 5 8",
+          "moves": [
+            "Kd5"
+          ]
+        },
+        {
+          "text": "The rook follows the king down the file.",
+          "fen": "4k3/R7/4P3/3K4/8/8/8/4r3 b - - 6 8",
+          "moves": [
+            "Rd1+"
+          ]
+        },
+        {
+          "text": "The king leaves the pawn altogether, which is the last thing White can try.",
+          "fen": "4k3/R7/4P3/3K4/8/8/8/3r4 w - - 7 9",
+          "moves": [
+            "Kc6"
+          ]
+        },
+        {
+          "text": "The rook stops checking and simply attacks the pawn. If the white king comes back to protect it, the checks start again, and White cannot make any progress. This is the drawn Philidor position.",
+          "fen": "4k3/R7/2K1P3/8/8/8/8/3r4 b - - 8 9",
+          "moves": [
+            "Re1"
+          ]
+        },
+        {
+          "text": "There is one more try for White: block the checks with the rook on the fourth rank. It fails the same way, because Black simply trades rooks, and after the kings take and Black plays Ke7 the king and pawn ending is a dead draw.",
+          "fen": "4k3/R7/2K1P3/8/8/8/8/4r3 w - - 9 10"
+        },
+        {
+          "text": "One more example. Black checked from b1 and the white king stepped to c6, and now look at the damage: the rook goes to the eighth rank and it is mate, because the black king cannot leave the c8 square in front of the pawn and every square on the eighth rank is covered.",
+          "fen": "2k5/7R/2K5/2P5/8/8/8/1r6 w - - 2 2",
+          "moves": [
+            "Rh8#"
+          ]
+        },
+        {
+          "text": "Checking was the mistake. The right defence is the one already learned: the rook on the third rank, here g6, where it guards the squares in front of the white king and waits for the pawn.",
+          "fen": "2k5/7R/8/2PK4/6r1/8/8/8 w - - 0 1"
+        },
+        {
+          "text": "The pawn eventually goes to c6, level with the rook, and only then does the rook leave the rank for the first rank. From there it checks the white king, the king has nowhere to hide in front of the pawn, and the game is drawn.",
+          "fen": "2k5/7R/2P5/1K6/6r1/8/8/8 b - - 0 1",
+          "moves": [
+            "Rg1"
+          ]
+        }
       ],
-      question: {
-        prompt: "What does the defender do in the Philidor position?",
-        options: ["Hold the third rank, then check from behind when the pawn advances", "Attack the pawn from the side", "Keep the rook on the back rank the whole time"],
-        answer_index: 0,
-        explain: "The rook on the third rank stops the attacking king, and once the pawn reaches the third rank the rook drops back to check from behind. White draws.",
-      },
+      "question": {
+        "prompt": "When does the defending rook leave its third rank in the Philidor position?",
+        "options": [
+          "Only when the pawn advances to the same rank as the rook",
+          "As soon as the attacking king approaches",
+          "Every time the attacking rook attacks it"
+        ],
+        "answer_index": 0,
+        "explain": "The rook stays on the third rank while the pawn is behind it, because there it stops the attacking king from advancing. Once the pawn steps onto that rank, the king can no longer hide in front of it, so the rook goes to the first rank and starts checking from behind. The video's own position at the end is the third example, where the same rule draws."
+      }
     },
-    ],
+  ],
 };
 
 export default topic;
