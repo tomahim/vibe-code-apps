@@ -125,26 +125,96 @@ export const choosingTheBestMove = [
       },
     },
   {
-    id: "good-and-bad-pieces",
-    title: "Good and Bad Pieces",
-    summary: "The same piece can be worth a lot or almost nothing, depending on the square.",
-    steps: [
-      { text: "Material is level here, and the two rooks are the whole story. White's rook on d1 sits on the only open file and looks straight into Black's camp. Black's rook on e8 defends its own pawns and attacks nothing.", fen: "4r1k1/p1p3p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/3R2K1 w - - 0 1" },
-      { text: "White puts the rook on the seventh rank. Now it hits c7 and g7 at the same time, and Black has to defend both.", fen: "4r1k1/p1p3p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/3R2K1 w - - 0 1", moves: ["Rd7"] },
-      { text: "So the black rook is pushed back to the passive job of guarding c7. That is a good piece against a bad one: the white rook does two jobs, the black rook does one, and Black has no way to change it.", fen: "4r1k1/p1pR2p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/6K1 b - - 1 1", moves: ["Rc8"] },
-      { text: "This is the same idea in an endgame. White has a knight that can go anywhere; Black has a bishop with almost no squares, because its own pawns are all on the colour of the bishop.", fen: "2b4k/1p4p1/pPp1p3/2P2p1p/2NP3P/4P1P1/3K1P2/8 w - - 0 1" },
-      { text: "The knight steps to d6, where it attacks the b7 pawn and the c8 bishop at the same time. A bishop with no squares cannot do anything about a knight in the middle of its own camp.", fen: "2b4k/1p4p1/pPp1p3/2P2p1p/2NP3P/4P1P1/3K1P2/8 w - - 0 1", moves: ["Nd6"] },
+    "id": "good-and-bad-pieces",
+    "title": "Good and Bad Pieces",
+    "summary": "The same piece can be worth a lot or almost nothing, depending on the square.",
+    "steps": [
+      {
+        "text": "Material is level here, and the two rooks are the whole story. White's rook on d1 sits on the only open file and looks straight into Black's camp. Black's rook on e8 defends its own pawns and attacks nothing.",
+        "fen": "4r1k1/p1p3p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/3R2K1 w - - 0 1"
+      },
+      {
+        "text": "White puts the rook on the seventh rank. Now it hits c7 and g7 at the same time, and Black has to defend both.",
+        "fen": "4r1k1/p1p3p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/3R2K1 w - - 0 1",
+        "moves": [
+          "Rd7"
+        ]
+      },
+      {
+        "text": "So the black rook is pushed back to the passive job of guarding c7. That is a good piece against a bad one: the white rook does two jobs, the black rook does one, and Black has no way to change it. White's plan from here is the simplest one on the board: bring the king to b7, take on a7, and run the a-pawn in.",
+        "fen": "4r1k1/p1pR2p1/Pp3p1p/1P2p2P/2P3P1/4P3/5P2/6K1 b - - 1 1",
+        "moves": [
+          "Rc8"
+        ]
+      },
+      {
+        "text": "A different position, and the same question. Black's first instinct is to hit the bishop on c4 with the knight: Na5 attacks it, and if White takes, the pawns in front of the king come apart. It looks active, and it is the move most players make.",
+        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "moves": [
+          "Na5"
+        ]
+      },
+      {
+        "text": "White simply steps the bishop back to a2, where it is still a good piece: it looks down the a2-g8 diagonal, and once the d3 pawn moves it will point at the black king along b1-h7. The knight, though, has left c6, where it controlled the centre, and landed on the rim with half the squares it had a move ago and nothing to do. One move turned a good piece into a bad one.",
+        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "moves": [
+          "Na5",
+          "Ba2"
+        ]
+      },
+      {
+        "text": "So what should Black have played? Look for the piece that is doing nothing, and here it is the bishop on c8, which has not moved all game. The move is b5: it attacks the bishop and gains a tempo, it takes queenside space, and it opens b7 for that bishop.",
+        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "moves": [
+          "b5"
+        ]
+      },
+      {
+        "text": "After the bishop steps back to a2, Black plays Bb7. Now the bishop sits on the long h1-a8 diagonal, one of the best pieces on the board, and the rooks are connected. Nothing was won and nothing was lost, but Black's worst piece became a good one, and the whole position is easier to play.",
+        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "moves": [
+          "b5",
+          "Ba2",
+          "Bb7"
+        ]
+      },
+      {
+        "text": "One more position, and this time the question is for both sides. Both light-squared bishops are good: Black's on d7 looks down two long diagonals, a4-e8 and h3-c8, and White's on f3 points at the weak b7 pawn. White's dark-squared bishop on c3 defends two pawns but is shut in by them. The worst piece on the board is Black's knight on d8, stuck on the back rank with only c6 and e6 to go to.",
+        "fen": "3n4/1p1b1p1k/p5p1/P5Pp/3P3P/2B2B2/8/6K1 w - - 0 1"
+      },
+      {
+        "text": "White to move, and d5 takes both of those squares away: the pawn now covers c6 and e6, so the knight has no legal move at all. The same move opens the diagonal of the bishop on c3, so Bf6 is coming, and the knight has nowhere to run.",
+        "fen": "3n4/1p1b1p1k/p5p1/P5Pp/3P3P/2B2B2/8/6K1 w - - 0 1",
+        "moves": [
+          "d5"
+        ]
+      },
+      {
+        "text": "Black has to give the knight a square, and the only way is to move the f7 pawn. After f5, White takes it in passing: gxf6, and White's pawns on f6 and d5 are both deep in Black's half.",
+        "fen": "3n4/1p1b1p1k/p5p1/P5Pp/3P3P/2B2B2/8/6K1 w - - 0 1",
+        "moves": [
+          "d5",
+          "f5",
+          "gxf6"
+        ]
+      },
+      {
+        "text": "The last touch is d6, which clears d5 and gives the bishop on f3 its diagonal back, with b7 still in its sights. Two active bishops and an extra pawn: that is what good pieces are worth.",
+        "fen": "3n4/1p1b3k/p4Pp1/P2P3p/7P/2B2B2/8/6K1 b - - 0 2"
+      }
     ],
-    question: {
-      "prompt": "What makes a piece bad?",
+    "question": {
+      "prompt": "White to move. Black's knight on d8 has only c6 and e6. How does White paralyse it?",
+      "fen": "3n4/1p1b1p1k/p5p1/P5Pp/3P3P/2B2B2/8/6K1 w - - 0 1",
+      "turn": "w",
       "options": [
-        "It controls few useful squares and has little room",
-        "It is worth less material",
-        "It is far from its own king"
+        "d5, taking both squares away from the knight",
+        "Bf6 at once, hitting the back rank",
+        "d6, pushing past the knight"
       ],
       "answer_index": 0,
-      "explain": "A bad piece is passive: few squares, no targets, and no way to join the game. Good pieces are active and attack something that matters."
-    },
+      "explain": "d5 covers c6 and e6, so the knight has no move left, and the same push opens the c3 bishop's diagonal. Black has to play ...f5 to make room, and then gxf6 wins a pawn."
+    }
   },
   {
     id: "playing-a-bad-position",
