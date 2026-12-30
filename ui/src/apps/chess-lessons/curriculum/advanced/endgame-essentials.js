@@ -72,6 +72,30 @@ const lessons = [
         fen: "6k1/7p/p1n3p1/1pB2p2/1P3P2/P7/6PP/7K b - - 0 1",
         moves: ["Kf7", "Kg1", "Ke6", "Kf2", "Kd5", "Be3", "Kc4", "Bc1", "Kb3", "Ke2", "Kc2", "Bd2", "Kb2"],
       },
+      {
+        text: "The fourth position is the classic rook-and-pawn shape. White's pawn is one square from promoting, and the rook is sitting in front of it. That is the wrong place for it: the rook blocks its own pawn, has almost no squares, and has to spend the rest of the game defending it.",
+        fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
+      },
+      {
+        text: "Black's first move is the idea the whole example is about: the rook goes behind the pawn, to g5. Now the white rook cannot step aside to let the pawn through, because the pawn would be hanging.",
+        fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
+        moves: ["Rg5"],
+      },
+      {
+        text: "The king comes up to escort the pawn, and the rook goes as far away from it as it can on the same file, to g1. Distance is what gives the rook room to check later.",
+        fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
+        moves: ["Rg5", "Kh4", "Rg1"],
+      },
+      {
+        text: "Now Black waits. This is the part that is easy to get wrong: the rook shuffles between g1 and g2, and the king stays on b7 or a7. Bringing the king towards the pawn with Kc7 would lose on the spot, because Ra8 wins: the pawn promotes next move, and if the rook takes on g7 the skewer Ra7+ wins the rook.",
+        fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
+        moves: ["Rg5", "Kh4", "Rg1", "Kh5", "Rg2"],
+      },
+      {
+        text: "Once the king goes to h6 to protect the pawn, the checks begin: Rh2+, and after the king steps to g6, Rg2+ drives it further. The rook shadows the king along the f-file, and the moment the king leaves the pawn, the rook returns to g2. The white rook can never leave the promotion square, so nothing can progress: a draw, with a rook that is a whole rank behind the pawn.",
+        fen: "6R1/1k4P1/8/r7/8/7K/8/8 b - - 0 1",
+        moves: ["Rg5", "Kh4", "Rg1", "Kh5", "Rg2", "Kh6", "Rh2+", "Kg6", "Rg2+", "Kf7", "Rf2+", "Ke7", "Rg2"],
+      },
     ],
     question: {
       "prompt": "What is the first rule of a winning endgame?",
