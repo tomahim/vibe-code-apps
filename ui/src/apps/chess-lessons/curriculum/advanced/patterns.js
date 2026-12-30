@@ -205,11 +205,13 @@ const topic = {
         },
         {
           text: "Black can keep the piece with Ng8, but this is a sharp position and it has to be handled exactly. The solid way is to develop: Bc5 and then Bb4, gaining time and a lead in development.",
-          fen: "r1bqkbnr/pppp1ppp/3P2n1/4P3/5P2/2N5/PPP3PP/R1BQKB1R b - - 0 6",
+          fen: "r1bqkb1r/pppp1ppp/5nn1/3PP3/5P2/2N5/PPP3PP/R1BQKB1R b - - 0 6",
+          moves: ["Bb4"],
         },
         {
-          text: "White regains the piece with exf6 and Qxf6, but by then the pawn attack has been broken up, Black has targets on c3 and f4, and Black castles next while White has to defend the holes all those pawn moves left behind. That is the other side of pawns against pieces: it only works if the pieces know where to go.",
-          fen: "r1bqkbnr/pppp1ppp/3P2n1/4P3/5P2/2N5/PPP3PP/R1BQKB1R b - - 0 6",
+          text: "White regains the piece with exf6 and Qxf6, but by then the pawn attack has been broken up, Black has targets on c3 and f4, and Black castles next while White has to defend the holes all those pawn moves left behind. That is the other side of pawns against pieces: it only works if the pieces know where to go.Black can keep the piece with Ng8, but this is a sharp position and it has to be handled exactly. The solid way is to develop with tempo: the bishop comes out to b4 in one move, hitting the knight on c3 and gaining time while the pawns are still loose.",
+          fen: "r1bqkb1r/pppp1ppp/5nn1/3PP3/5P2/2N5/PPP3PP/R1BQKB1R b - - 0 6",
+          moves: ["Bb4", "exf6", "Qxf6"],
         },
       ],
       question: {
