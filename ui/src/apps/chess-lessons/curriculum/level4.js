@@ -173,14 +173,15 @@ const level4 = {
               { text: "The queen comes to h4 and the attack plays itself. The knight on f4 covers the escape squares, and the rook lift Rf5 then Rh5 threatens mate on h2. That is what an outpost is worth when it sits next to the enemy king.", fen: "3q1rk1/2p3bp/1p1p2p1/3Pp3/2P2n2/1BP1QP2/5P1P/3N1R1K b - - 4 3", moves: ["Qh4"] },
             ],
             question: {
-              "prompt": "What makes a square a good outpost?",
+              "prompt": "White's knight can go to d5 or f5. Which square should it choose?",
+              "fen": "2r1r1k1/3qbppp/p2p4/1p2p3/4P3/2PQN3/PP3PPP/R4RK1 w - - 0 1",
               "options": [
-                "No enemy pawn can attack it",
-                "It is in the centre",
-                "It is near your own king"
+                "Nd5",
+                "Nf5",
+                "Nc4"
               ],
               "answer_index": 0,
-              "explain": "An outpost is a square no enemy pawn can attack. A knight there is safe from the one piece that can always chase a knight away."
+              "explain": "d5 is a real outpost: no black pawn can attack it, and from there the knight eyes b6. On f5 it is anchored by the e4 pawn, but ...g6 chases it straight back."
             },
           },
 {
