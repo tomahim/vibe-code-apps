@@ -35,9 +35,9 @@ const lessons = [
         moves: ["Bf2"],
       },
       {
-        text: "And now b6 works, because the king on c6 defends the pawn the bishop was attacking. Same move as before, one king move later, and this time it wins.",
+        text: "One move still has to come first. The bishop goes to c5 and offers the trade, because if Black ever gets to take on b6 the ending is the same dead draw as before. Black declines with Bg3, and only now does b6 work: the king on c6 defends the pawn the bishop was attacking. Same move as at the start, one king move and one bishop move later, and this time it wins.",
         fen: "k7/8/P1K5/1P6/1B6/8/5b2/8 w - - 4 3",
-        moves: ["b6"],
+        moves: ["Bc5", "Bg3", "b6"],
       },
     ],
     question: {
