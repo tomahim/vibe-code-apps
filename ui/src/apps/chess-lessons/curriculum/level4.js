@@ -233,14 +233,16 @@ const level4 = {
               { text: "Black's best try is ...h6 and ...g5, taking space and opening a dark square for the bishop. The mistake is ...a5: it pushes the knight to the square it wanted anyway, and b5 becomes a second outpost. Nd5, and the knight dominates the bishop.", fen: "2rr4/1k4b1/pp1p3p/4p1p1/2P1Pp2/1P3P2/P1N3PP/1R3R1K w - - 0 1", moves: ["Nb4", "a5", "Nd5"] },
             ],
             question: {
-              "prompt": "When is the knight usually better than the bishop?",
+              "prompt": "White's knight is stuck on d1. Which bishop move paralyses it completely?",
+              "fen": "8/1p1k2b1/pP4p1/P4p1p/5P1P/5PP1/8/3N3K b - - 0 1",
+              "turn": "b",
               "options": [
-                "In a closed position with pawns on one side",
-                "In an open position",
-                "When you are a pawn down"
+                "Bd4",
+                "Bf8",
+                "Bc3"
               ],
               "answer_index": 0,
-              "explain": "A closed position with pawns on one side gives the knight squares no pawn can attack. Open positions are for bishops, which need long diagonals."
+              "explain": "From d4 the bishop covers every square the knight can jump to - c3, b2, e3 and f2 - so the knight is taken the moment it moves. With it paralysed, Black walks the king up and wins the a5 and b6 pawns."
             },
           },
 {
