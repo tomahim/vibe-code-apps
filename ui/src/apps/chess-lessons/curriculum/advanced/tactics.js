@@ -322,7 +322,7 @@ const topic = {
     {
       "id": "interference",
       "title": "Interference",
-      "summary": "Block the line a defender needs. This is the video's first example, move by move; its other two examples still have to be read from the video.",
+      "summary": "Block the line a defender needs. Two of the video's examples: the rook that cuts the h-file, and the bishop that lands on a square three pieces can capture and cannot be taken.",
       "steps": [
         {
           "text": "White's queen on d3 and bishop on b1 share the long diagonal that ends on h7, the square in front of the black king. Black has just played the queen to h4, where it guards h7 and threatens mate on h1, a square the bishop on b7 covers. Checking the king does not work here. What works is standing in the way of the defence.",
@@ -382,7 +382,62 @@ const topic = {
           ]
         },
         {
+          "text": "White has won a queen for a rook, and the black king is left with nothing around it to defend with.",
           "fen": "2r1r2k/pb3pp1/1p5P/8/8/1P1Q4/P4P2/1B3RK1 b - - 0 2"
+        },
+        {
+          "text": "Third example. Black is putting White under pressure: the queen is ready to take on g2 and on g1. Both squares are covered, by the bishop on d5 and the rook on e1, so neither idea works yet. Black's bishop lands on e4, a square three white pieces can capture, and not one of those captures saves the game.",
+          "fen": "5r1k/b3Rppp/p2B4/P2B4/Q1P1b3/8/1r3qPP/4R2K w - - 0 1",
+          "moves": [
+            "Bxe4"
+          ]
+        },
+        {
+          "text": "The bishop takes the bishop. White's bishop has left d5 and now sits on e4, where it blocks the e-file.",
+          "fen": "5r1k/b3Rppp/p2B4/P7/Q1P1B3/8/1r3qPP/4R2K b - - 0 1",
+          "moves": [
+            "Qxe1#"
+          ]
+        },
+        {
+          "text": "The queen takes on e1. The white rook is gone, and the rook on e7 cannot recapture because White's own bishop is standing on e4. Mate.",
+          "fen": "5r1k/b3Rppp/p2B4/P7/Q1P1B3/8/1r4PP/4q2K w - - 0 2"
+        },
+        {
+          "text": "Instead the rook takes the bishop, which looks natural: it removes the intruder and keeps the e-file.",
+          "fen": "5r1k/b3Rppp/p2B4/P2B4/Q1P1b3/8/1r3qPP/4R2K w - - 0 1",
+          "moves": [
+            "Rxe4"
+          ]
+        },
+        {
+          "text": "But the rook has left e1, and the queen takes on g2 with the rook on b2 behind it.",
+          "fen": "5r1k/b4ppp/p2B4/P2B4/Q1P1R3/8/1r3qPP/4R2K b - - 0 1",
+          "moves": [
+            "Qxg2#"
+          ]
+        },
+        {
+          "text": "Mate. The king is boxed in by its own pawns, and nothing can take the queen.",
+          "fen": "5r1k/b4ppp/p2B4/P2B4/Q1P1R3/8/1r4qP/4R2K w - - 0 2"
+        },
+        {
+          "text": "White's last try: the rook goes to g1, where it covers g2 as well as the first rank.",
+          "fen": "5r1k/b3Rppp/p2B4/P2B4/Q1P1b3/8/1r3qPP/4R2K w - - 0 1",
+          "moves": [
+            "Rg1"
+          ]
+        },
+        {
+          "text": "The queen takes the rook, and the bishop on a7 covers g1 down the long diagonal, so the king cannot take back.",
+          "fen": "5r1k/b3Rppp/p2B4/P2B4/Q1P1b3/8/1r3qPP/6RK b - - 1 1",
+          "moves": [
+            "Qxg1#"
+          ]
+        },
+        {
+          "text": "Mate. Three ways to capture the bishop, three mates: that is what an interference move is worth.",
+          "fen": "5r1k/b3Rppp/p2B4/P2B4/Q1P1b3/8/1r4PP/6qK w - - 0 2"
         }
       ],
       "question": {
