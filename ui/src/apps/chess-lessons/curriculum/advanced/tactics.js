@@ -397,35 +397,89 @@ const topic = {
       }
     },
     {
-      id: "x-ray-attacks",
-      title: "X-ray Attacks",
-      summary: "Attack through a piece to the one behind it.",
-      steps: [
+      "id": "underpromotion",
+      "title": "Underpromotion",
+      "summary": "The queen is not always the piece to promote to. The video's first two examples: a rook that avoids stalemate and a knight that forks king and queen.",
+      "steps": [
         {
-          text: "An x-ray attack works through a piece: the piece in front cannot move, and the real target is the one behind it.",
-          pieces: { g1: "K", d1: "R", d5: "n", d8: "q", g8: "k" },
-          highlight: ["d8"],
-          note: "The rook cannot reach the queen yet, but the knight in between cannot move without losing it.",
+          "text": "A pawn one square from promoting and the enemy king in the corner. The reflex is to make a queen. Look at what that queen covers: g8 and g7 along its lines, while the white king covers g6 and h6. Every square around the black king is covered, and the black king is not in check.",
+          "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+          "moves": [
+            "f8=Q"
+          ]
         },
         {
-          text: "This is why a pinned piece is a bad defender. It cannot move, so whatever it was supposed to guard is not really guarded.",
-          pieces: { g1: "K", g5: "B", f6: "n", e7: "k" },
-          highlight: ["f6"],
-          note: "The knight on f6 is pinned to the king on e7. Everything it defends is defended by a piece that cannot leave.",
+          "text": "That is stalemate, and the game is drawn. The strongest piece on the board was the wrong piece to take.",
+          "fen": "5Q2/7k/8/7K/8/8/8/8 b - - 0 1"
         },
         {
-          text: "The way to use it: attack the pinned piece with a pawn. It cannot run, and the squares it was covering fall with it.",
-          pieces: { g1: "K", g5: "B", f6: "n", e7: "k", e4: "P" },
-          arrows: [["e4", "e5"]],
-          note: "e4-e5 attacks the pinned knight. It has to be defended by another piece, or it is lost.",
+          "text": "Less is more. Promote to a rook instead.",
+          "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+          "moves": [
+            "f8=R"
+          ]
         },
+        {
+          "text": "The rook on f8 covers g8 but not g7, so the black king still has a move.",
+          "fen": "5R2/7k/8/7K/8/8/8/8 b - - 0 1",
+          "moves": [
+            "Kg7"
+          ]
+        },
+        {
+          "text": "It has to step away, and king and rook against a bare king wins from there.",
+          "fen": "5R2/6k1/8/7K/8/8/8/8 w - - 1 2"
+        },
+        {
+          "text": "Second example. Black is one move from making a queen on f1, but the knight on e3 guards f1, so the pawn cannot promote while that knight is there. The black queen takes the guard.",
+          "fen": "8/6pk/1Q5p/1p6/p3q3/P3N2P/5pPK/8 b - - 0 1",
+          "moves": [
+            "Qxe3"
+          ]
+        },
+        {
+          "text": "White recaptures, and the road to f1 is open.",
+          "fen": "8/6pk/1Q5p/1p6/p7/P3q2P/5pPK/8 w - - 0 2",
+          "moves": [
+            "Qxe3"
+          ]
+        },
+        {
+          "text": "A queen here lets White check on e4 and hold the draw. A knight is a different story.",
+          "fen": "8/6pk/7p/1p6/p7/P3Q2P/5pPK/8 b - - 0 2",
+          "moves": [
+            "f1=N+"
+          ]
+        },
+        {
+          "text": "The knight forks the king on h2 and the queen on e3. The king has to move.",
+          "fen": "8/6pk/7p/1p6/p7/P3Q2P/6PK/5n2 w - - 0 3",
+          "moves": [
+            "Kg1"
+          ]
+        },
+        {
+          "text": "And the king steps away from the fork.",
+          "fen": "8/6pk/7p/1p6/p7/P3Q2P/6P1/5nK1 b - - 1 3",
+          "moves": [
+            "Nxe3"
+          ]
+        },
+        {
+          "text": "And the knight takes the queen. Black has given up a queen for a knight and comes out of it a queen ahead, with nothing left to defend.",
+          "fen": "8/6pk/7p/1p6/p7/P3n2P/6P1/6K1 w - - 0 4"
+        }
       ],
-      question: {
-        prompt: "What is an x-ray attack?",
-        options: ["An attack through a piece to the piece behind it", "Two pieces attacking the same square", "An attack that only works along a rank"],
-        answer_index: 0,
-        explain: "The front piece blocks the line but cannot hold it: when it moves or falls, the attack arrives on the piece behind.",
-      },
+      "question": {
+        "prompt": "When is a rook the right piece to promote to?",
+        "options": [
+          "When a queen would leave the enemy king with no legal move, so the game is drawn",
+          "When the rook attacks more squares than the queen",
+          "Only when the promotion square is attacked"
+        ],
+        "answer_index": 0,
+        "explain": "A queen covers more squares than a rook, and sometimes one of those squares is the only one the enemy king could still move to. Take that square away and the position is stalemate; leave it open with a rook and the king has to move, which is enough to win."
+      }
     },
   ],
 };
