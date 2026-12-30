@@ -225,9 +225,15 @@ function QuestionBlock({ question, onSolved }) {
   }
 
   if (question.options) {
+    const optionBoard = question.fen || question.pieces ? buildBase(question) : null;
     return (
       <div className="chess-question">
         <p className="chess-question-prompt">{question.prompt}</p>
+        {optionBoard && (
+          <div className="chess-question-board">
+            <Board position={optionBoard} orientation={question.turn === "b" ? "b" : "w"} />
+          </div>
+        )}
         <div className="chess-options">
           {question.options.map((option, index) => {
             const isPicked = choice === index;
