@@ -4,34 +4,109 @@ const topic = {
   subtitle: "Positions to recognise on sight",
   lessons: [
 {
-      id: "wrong-bishop",
-      title: "The Wrong Bishop",
-      summary: "A bishop that cannot control the promotion square wins nothing.",
+      id: "triangulation",
+      title: "Triangulation",
+      summary: "Sometimes you have to take two steps back to take one step forward: the king walks a triangle to lose a move and hand the turn to your opponent.",
       steps: [
         {
-          text: "A bishop and a rook pawn win only if the bishop controls the promotion square. If it does not, the position is a draw, whatever the material says.",
-          pieces: { a6: "K", a7: "P", c3: "B", a8: "k" },
-          highlight: ["a8", "c3"],
-          note: "The bishop on c3 is dark-squared and a8 is a light square: the bishop can never control it.",
+          text: "White would love it if Black had the move here. If Black had to move, something would have to give: Kc5 to guard the c4 pawn lets White play e6 and then f5, and two connected passed pawns win easily, while Ke6 to block the e5 pawn simply drops the c4 pawn. But it is White to move, so White has to find a way to hand the move over.",
+          fen: "8/8/8/3kP3/2p2P2/2K5/8/8 w - - 0 1",
+          highlight: ["c5", "e6", "f5"],
         },
         {
-          text: "The defender just keeps the king in front of the pawn. There is no way to force it out, and the pawn can never promote.",
-          pieces: { a6: "K", a7: "P", c3: "B", a8: "k" },
-          highlight: ["a8"],
-          note: "The black king stays on a8 and White has nothing to attack it with.",
+          text: "The way is a king manoeuvre called triangulation. The king walks a small triangle, three moves that bring it back where it started, and loses one tempo doing it. White starts with Kc2, the first corner of the triangle c3-c2-d2.",
+          fen: "8/8/8/3kP3/2p2P2/2K5/8/8 w - - 0 1",
+          moves: ["Kc2"],
+          note: "Two steps back to take one step forward.",
         },
         {
-          text: "With the bishop on the right colour the same position is won: now the bishop covers the promotion square and the king can be driven away.",
-          pieces: { a6: "K", a7: "P", b5: "B", a8: "k" },
-          highlight: ["b5", "a8"],
-          note: "The bishop on b5 is on the a8 colour and controls the queening square.",
+          text: "If Black guards the c4 pawn with Kc5, White pushes e6 and then f5. The connected passed pawns decide the game and Black loses the c4 pawn anyway.",
+          fen: "8/8/8/3kP3/2p2P2/8/2K5/8 b - - 1 1",
+          moves: ["Kc5", "e6"],
+        },
+        {
+          text: "Coming forward with Kd4 does not help either: e6 and the passed pawn runs, and the black king cannot catch it.",
+          fen: "8/8/8/3kP3/2p2P2/8/2K5/8 b - - 1 1",
+          moves: ["Kd4", "e6"],
+        },
+        {
+          text: "So Black's only real try is Ke6, staying in front of the pawn. This is the position White wants to hand back to Black, one move later.",
+          fen: "8/8/8/3kP3/2p2P2/8/2K5/8 b - - 1 1",
+          moves: ["Ke6"],
+        },
+        {
+          text: "White does not go straight back to c3, because that would just repeat the position. The second corner of the triangle is Kd2, a pure waiting move.",
+          fen: "8/8/4k3/4P3/2p2P2/8/2K5/8 w - - 2 2",
+          moves: ["Kd2"],
+        },
+        {
+          text: "Black has to come back to d5 to keep the c4 pawn protected, since the king cannot afford to let it go.",
+          fen: "8/8/4k3/4P3/2p2P2/8/3K4/8 b - - 3 2",
+          moves: ["Kd5"],
+        },
+        {
+          text: "And Kc3 closes the triangle. Every piece stands exactly where it stood at the start, except that it is now Black to move.",
+          fen: "8/8/8/3kP3/2p2P2/8/3K4/8 w - - 4 3",
+          moves: ["Kc3"],
+        },
+        {
+          text: "That is the whole idea: the same position with the other side to move. Black has been put in zugzwang, every move weakens something, and White's king reaches a key square or the pawns decide. Taking two steps back was the only way to make progress.",
+          fen: "8/8/8/3kP3/2p2P2/2K5/8/8 b - - 5 3",
+        },
+        {
+          text: "The second position is a famous one. White has just played Kd1, and before Korchnoi, playing the black pieces, had even moved, White resigned. White had seen that Black wins by triangulating, and this is how.",
+          fen: "8/8/5p2/8/3k2P1/4p1P1/8/3K4 b - - 0 1",
+        },
+        {
+          text: "The direct approach first, to see why it fails. Black rushes in with Kd3, White steps to e1, and Black throws in e2. It looks as though the white king is about to be driven away from the promotion square and everything wins by itself.",
+          fen: "8/8/5p2/8/3k2P1/4p1P1/8/3K4 b - - 0 1",
+          moves: ["Kd3", "Ke1", "e2"],
+        },
+        {
+          text: "But White has a drawing resource: g5. If Black takes, g4 follows and it is Black who has to be careful about the pawns.",
+          fen: "8/8/5p2/8/6P1/3k2P1/4p3/4K3 w - - 0 3",
+          moves: ["g5", "fxg5", "g4"],
+        },
+        {
+          text: "To avoid stalemate Black has to give up the e2 pawn, and then the white king comes out: Ke4, Kxe2, Kf4, Kf2, Kxg4, Kg2. White has the opposition and the game is drawn. Pushing straight ahead throws away the win.",
+          fen: "8/8/8/6p1/6P1/3k4/4p3/4K3 b - - 0 4",
+          moves: ["Ke4", "Kxe2", "Kf4", "Kf2", "Kxg4", "Kg2"],
+        },
+        {
+          text: "So Black has to lose a move instead, using the triangle d4-d5-e5. It starts with Kd5.",
+          fen: "8/8/5p2/8/3k2P1/4p1P1/8/3K4 b - - 0 1",
+          moves: ["Kd5"],
+        },
+        {
+          text: "White goes to e1, and now Black must not go back to d4, because Kd1 would simply repeat the position. The waiting move is Ke5, the second corner of the triangle.",
+          fen: "8/8/5p2/3k4/6P1/4p1P1/8/3K4 w - - 1 2",
+          moves: ["Ke1", "Ke5"],
+        },
+        {
+          text: "White has to return to d1, and Kd4 closes the triangle: the same position as the diagram, with the same pieces on the same squares, but now it is White to move.",
+          fen: "8/8/5p2/4k3/6P1/4p1P1/8/4K3 w - - 3 3",
+          moves: ["Kd1", "Kd4"],
+        },
+        {
+          text: "That one extra move is all Black needed. Ke1, Kd3, Kd1, e2 with check, Ke1, Ke3, and the black king reaches the square it could not reach before.",
+          fen: "8/8/5p2/8/3k2P1/4p1P1/8/3K4 w - - 5 4",
+          moves: ["Ke1", "Kd3", "Kd1", "e2", "Ke1", "Ke3"],
+        },
+        {
+          text: "This is the critical position. The white king has no legal move at all, so White has to push a pawn.",
+          fen: "8/8/5p2/8/6P1/4k1P1/4p3/4K3 w - - 2 7",
+        },
+        {
+          text: "g5, fxg5, g4, and now Kf3. The white king is forced to d2, Kf2 follows, and Black wins the pawns and the game. Same position as the start, one tempo later: that is what triangulation is worth.",
+          fen: "8/8/5p2/8/6P1/4k1P1/4p3/4K3 w - - 0 1",
+          moves: ["g5", "fxg5", "g4", "Kf3", "Kd2", "Kf2"],
         },
       ],
       question: {
-        prompt: "When is a bishop and rook pawn only a draw?",
-        options: ["When the bishop does not control the promotion square", "When the pawn is on the seventh", "When the defender has a knight"],
+        prompt: "What does triangulation actually do?",
+        options: ["It loses a move, so the opponent has to move in the same position", "It wins a pawn on the other wing", "It forces the kings into direct opposition immediately"],
         answer_index: 0,
-        explain: "The wrong bishop cannot attack the promotion square or drive the king off it. Know this one before you trade into it.",
+        explain: "The king walks a triangle of three squares and comes back to where it started, but the opponent is now the side to move in a position they were happy to defend. In king and pawn endings that lost tempo is often the whole game.",
       },
     },
 {
