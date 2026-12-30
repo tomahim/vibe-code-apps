@@ -366,15 +366,15 @@ export const playingTheGame = [
         moves: ["O-O-O"],
       },
       {
-        text: "There are conditions. You cannot castle out of check, through check, or into check, and nothing may stand between the king and the rook.",
-        fen: "r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/RNBQKBNR w KQkq - 0 1",
-        note: "Here both sides still have pieces in the way, so neither can castle yet.",
+        text: "There are conditions. You cannot castle out of check, through check, or into check, and nothing may stand between the king and the rook. Here the bishop on c4 covers f1, the square the king would cross, so kingside castling is not allowed; the bishop on f4 covers c1, where the king would land, so queenside is not allowed either.",
+        fen: "4k3/8/8/8/2b2b2/8/PPP2PPP/R3K2R w KQ - 0 1",
+        note: "f1 is covered, and so is c1: White cannot castle to either side.",
       },
       {
-        text: "The king and the rook must both be on their original squares: once either has moved, that castling is gone for the rest of the game.",
-        fen: "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
-        moves: ["O-O-O"],
-        note: "A king on e1 with both rooks untouched can castle to either side.",
+        text: "The king and the rook must both be on their original squares: once either has moved, that castling is gone for the rest of the game. Here both are untouched and the way is clear, so it is one move.",
+        fen: "r3k3/ppp5/8/8/8/8/5PPP/4K2R w K - 0 1",
+        moves: ["O-O"],
+        note: "King on e1, rook on h1, nothing between them: 0-0.",
       },
     ],
     question: {
