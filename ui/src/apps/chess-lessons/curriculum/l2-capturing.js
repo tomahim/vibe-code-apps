@@ -113,10 +113,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "When should you capture a defended piece?",
-      options: ["When you have more attackers than the opponent has defenders", "Whenever you can", "Only with the queen"],
-      answer_index: 0,
-      explain: "Count first. One extra attacker means you make the first and the last capture.",
+      fen: "3r1nk1/p4pp1/4b2p/3p4/P2R4/2N1PB1P/5PP1/6K1 w - - 0 1",
+      prompt: "This is the position the video ends on. One capture here wins material: play it.",
+      answer: "Bxd5",
+      hint: "Count the attackers and the defenders of each candidate square before you touch anything.",
+      explain: "Bxd5. The bishop takes the pawn and the defenders cannot recapture without losing more than they gain, so White is simply a pawn up.",
     },
   },
   {
@@ -166,10 +167,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "What is a fork?",
-      options: ["One piece attacking two targets at once", "Two pieces attacking one target", "A trade of equal pieces"],
-      answer_index: 0,
-      explain: "Two threats, one move: the opponent can only answer one of them.",
+      fen: "3k4/8/8/8/r7/5Q2/8/6K1 w - - 0 1",
+      prompt: "This is the position the video ends on. White has a fork in one move: play it.",
+      answer: "Qd1+",
+      hint: "A check that also attacks the rook is worth more than a check that does not.",
+      explain: "Qd1+ forks the king on d8 and the rook on a4: Black has to answer the check, and the rook goes next.",
     },
   },
   {
@@ -205,10 +207,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "What is the difference between an absolute and a relative pin?",
-      options: ["An absolute pin is to the king and cannot legally be broken", "An absolute pin is longer", "There is no difference"],
-      answer_index: 0,
-      explain: "Behind the pinned piece: the king means the piece cannot move at all; another piece means it can, but at a cost.",
+      fen: "r1b1k2r/p1p1ppbp/1pq2np1/8/4P3/2N1B2P/PPP2PP1/R2QKB1R w KQkq - 0 1",
+      prompt: "This is the position the video ends on. Play the move that creates the pin.",
+      answer: "Bb5",
+      hint: "Look down the b-file: what is standing behind the knight on c6?",
+      explain: "Bb5 pins the knight on c6 against the king: the knight cannot move without exposing the king, so it is as good as frozen.",
     },
   },
   {
@@ -281,10 +284,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "How does a skewer differ from a pin?",
-      options: ["The valuable piece is in front and must move away", "It only works with knights", "It always wins a pawn"],
-      answer_index: 0,
-      explain: "In a pin the cheap piece is stuck in front; in a skewer the valuable one is in front and has to leave.",
+      fen: "8/1n2k3/8/8/6R1/8/8/6K1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the skewer.",
+      answer: "Rg7+",
+      hint: "Attack the more valuable piece first and let it move out of the way.",
+      explain: "Rg7+ checks the king, and when it steps off the seventh rank the rook takes the knight behind it.",
     },
   },
   {
