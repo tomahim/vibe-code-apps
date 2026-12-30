@@ -432,6 +432,78 @@ export const choosingTheBestMove = [
       { text: "But the losing side should not cooperate. White refuses the trade, grabs a pawn and offers the rook instead: anything to keep the position messy.", fen: "6k1/5pp1/3pbq2/pp6/1n1Q1N2/1P4PP/P1r1PP1K/R7 w - - 1 2", moves: ["Qxd6"] },
       { text: "Black takes the rook, which looks crushing.", fen: "6k1/5pp1/3Qbq2/pp6/1n3N2/1P4PP/P1r1PP1K/R7 b - - 0 2", moves: ["Qxa1"] },
       { text: "And here is what Black missed: the queen on d8 checks, and after Kh7 there is Qh4+, then Qd8+ again. The checks never stop and the game is a draw. A winning position is not won until you have looked at the checks.", fen: "6k1/5pp1/3Qb3/pp6/1n3N2/1P4PP/P1r1PP1K/q7 w - - 0 3", moves: ["Qd8+"] },
+      {
+        "text": "A second example, and this time White is the side that is winning: a rook and a pawn up, and the queens facing each other on the e-file. Trading queens is the simplest way to convert, which is exactly why Black has to look for something else.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1"
+      },
+      {
+        "text": "Black refuses the trade. Qg7 keeps the queen on, keeps the position complicated, and does one more thing: the queen now looks down the g-file at the white king. That is the whole point of refusing, and it is the kind of thing the winning side has to look for.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7"
+        ]
+      },
+      {
+        "text": "White should simply play Kh1, step off the g-file, and then convert the extra material at leisure. Instead White plays h4, assuming the checks on the g-file do not add up to anything.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7",
+          "h4"
+        ]
+      },
+      {
+        "text": "Nf3+ is the point. The bishop on g2 cannot take, because it is pinned by the queen on g7 against the king, and the knight forks the king and the queen. One careless move and the winning position is gone.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7",
+          "h4",
+          "Nf3+"
+        ]
+      },
+      {
+        "text": "White takes the check with Kf1 and Black picks up the queen with Nxe1. White recaptures with Rxe1, and this is the part worth remembering: the game is not over. The king covers the bishop and the f2 pawn, so the only loose things in White's camp are the b4 and h4 pawns.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7",
+          "h4",
+          "Nf3+",
+          "Kf1",
+          "Nxe1",
+          "Rxe1"
+        ]
+      },
+      {
+        "text": "Qd4 goes after them. Re4 is the right defence: the rook attacks the queen and protects b4 and h4 at the same time.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7",
+          "h4",
+          "Nf3+",
+          "Kf1",
+          "Nxe1",
+          "Rxe1",
+          "Qd4",
+          "Re4"
+        ]
+      },
+      {
+        "text": "Black tries Qd1+, White blocks with Re1, Black swings to b3, and White brings the rook back to e4. Every white piece defends every other, and Black cannot make progress. That is the lesson from the other side of the board: the defender kept creating problems, and the winner let one slip by not looking at the checks.",
+        "fen": "8/7k/7p/1p2q1n1/1P6/8/5PBP/1R2Q1K1 b - - 0 1",
+        "moves": [
+          "Qg7",
+          "h4",
+          "Nf3+",
+          "Kf1",
+          "Nxe1",
+          "Rxe1",
+          "Qd4",
+          "Re4",
+          "Qd1+",
+          "Re1",
+          "Qb3",
+          "Re4"
+        ]
+      }
     ],
     question: {
       "prompt": "What should the losing side try to do?",
