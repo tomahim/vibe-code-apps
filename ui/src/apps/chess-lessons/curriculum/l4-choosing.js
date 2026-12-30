@@ -45,27 +45,52 @@ export const choosingTheBestMove = [
       "explain": "Find the piece that does the least and give it a job. Two improving moves in a row can change a position more than one clever one."
     },
   },
-  {
-    id: "positional-play",
-    title: "Positional Play",
-    summary: "Small positional edges: the worst piece, and trading your bad piece for their good one.",
-    steps: [
-      { text: "White has a pawn chain from b2 to e5, more space, and a bishop on d3 staring at the kingside. Black is cramped. The video's advice for the cramped side is to find the piece that is worse than its opposite number and get rid of it.", fen: "rn1q1rk1/p1nb1ppp/bp2p3/2ppP3/3P4/P1PB2NN/1P3PPP/R1BQ1RK1 w - - 0 1" },
-      { text: "Black has just played the bishop to a6, offering the trade. The bishop on d3 is one of White's best pieces; the bishop on a6 is one of Black's worst. Trading them is a gain even though the material is equal.", fen: "rn1q1rk1/p1nb1ppp/bp2p3/2ppP3/3P4/P1PB2NN/1P3PPP/R1BQ1RK1 w - - 0 1", moves: ["Bxa6"] },
-      { text: "White takes, and Black recaptures with the knight. Black's knight is not on a great square now, but the pressure on the kingside is gone, because the bishop that was aimed at h7 is off the board.", fen: "rn1q1rk1/p1nb1ppp/Bp2p3/2ppP3/3P4/P1P3NN/1P3PPP/R1BQ1RK1 b - - 0 1", moves: ["Nxa6"] },
-      { text: "White has to spend time improving that knight: here the queen steps aside and Black will bring the knight back through b8 to c6, where it finally does something. A piece can look bad on the way to a good square; judge the plan, not the move.", fen: "r2q1rk1/p1nb1ppp/np2p3/2ppP3/3P4/P1P3NN/1P3PPP/R1BQ1RK1 w - - 0 2", moves: ["Qe2"] },
-    ],
-    question: {
-      "prompt": "When your pieces are worse than your opponent's, what helps?",
-      "options": [
-        "Trading your bad piece for their good one",
-        "Attacking at once",
-        "Pushing pawns on the wing"
+    {
+      id: "positional-play",
+      title: "Positional Play",
+      summary: "Two positional habits that win games without a single tactic: improve your worst piece, and trade it for one of their good ones.",
+      steps: [
+        {
+          text: "White has the pawn chain from b2 to e5 and more space, and the bishop on d3 looks down the b1 to h7 diagonal at the black king. Black is the cramped side, and the cure for a cramped position is to find the piece that does less than its opposite number. Here it is the light-squared bishop on b7: its own pawn on d5 shuts it in.",
+          fen: "rn1q1rk1/pb1nbppp/1p2p3/2pp4/3P4/P1PBNN2/1P3PPP/R1BQ1RK1 b - - 0 1",
+          highlight: ["b7","d5","d3"],
+        },
+        {
+          text: "So Black offers to trade it for the bishop that is doing all the work. The bishop goes to a6, where it can be taken, and Black is happy if it is.",
+          fen: "rn1q1rk1/pb1nbppp/1p2p3/2pp4/3P4/P1PBNN2/1P3PPP/R1BQ1RK1 b - - 0 1",
+          moves: ["Ba6"],
+          highlight: ["a6","d3"],
+        },
+        {
+          text: "White takes, because a bishop staring at h7 is worth more than a bishop with nowhere to go. That is the whole point of the trade: the material stays level, but the pieces left on the board suit Black better.",
+          fen: "rn1q1rk1/p2nbppp/bp2p3/2pp4/3P4/P1PBNN2/1P3PPP/R1BQ1RK1 w - - 1 2",
+          moves: ["Bxa6"],
+        },
+        {
+          text: "Black recaptures with the knight from b8. The knight on a6 is not a good piece, but the pressure on the kingside is gone: there is no light-squared bishop on the b1 to h7 diagonal any more.",
+          fen: "rn1q1rk1/p2nbppp/Bp2p3/2pp4/3P4/P1P1NN2/1P3PPP/R1BQ1RK1 b - - 0 2",
+          moves: ["Nxa6"],
+        },
+        {
+          text: "White attacks the knight with the queen, so Black has to decide where it goes. c7 is safe but passive.",
+          fen: "r2q1rk1/p2nbppp/np2p3/2pp4/3P4/P1P1NN2/1P3PPP/R1BQ1RK1 w - - 0 3",
+          moves: ["Qe2"],
+          highlight: ["a6","e2"],
+        },
+        {
+          text: "The answer is to go backwards. Nab8 looks like a wasted move, and it is not: from b8 the knight is heading for c6, where it hits the white centre, and that is worth a move that looks bad. Judge the plan, not the move.",
+          fen: "r2q1rk1/p2nbppp/np2p3/2pp4/3P4/P1P1NN2/1P2QPPP/R1B2RK1 b - - 1 3",
+          moves: ["Nab8"],
+          highlight: ["b8","c6"],
+        },
       ],
-      "answer_index": 0,
-      "explain": "With less space, every trade of a good enemy piece for a bad one of yours improves your position. Equal material is not equal value."
+      question: {
+        prompt: "Your pieces are worse than your opponent's and you have less space. What is the most reliable way to improve your position?",
+        options: ["Trade your bad piece for one of their good ones","Attack at once, before they finish developing","Push pawns on the wing to gain space"],
+        answer_index: 0,
+        explain: "With less space, every trade of your worst piece for one of their best makes the position easier to play. Attacking from a cramped position usually just creates weaknesses.",
+      },
     },
-  },
   {
     id: "good-and-bad-pieces",
     title: "Good and Bad Pieces",
