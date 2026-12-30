@@ -407,20 +407,21 @@ export const playingTheGame = [
       },
       {
         text: "It works for both colours. Here a black pawn runs from f7 to f5 beside the white pawn on g5.",
-        fen: "k7/5p2/8/6P1/8/8/8/8 b - - 0 1",
+        fen: "k7/5p2/8/6P1/8/8/8/K7 b - - 0 1",
         moves: ["f5"],
       },
       {
         text: "And White takes it on f6, in passing.",
-        fen: "k7/8/8/5pP1/8/8/8/8 w - f6 0 1",
+        fen: "k7/8/8/5pP1/8/8/8/K7 w - f6 0 1",
         moves: ["gxf6"],
       },
     ],
     question: {
-      prompt: "When can you capture en passant?",
-      options: ["On the very next move after the pawn runs past", "Any time later in the game", "Only with a knight"],
-      answer_index: 0,
-      explain: "Only immediately: if you do not take it then, the chance is gone.",
+      fen: "k7/8/8/5pP1/8/8/8/K7 w - f6 0 1",
+      prompt: "This is the position the video ends on: the black pawn has just run from f7 to f5, past the white pawn. Take it.",
+      answer: "gxf6",
+      hint: "The pawn is not on f6. The capture happens in passing.",
+      explain: "gxf6 takes the pawn as if it had only moved one square. The black pawn comes off the board from f5, and the white pawn lands on f6.",
     },
   },
   {
