@@ -140,6 +140,8 @@ const level4 = {
               { text: "The ...Nb4 jump is no better: Bb1 stops the knight going anywhere useful, and after it retreats White simply carries on with the attack.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5", "Nb4", "Bb1"] },
               { text: "...g6 is forced to give the king a square, and it weakens the dark squares in front of it. White's queen swings across to d4, and the mate threat is back.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5", "Nb8", "Qe4", "g6", "Qd4"] },
               { text: "...f6 tries to hold the position together. Rxe6, and the rook crashes into it: the pawn falls, the defences are gone, and the hanging pawns have bought the whole army open lines to attack.", fen: "2rq1rk1/1b2bppp/ppn1p3/8/2PP4/3B1N2/PB2QPPP/3RR1K1 w - - 0 1", moves: ["d5", "Nb8", "Qe4", "g6", "Qd4", "f6", "Rxe6"] },
+              { text: "Hanging pawns cut both ways. In the video's last position they are the weakness, because pieces have to hold them. Black threatens Nxd4, so White has to spend a move on Be3 to defend the pawn.", fen: "2rr2k1/pb1q1pbp/1pn1pnp1/8/2PP4/1QNB1N1P/P2B1PP1/1R2R1K1 w - - 0 1", moves: ["Be3"] },
+              { text: "...Na5 and the pressure moves to the other pawn. The knight hits the queen on b3, the rook on c8 eyes c4, and the bishop on b7 is already attacking the f3 knight that holds d4 together. There are too many weaknesses to defend, and Black is better.", fen: "2rr2k1/pb1q1pbp/1pn1pnp1/8/2PP4/1QNB1N1P/P2B1PP1/1R2R1K1 w - - 0 1", moves: ["Be3", "Na5"] },
             ],
             question: {
               "prompt": "What is the best way to fight an isolated pawn?",
