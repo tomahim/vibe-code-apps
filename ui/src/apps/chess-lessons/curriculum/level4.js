@@ -270,6 +270,13 @@ const level4 = {
               { text: "The rook takes on g7 with check and the bishop on f6 is uncovered.", fen: "r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 2", moves: ["Rxg7+"] },
               { text: "The king steps aside.", fen: "r3rnk1/pb3pR1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - - 0 2", moves: ["Kh8"] },
               { text: "The rook swings to f7 and discovers the bishop again. Every turn of the windmill wins a pawn, and the rook comes back to g7 to do it again. Torre won his queen back and three pawns, and the game.", fen: "r3rn1k/pb3pR1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 w - - 1 3", moves: ["Rxf7+"] },
+              { text: "Black has one square for the king, and then the rook returns to g7 and checks again. The bishop on f6 watches h8 along the diagonal, the rook stands on g7 in the way, so every time the rook leaves that square the bishop is giving check.", fen: "r3rn1k/pb3R2/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - - 0 3", moves: ["Kg8", "Rg7+"] },
+              { text: "Now the windmill starts to eat. The rook takes the bishop on b7, and the bishop on f6 checks the king on h8 again as soon as the rook leaves g7.", fen: "r3rnk1/pb4R1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - - 2 4", moves: ["Kh8", "Rxb7+"] },
+              { text: "The king goes back, the rook goes back, the check comes back.", fen: "r3rn1k/pR6/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - - 0 5", moves: ["Kg8", "Rg7+"] },
+              { text: "White could take the a7 pawn too, but that would open the a-file for Black's rook. Instead the rook goes to g5, and the bishop checks again.", fen: "r3rnk1/p5R1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - - 2 6", moves: ["Kh8", "Rg5+"] },
+              { text: "And the queen finally comes back. The sacrifice has been repaid with interest.", fen: "r3rn1k/p7/3ppB1p/6Rq/1P1P4/4N3/P4PPP/4R1K1 b - - 4 7", moves: ["Kh7", "Rxh5"] },
+              { text: "Black forks the rook and the bishop with the king, and the rook simply steps away.", fen: "r3rn2/p6k/3ppB1p/7R/1P1P4/4N3/P4PPP/4R1K1 b - - 5 8", moves: ["Kg6", "Rh3"] },
+              { text: "The king takes the bishop, and the rook takes h6 with check. Torre gave up his queen and came out three pawns ahead: that is what one repeatable discovered check is worth.", fen: "r3rn2/p7/3ppBkp/8/1P1P4/4N2R/P4PPP/4R1K1 b - - 1 9", moves: ["Kxf6", "Rxh6+"] },
             ],
             question: {
               "prompt": "What makes a windmill work?",
