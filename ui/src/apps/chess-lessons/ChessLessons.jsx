@@ -294,7 +294,7 @@ function LessonView({ lesson, progress, onDone, onHome, onOpen }) {
   const done = Boolean(progress[lesson.id]?.done);
 
   useEffect(() => {
-    setBoardPosition(steps[index].position);
+    if (index < steps.length) setBoardPosition(steps[index].position);
     setSelected(null);
     topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [index, steps]);
