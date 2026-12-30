@@ -284,6 +284,11 @@ const level4 = {
               { text: "This time the rook takes the bishop on c2. The king has to go to g1, because the bishop on b7 still covers h1.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/PPB3r1/Q4N1K b - - 3 5", moves: ["Rxc2+", "Kg1"] },
               { text: "Round again: g2, h1, and the rook takes the pawn on b2.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/PPr5/Q4NK1 b - - 1 6", moves: ["Rg2+", "Kh1", "Rxb2+", "Kg1"] },
               { text: "And one last turn takes a2 and then the queen on a1. A position that looked hopeless has been turned into a winning one by one bishop and a rook that keeps coming back to the same square.", fen: "7k/1b4pp/p3B3/1pp5/8/7P/Pr6/Q4NK1 b - - 1 8", moves: ["Rg2+", "Kh1", "Rxa2+", "Kg1", "Rxa1"] },
+              { text: "The third example starts with White a rook down, but the bishop on d4 and the rook on g1 both look at the g7 pawn in front of the king, and the only thing defending it is the queen on h6. So White gives the queen away to get rid of that defender.", fen: "r4rk1/1p1n1ppp/p1b4q/5P2/3BP3/1BP2Q2/P1P4P/1K4R1 w - - 0 1", moves: ["Qh3", "Qxh3"] },
+              { text: "The rook takes on g7 with check. The bishop on d4 covers that square, so the rook is safe there and the king has to go to the corner.", fen: "r4rk1/1p1n1ppp/p1b5/5P2/3BP3/1BP4q/P1P4P/1K4R1 w - - 0 2", moves: ["Rg7+", "Kh8"] },
+              { text: "The rook swings to f7, and now the bishop on d4 checks the king on h8 down the long diagonal.", fen: "r4r1k/1p1n1pRp/p1b5/5P2/3BP3/1BP4q/P1P4P/1K6 w - - 1 3", moves: ["Rxf7+", "Kg8"] },
+              { text: "The windmill turns once more: back to g7, and the king back to h8.", fen: "r4rk1/1p1n1R1p/p1b5/5P2/3BP3/1BP4q/P1P4P/1K6 w - - 1 4", moves: ["Rg7+", "Kh8"] },
+              { text: "This time White does not take anything. With the f7 pawn gone, the bishop on b3 points at g8, so the rook goes to g8 and both pieces check the king at once: double check, and mate. That is the difference between turning the windmill and knowing when to stop.", fen: "r4r1k/1p1n2Rp/p1b5/5P2/3BP3/1BP4q/P1P4P/1K6 w - - 3 5", moves: ["Rg8#"] },
             ],
             question: {
               "prompt": "What makes a windmill work?",
