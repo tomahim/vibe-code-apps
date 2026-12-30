@@ -346,10 +346,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "Which trade is usually bad?",
-      options: ["A developed piece for an undeveloped one", "A rook for a queen", "A pawn for a pawn"],
+      prompt: "White has four captures here, and three of them lose material. Which one is the good trade?",
+      fen: "r2r2k1/2p2ppp/p2bn3/1p6/8/1PN3P1/1PP2PBP/3RR1K1 w - - 0 1",
+      options: ["Bxa8", "Nxb5", "Rxd6"],
       answer_index: 0,
-      explain: "It gives the opponent's sleeping piece a good square and takes yours off the board.",
+      explain: "Bxa8 Rxa8 gives a bishop for a rook. The other captures hand over a more valuable piece for a cheaper one.",
     },
   },
 ];
