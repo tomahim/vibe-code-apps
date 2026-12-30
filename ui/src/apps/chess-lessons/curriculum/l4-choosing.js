@@ -503,6 +503,70 @@ export const choosingTheBestMove = [
           "Qb3",
           "Re4"
         ]
+      },
+      {
+        "text": "A third position, and it is the same story from the defender's side. White has two passed pawns on the queenside and a winning position on paper, and it is Black's move. Black cannot stop the pawns, so the question is what Black can do instead: play to your own strengths. Black has more space on the kingside, and a queen and a light-squared bishop that can both look at h3.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1"
+      },
+      {
+        "text": "Qh4 is the move. The queen joins the bishop in hitting h3, and suddenly White has a real problem on the kingside that has nothing to do with the queenside pawns.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1",
+        "moves": [
+          "Qh4"
+        ]
+      },
+      {
+        "text": "White should deal with it: Bf1, defending the kingside and taking the sting out of the attack, and then the queenside pawns win the game at leisure. Instead White gets excited and pushes b7, one move from promoting, convinced the attack is too slow to matter.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1",
+        "moves": [
+          "Qh4",
+          "b7"
+        ]
+      },
+      {
+        "text": "Bxh3. The bishop is offered for nothing, and it cannot really be taken. This is the move the winning side misses when it is busy counting its own pawns.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1",
+        "moves": [
+          "Qh4",
+          "b7",
+          "Bxh3"
+        ]
+      },
+      {
+        "text": "If White accepts with gxh3, the game ends quickly: Qxh3+ Kg1, Qh2+ Kf1, g2+ Kf2, and g1=Q is mate. The pawn that was defending the king has walked into the attack instead.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1",
+        "moves": [
+          "Qh4",
+          "b7",
+          "Bxh3",
+          "gxh3",
+          "Qxh3+",
+          "Kg1",
+          "Qh2+",
+          "Kf1",
+          "g2+",
+          "Kf2",
+          "g1=Q#"
+        ]
+      },
+      {
+        "text": "So White tries to make room for the king with Bd3. Bxg2+ Kxg2 Qh2+ Kf1, and now Black has to be careful, because the obvious Qf2+ loses the queen to Qxf2 and White is winning again. The winning move is g2+ instead: Ke2, and now g1=Q, Kd1, Qxa7. Black has a second queen and a completely winning position.",
+        "fen": "2bq1rrk/Q5b1/1P1p4/P2Pp2p/4Pp2/5PpP/3BB1P1/1R2R2K b - - 0 1",
+        "moves": [
+          "Qh4",
+          "b7",
+          "Bxh3",
+          "Bd3",
+          "Bxg2+",
+          "Kxg2",
+          "Qh2+",
+          "Kf1",
+          "g2+",
+          "Ke2",
+          "g1=Q",
+          "Kd1",
+          "Qxa7"
+        ]
       }
     ],
     question: {
