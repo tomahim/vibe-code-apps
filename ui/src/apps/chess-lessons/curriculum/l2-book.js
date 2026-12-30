@@ -173,14 +173,11 @@ export const bookOpenings = [
     title: "Intro to 1.e4 Defenses (1...e5 and 1...c5)",
     summary: "The Philidor, the Petrov, the safe answer to the Italian, and the Sicilian.",
     question: {
-          "prompt": "Why is the Philidor Defence, 1.e4 e5 2.Nf3 d6, called passive?",
-          "options": [
-                "The pawn on d6 blocks Black's own dark-squared bishop",
-                "It loses a pawn by force",
-                "It allows an immediate checkmate"
-          ],
-          "answer_index": 0,
-          "explain": "The bishop wants c5, where it would hit the knight on d4, and its own pawn is standing in the way."
+      fen: "r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 3",
+      prompt: "This is the position the video ends on: White has just played d4. Play Black's reply in the Sicilian.",
+      answer: "cxd4",
+      hint: "The pawn on c5 is attacked. In the Sicilian Black takes it and gives up the centre pawn to get the open c-file.",
+      explain: "cxd4: Black swaps the c-pawn for the d-pawn. The usual follow-up is ...Nf6 and ...d5, hitting back in the centre.",
     },
     steps: [
       {
@@ -285,14 +282,11 @@ export const bookOpenings = [
     title: "Intro to 1.e4 Defenses (1...e6, 1...c6, 1...d5)",
     summary: "The Scandinavian, the French and the Caro-Kann: three ways to hit e4.",
     question: {
-          "prompt": "What is the main drawback of the French Defence, 1.e4 e6?",
-          "options": [
-                "The bishop on c8 is shut in behind the pawns",
-                "Black cannot play d5",
-                "White wins a pawn"
-          ],
-          "answer_index": 0,
-          "explain": "That is why the Caro-Kann plays c6 and gets the bishop out to f5 first."
+      fen: "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      prompt: "This is the position the video ends on, the advance variation of the Caro-Kann. Play Black's move.",
+      answer: "Bf5",
+      hint: "The problem piece in the Caro-Kann is the light-squared bishop. It belongs outside the pawn chain.",
+      explain: "Bf5 develops the bishop to an active square in front of the pawn chain, where it is not shut in by ...e6.",
     },
     steps: [
       {

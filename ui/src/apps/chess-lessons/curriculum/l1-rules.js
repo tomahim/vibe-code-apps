@@ -380,10 +380,11 @@ export const playingTheGame = [
       },
     ],
     question: {
-      prompt: "How far does the king move when castling?",
-      options: ["Two squares towards the rook", "One square", "To the corner"],
-      answer_index: 0,
-      explain: "Two squares, and the rook hops over to the other side of him. It counts as one move.",
+      fen: "r3k3/ppp5/8/8/8/8/5PPP/4K2R w K - 0 1",
+      prompt: "This is the position the video ends on. Play the move that gets the king out of the centre.",
+      answer: "O-O",
+      hint: "The king and the rook have not moved, and the squares between them are empty.",
+      explain: "O-O castles short: the king goes to g1 and the rook to f1 in one move. It is the only move where two pieces move at once.",
     },
   },
   {
