@@ -62,17 +62,18 @@ export const winningWithTactics = [
         show: "d3",
       },
       {
-        text: "And even the queen. She grabs a pawn on b2, and White has one move that takes away every square: the rook comes to b1, and the queen is lost.",
+        text: "And even the queen. She grabs a pawn on b2, and White has one move that takes away every square: the rook comes to b1, and the queen is lost. It has to be the f-rook, because the a-rook is guarding a3, the queen's only other way out.",
         fen: "r1b1r1k1/1p1nbppp/p2ppn2/8/3NP3/P1NBBP2/1qPQ2PP/R4RK1 w - - 0 1",
-        moves: ["Rab1"],
+        moves: ["Rfb1"],
       },
     ],
     question: {
-          "prompt": "What does a piece need to be trapped?",
+          "prompt": "Black's queen on b2 has only one safe square, b6. How does White take it away and trap her?",
+          "fen": "r1b1r1k1/1p1nbppp/p2ppn2/8/3NP3/P1NBBP2/1qPQ2PP/R4RK1 w - - 0 1",
           "options": [
-                "Its squares taken away and no way to defend it",
-                "To be on the edge of the board",
-                "To be attacked by a pawn"
+                "Rfb1",
+                "Rab1",
+                "Qd3"
           ],
           "answer_index": 0,
           "explain": "A trap is geometry: every escape square is covered, so the piece is lost next move."
