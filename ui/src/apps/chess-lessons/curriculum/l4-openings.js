@@ -275,6 +275,164 @@ export const keyOpenings = [
       { text: "The discovered check. The queen on e2 now looks straight at the king, and the knight that moved is attacking the queen.", fen: "rnbqkb1r/ppp2ppp/5n2/3pN3/8/3P4/PPP1QPPP/RNB1KB1R w KQkq - 2 6", moves: ["Nc6+"] },
       { text: "Blocking does not help. The queen comes to e7 and the knight simply takes it.", fen: "rnbqkb1r/ppp2ppp/2N2n2/3p4/8/3P4/PPP1QPPP/RNB1KB1R b KQkq - 3 6", moves: ["Qe7"] },
       { text: "A queen for nothing, from a player who only wanted to copy. That is the whole lesson of the first trap.", fen: "rnb1kb1r/ppp1qppp/2N2n2/3p4/8/3P4/PPP1QPPP/RNB1KB1R w KQkq - 4 7", moves: ["Nxe7"] },
+      {
+        text: "The Caro-Kann is one of the soundest defences to e4, and it still contains a trap: not in the opening moves themselves, but in a developing move that looks completely natural.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      },
+      {
+        text: "White takes the centre.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        moves: ["e4"],
+      },
+      {
+        text: "The Caro-Kann. Black prepares d5 without blocking the light-squared bishop.",
+        fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+        moves: ["c6"],
+      },
+      {
+        text: "White builds a big centre.",
+        fen: "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        moves: ["d4"],
+      },
+      {
+        text: "Black hits it at once.",
+        fen: "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 2",
+        moves: ["d5"],
+      },
+      {
+        text: "White defends e4 with a piece.",
+        fen: "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6 0 3",
+        moves: ["Nc3"],
+      },
+      {
+        text: "Black takes.",
+        fen: "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+        moves: ["dxe4"],
+      },
+      {
+        text: "White recaptures with the knight, which now sits in the middle of the board.",
+        fen: "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+        moves: ["Nxe4"],
+      },
+      {
+        text: "The knight comes out to support the other one. Black's plan is to develop the second knight to f6 as well, so that whichever knight White takes, a knight takes back.",
+        fen: "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+        moves: ["Nd7"],
+      },
+      {
+        text: "The odd move. It blocks the light-squared bishop, which is why it is not a good move for its own sake, but it does set something up.",
+        fen: "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+        moves: ["Qe2"],
+      },
+      {
+        text: "Black develops without asking what the white queen is doing. This is the losing move.",
+        fen: "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5",
+        moves: ["Ngf6"],
+      },
+      {
+        text: "Mate. The queen pins the e7 pawn to the king, every square around the king is taken by one of Black's own pieces, and the knight on d6 cannot be captured. Smothered mate, in six moves.",
+        fen: "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+        moves: ["Nd6#"],
+      },
+      {
+        text: "What Black should have played: e6, opening the dark-squared bishop and making the smothered mate impossible. The white queen then simply looks badly placed, which is the point of the whole section: a trap is only worth playing when the position is good even if the opponent sees it.",
+        fen: "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5",
+        moves: ["e6"],
+      },
+      {
+        text: "The Queen's Gambit Declined has a trap of its own, and this one catches White.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      },
+      {
+        text: "White starts with the queen's pawn.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        moves: ["d4"],
+      },
+      {
+        text: "Black takes the centre.",
+        fen: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+        moves: ["d5"],
+      },
+      {
+        text: "The Queen's Gambit.",
+        fen: "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2",
+        moves: ["c4"],
+      },
+      {
+        text: "Declined, in the solid way.",
+        fen: "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+        moves: ["e6"],
+      },
+      {
+        text: "White develops and adds a defender for the c4 pawn.",
+        fen: "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        moves: ["Nc3"],
+      },
+      {
+        text: "Black develops.",
+        fen: "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+        moves: ["Nf6"],
+      },
+      {
+        text: "The pin: the bishop hits the f6 knight, and behind it is the queen.",
+        fen: "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+        moves: ["Bg5"],
+      },
+      {
+        text: "Black defends d5 with the other knight instead of unpinning with Be7. The point is that the queen no longer defends d5, because a knight is in the way.",
+        fen: "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+        moves: ["Nbd7"],
+      },
+      {
+        text: "White takes, and Black recaptures.",
+        fen: "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+        moves: ["cxd5"],
+      },
+      {
+        text: "The pawn is back on d5, defended only by the knight on d7.",
+        fen: "r1bqkb1r/pppn1ppp/4pn2/3P2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 5",
+        moves: ["exd5"],
+      },
+      {
+        text: "White takes the pawn. It looks free, because the knight on f6 appears pinned to the queen.",
+        fen: "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+        moves: ["Nxd5"],
+      },
+      {
+        text: "The knight is pinned to the queen, and it makes no difference: it can still take. This is the trap.",
+        fen: "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        moves: ["Nxd5"],
+      },
+      {
+        text: "White takes the queen, which is what the pin promised.",
+        fen: "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq - 0 7",
+        moves: ["Bxd8"],
+      },
+      {
+        text: "The check comes first. The c3 knight is gone, so the diagonal to the king is open.",
+        fen: "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+        moves: ["Bb4+"],
+      },
+      {
+        text: "White has to block with the queen, and the king is left with d2 as its only square.",
+        fen: "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq - 1 8",
+        moves: ["Qd2"],
+      },
+      {
+        text: "The bishop takes the queen with check.",
+        fen: "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8",
+        moves: ["Bxd2+"],
+      },
+      {
+        text: "The king recaptures.",
+        fen: "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1bPPPP/R3KBNR w KQkq - 0 9",
+        moves: ["Kxd2"],
+      },
+      {
+        text: "And the black king takes the bishop on d8. Count it up: Black has given a queen and taken a queen, and won a knight for a pawn.",
+        fen: "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9",
+        moves: ["Kxd8"],
+      },
     ],
     question: {
       "prompt": "In the Russian game, why is 4...Nxe4 a mistake?",
