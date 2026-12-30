@@ -102,14 +102,11 @@ export const forcingMoves = [
       },
     ],
     question: {
-          "prompt": "Where do you start when looking for mate in three?",
-          "options": [
-                "With your most forcing moves: checks first",
-                "With the quietest move",
-                "With a pawn move"
-          ],
-          "answer_index": 0,
-          "explain": "Checks cut the tree down. If the checks do not work, look at the biggest threats."
+      fen: "5r1k/1bp1N1pp/rp6/8/4P3/P7/6PP/5RK1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the mate.",
+      answer: "Rxf8#",
+      hint: "The knight on e7 already takes squares away from the king. Which piece can finish the job on the back rank?",
+      explain: "Rxf8 is mate: the rook takes the defender of the back rank, and the king has no square the knight does not cover.",
     },
   },
   {

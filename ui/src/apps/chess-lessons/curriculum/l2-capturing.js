@@ -39,10 +39,11 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "Which is a good trade?",
-      options: ["A rook for a queen", "A rook for a knight", "A bishop for a pawn"],
-      answer_index: 0,
-      explain: "Five points for nine. The other two lose material.",
+      fen: "3r1rk1/1pb2ppp/2p5/2P5/1P5B/P5P1/5P1P/3R1RK1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the capture that wins material.",
+      answer: "Bxd8",
+      hint: "Look at what the bishop on h4 is pointing at, and what is defending the square it lands on.",
+      explain: "Bxd8 wins the exchange: a bishop for a rook. The bishop is not really lost, because the rook on d1 recaptures if Black takes back.",
     },
   },
   {

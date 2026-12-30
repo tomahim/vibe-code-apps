@@ -264,10 +264,11 @@ export const playingTheGame = [
       },
     ],
     question: {
-      prompt: "The fastest possible checkmate is delivered by…",
-      options: ["Black, in two moves", "White, in two moves", "Black, in three moves"],
-      answer_index: 0,
-      explain: "Black can mate in two (1.f3 e5 2.g4 Qh4#). White's fastest is three moves.",
+      fen: "rnbqkbnr/ppppp2p/5p2/6p1/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 1",
+      prompt: "This is the position the video ends on. Black has pushed the pawns in front of the king: play the move that mates at once.",
+      answer: "Qh5#",
+      hint: "The e-file is open and the queen has a diagonal that ends next to the black king.",
+      explain: "Qh5 is mate. The queen covers every square around the king, and nothing Black owns can take her or block the diagonal.",
     },
   },
   {
@@ -469,10 +470,11 @@ export const playingTheGame = [
       },
     ],
     question: {
-      prompt: "Before you play a move, what should you check?",
-      options: ["Your checks, your captures, and what your opponent is threatening", "Only your own plan", "Only how many pieces you have"],
-      answer_index: 0,
-      explain: "Both sides matter: your checks and captures, and the reply your opponent is planning.",
+      fen: "6k1/P5pp/2n5/8/4p3/8/5PPP/4R1K1 w - - 0 1",
+      prompt: "This is the position the video ends on. Play the move that decides the game.",
+      answer: "a8=Q",
+      hint: "The pawn on a7 is one square from the last rank, and the black knight is too far away to stop it.",
+      explain: "a8=Q: the pawn promotes, and the new queen is more than the knight and the pawns can deal with.",
     },
   },
   {
