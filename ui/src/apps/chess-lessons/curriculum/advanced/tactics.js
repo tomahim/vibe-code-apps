@@ -11,41 +11,41 @@ const topic = {
       steps: [
         {
           text: "An exchange sacrifice is giving a rook for a minor piece. It sounds like a bad trade, and it usually is if you count material only. The point is what the rook buys: lines, a defender removed, or a structure you can live with. In this position White has just played g4, so the knight has to go back to f6, and Black has two bishops, a rook on c4 and the queen on a5 aimed at White's castled king.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q6n/2r1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
+          fen: "r5k1/pp2ppbp/3pb1p1/q6n/2r1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
         },
         {
           text: "The knight jumps in and hits both the knight on e2 and the rook on h1. White has to deal with two things at once.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q6n/2r1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
+          fen: "r5k1/pp2ppbp/3pb1p1/q6n/2r1P1P1/2N1BP2/PPPQN3/1K1R3R b - - 0 1",
           moves: ["Ng3"],
         },
         {
           text: "In the game White takes the knight, which is exactly what Black wants: the knight on c3 has just lost the piece that was holding White's position together.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q7/2r1P1P1/2N1BPn1/PPPQN3/1K1R3R w - - 1 2",
+          fen: "r5k1/pp2ppbp/3pb1p1/q7/2r1P1P1/2N1BPn1/PPPQN3/1K1R3R w - - 1 2",
           moves: ["Nxg3"],
         },
         {
           text: "Now the exchange sacrifice works. The rook takes the c3 knight and White cannot accept it: after bxc3 the queen comes to a2 with check and a1 is mate, because White's own queen on d2 blocks the escape square. The video's point is about timing: with the knight still on e2, the same sacrifice fails, because the knight recaptures on c3 and the position stays solid. Remove the defender first.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q7/2r1P1P1/2N1BPN1/PPPQ4/1K1R3R b - - 0 2",
+          fen: "r5k1/pp2ppbp/3pb1p1/q7/2r1P1P1/2N1BPN1/PPPQ4/1K1R3R b - - 0 2",
           moves: ["Rxc3"],
         },
         {
           text: "White takes the rook, because the alternative is losing the knight for nothing.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q7/4P1P1/2r1BPN1/PPPQ4/1K1R3R w - - 0 3",
+          fen: "r5k1/pp2ppbp/3pb1p1/q7/4P1P1/2r1BPN1/PPPQ4/1K1R3R w - - 0 3",
           moves: ["bxc3"],
         },
         {
           text: "The queen takes the a2 pawn with check.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/q7/4P1P1/2P1BPN1/P1PQ4/1K1R3R b - - 0 3",
+          fen: "r5k1/pp2ppbp/3pb1p1/q7/4P1P1/2P1BPN1/P1PQ4/1K1R3R b - - 0 3",
           moves: ["Qxa2+"],
         },
         {
           text: "The king has to go to the first rank: d2 is taken by White's own queen, so there is no escape square left.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/8/4P1P1/2P1BPN1/q1PQ4/1K1R3R w - - 0 4",
+          fen: "r5k1/pp2ppbp/3pb1p1/8/4P1P1/2P1BPN1/q1PQ4/1K1R3R w - - 0 4",
           moves: ["Kc1"],
         },
         {
           text: "And the queen drops to a1: mate. Black has the material back and the attack as well, which is the whole point of the sacrifice.",
-          fen: "r5k1/1pp1pbpp/3pb1p1/8/4P1P1/2P1BPN1/q1PQ4/2KR3R b - - 1 4",
+          fen: "r5k1/pp2ppbp/3pb1p1/8/4P1P1/2P1BPN1/q1PQ4/2KR3R b - - 1 4",
           moves: ["Qa1+"],
         },
         {
