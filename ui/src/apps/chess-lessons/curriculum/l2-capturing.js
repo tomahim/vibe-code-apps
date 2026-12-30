@@ -52,27 +52,43 @@ export const capturingPieces = [
     summary: "A piece nobody defends is a piece you can take.",
     steps: [
       {
-        text: "Strategy is the long plan; tactics are the short moves that win material right now. The simplest tactic of all is the hanging piece: a piece that is attacked and defended by nothing.",
+        text: "Strategy is the long plan; tactics are the short moves that win material right now. The simplest tactic of all is the hanging piece: a piece that nothing defends.",
         pieces: {},
       },
       {
-        text: "Here the black rook on d7 has no defender, and the white rook on c1 can reach the seventh rank. Before you play a move, always ask whether the square you are going to is safe.",
-        fen: "r5k1/1pqr1ppp/8/8/8/1P2Q2P/5PP1/2R2RK1 w - - 0 1",
-        show: "c1",
+        text: "Look for the piece nobody is guarding. Here it is Black's rook on c6: no black piece can come to its help, and White's bishop on f3 is looking straight at it.",
+        fen: "6k1/p3qppp/1pr1pn2/8/8/4PB2/PP2QPPP/3R2K1 w - - 0 1",
+        show: "c6",
+        note: "Unprotected and within reach: a free rook.",
       },
       {
-        text: "Rxc7 takes the queen and wins material outright.",
-        fen: "r5k1/1pqr1ppp/8/8/8/1P2Q2P/5PP1/2R2RK1 w - - 0 1",
-        moves: ["Rxc7"],
+        text: "The same question in a busier position: which black piece is standing alone? The rook on a8. Nothing defends it, and White's queen has a clear diagonal to it.",
+        fen: "r3nrk1/p3qp1p/1p4p1/2p1P3/2P1QP2/1P1B4/P5PP/4RRK1 w - - 0 1",
+        show: "a8",
+      },
+      {
+        text: "Qxa8, and White has won a rook for free.",
+        fen: "r3nrk1/p3qp1p/1p4p1/2p1P3/2P1QP2/1P1B4/P5PP/4RRK1 w - - 0 1",
+        moves: ["Qxa8"],
+      },
+      {
+        text: "It works both ways. Here Black notices two loose white pieces, the rook on d2 and the knight on a3, and one move attacks both.",
+        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/NP6/1P6/P2R1PPP/1B3RK1 b - - 0 1",
+        show: "d2",
+      },
+      {
+        text: "Qa5 hits the rook and the knight at once, and it looks like Black has won one of them. But White's queen already covers a5, so the black queen is the one hanging.",
+        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/NP6/1P6/P2R1PPP/1B3RK1 b - - 0 1",
+        moves: ["Qa5", "Qxa5"],
       },
       {
         text: "And the other side of the lesson: here White is one move from promoting on b8 and expecting mate. But the bishop on g3 covers b8, so the new queen is hanging the moment she appears.",
         pieces: { g8: "k", b7: "P", f7: "p", g7: "p", h7: "p", a4: "p", e2: "r", g3: "b", f3: "P", g2: "P", h3: "P", f1: "R", g1: "K" },
       },
       {
-        text: "b8=Q and Bxb8: the promotion square was covered all along.",
+        text: "b8=Q Bxb8: the promotion square was covered all along.",
         fen: "6k1/1P3ppp/8/8/p7/5PbP/4r1P1/5RK1 w - - 0 1",
-        moves: ["b8=Q"],
+        moves: ["b8=Q", "Bxb8"],
       },
     ],
     question: {
