@@ -320,35 +320,81 @@ const topic = {
       },
     },
     {
-      id: "mating-net",
-      title: "Building a Mating Net",
-      summary: "Cover the escape squares first, check last.",
-      steps: [
+      "id": "interference",
+      "title": "Interference",
+      "summary": "Block the line a defender needs. This is the video's first example, move by move; its other two examples still have to be read from the video.",
+      "steps": [
         {
-          text: "Not every mate starts with a check. A mating net is built move by move: take away the squares the king could run to, then mate when it has nowhere to go.",
-          pieces: { h1: "K", a7: "R", b1: "R", h8: "k" },
-          highlight: ["g7", "h7"],
-          note: "The rook on a7 has already cut off the seventh rank: the black king is stuck on the eighth.",
+          "text": "White's queen on d3 and bishop on b1 share the long diagonal that ends on h7, the square in front of the black king. Black has just played the queen to h4, where it guards h7 and threatens mate on h1, a square the bishop on b7 covers. Checking the king does not work here. What works is standing in the way of the defence.",
+          "fen": "2r1r2k/pb3pp1/1p1R4/6P1/7q/1P1Q4/P4P2/1B3RK1 w - - 0 1",
+          "moves": [
+            "Rh6+"
+          ]
         },
         {
-          text: "With one rook holding the rank behind the king, the other delivers mate along the edge. This is the ladder, and it is the simplest mating net there is.",
-          pieces: { h1: "K", a7: "R", b1: "R", h8: "k" },
-          moves: ["Rb8"],
-          note: "Rb8 is mate: g8 is covered by the rook on b8, and g7 and h7 by the rook on a7.",
+          "text": "The rook lands on h6. It is check, and it also attacks h7, the square the black queen was guarding. The pawn on g7 is the only piece that can take it.",
+          "fen": "2r1r2k/pb3pp1/1p5R/6P1/7q/1P1Q4/P4P2/1B3RK1 b - - 1 1",
+          "moves": [
+            "gxh6"
+          ]
         },
         {
-          text: "Before you look for a check, look at the escape squares. If they are already covered, the check is mate; if they are not, the quiet move that covers them is the strongest move on the board.",
-          pieces: { h1: "K", a7: "R", b1: "R", h8: "k" },
-          highlight: ["g8", "g7", "h7"],
-          note: "Three escape squares, three squares covered. That is a net.",
+          "text": "The pawn takes, and h7 is left with nothing in front of it. The queen arrives there, the bishop on b1 protects her, and the king cannot take or run: mate.",
+          "fen": "2r1r2k/pb3p2/1p5p/6P1/7q/1P1Q4/P4P2/1B3RK1 w - - 0 2",
+          "moves": [
+            "Qh7#"
+          ]
         },
+        {
+          "text": "Taking with the queen is Black's best try. Giving the queen for the rook is better than being mated.",
+          "fen": "2r1r2k/pb3p1Q/1p5p/6P1/7q/1P6/P4P2/1B3RK1 b - - 1 2"
+        },
+        {
+          "text": "The pawn takes back. White has traded a rook for a queen, and the attack on a king with no defenders left is worth more than the material.",
+          "fen": "2r1r2k/pb3pp1/1p5R/6P1/7q/1P1Q4/P4P2/1B3RK1 b - - 1 1",
+          "moves": [
+            "Kg8"
+          ]
+        },
+        {
+          "text": "If the king steps aside instead, the rook that was blocking the queen simply takes the queen. Moving the king loses the queen for nothing.",
+          "fen": "2r1r1k1/pb3pp1/1p5R/6P1/7q/1P1Q4/P4P2/1B3RK1 w - - 2 2",
+          "moves": [
+            "Rxh4"
+          ]
+        },
+        {
+          "text": "The queen that was holding the position together is gone, and White is a whole queen up with the attack still running.",
+          "fen": "2r1r1k1/pb3pp1/1p6/6P1/7R/1P1Q4/P4P2/1B3RK1 b - - 0 2"
+        },
+        {
+          "text": "Back to the position after the rook check, to see the point of the move once more: the queen on h4 was the only defender of h7, and the rook stood between the two.",
+          "fen": "2r1r2k/pb3pp1/1p5R/6P1/7q/1P1Q4/P4P2/1B3RK1 b - - 1 1",
+          "moves": [
+            "Qxh6"
+          ]
+        },
+        {
+          "text": "The rook on h6 is untouchable by the queen in the long run: taking it costs the queen, and declining costs the queen as well.",
+          "fen": "2r1r2k/pb3pp1/1p5q/6P1/8/1P1Q4/P4P2/1B3RK1 w - - 0 2",
+          "moves": [
+            "gxh6"
+          ]
+        },
+        {
+          "fen": "2r1r2k/pb3pp1/1p5P/8/8/1P1Q4/P4P2/1B3RK1 b - - 0 2"
+        }
       ],
-      question: {
-        prompt: "What is a mating net?",
-        options: ["A series of checks", "A position where every escape square is covered before the mate arrives", "A sacrifice to open a file"],
-        answer_index: 1,
-        explain: "The net is the coverage, not the check. Once the escape squares are gone, any check is mate.",
-      },
+      "question": {
+        "prompt": "What does an interference move do?",
+        "options": [
+          "It puts a piece on a square the defender needs, so the defence stops working",
+          "It takes the defending piece off the board",
+          "It forces the king to move"
+        ],
+        "answer_index": 0,
+        "explain": "Rh6 does not capture the queen and does not attack the king's square directly: it stands on the h-file between the black queen and the h7 square it was guarding. With the guard cut off, the mate arrives."
+      }
     },
     {
       id: "x-ray-attacks",
