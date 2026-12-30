@@ -152,39 +152,294 @@ export const keyOpenings = [
     },
   },
   {
-    id: "popular-d4-openings",
-    title: "Popular 1.d4 Openings",
-    summary: "The Queen's Gambit, the Slav, and the Queen's Gambit Accepted.",
-    steps: [
-      { text: "The other big first move. It is slower than e4, but the positions are richer in plans.", fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", moves: ["d4"] },
-      { text: "Black's most solid answer, stopping White from playing e4 with a pawn in the centre.", fen: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1", moves: ["d5"] },
-      { text: "The Queen's Gambit. White attacks d5 at once to pull the pawn away and make room for e4.", fen: "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2", moves: ["c4"] },
-      { text: "One of the two main defences: hold d5 with a pawn.", fen: "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2", moves: ["e6"] },
-      { text: "White develops.", fen: "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3", moves: ["Nf3"] },
-      { text: "Black develops.", fen: "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3", moves: ["Nf6"] },
-      { text: "The classical Queen's Gambit Declined. Black's position is cramped but solid, and the fight is usually about freeing the c8 bishop.", fen: "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4", moves: ["Nc3"] },
-      { text: "The Queen's Gambit Accepted. Black takes the pawn, but cannot really keep it without falling behind in development.", fen: "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2", moves: ["dxc4"] },
-      { text: "White stops ...b5, which is how Black would defend the extra pawn.", fen: "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3", moves: ["a4"] },
-      { text: "Black develops the problem bishop while there is time.", fen: "rnbqkbnr/ppp1pppp/8/8/P1pP4/8/1P2PPPP/RNBQKBNR b KQkq a3 0 3", moves: ["Bf5"] },
-      { text: "White prepares to recapture on c4 with the bishop. The idea of accepting the gambit is not the pawn; it is the open d-file and a freer game.", fen: "rn1qkbnr/ppp1pppp/8/5b2/P1pP4/8/1P2PPPP/RNBQKBNR w KQkq - 1 4", moves: ["e3"] },
-      { text: "The Slav Defence: hold d5 with the c-pawn instead of the e-pawn, so the light-squared bishop keeps the c8-h3 diagonal.", fen: "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3", moves: ["Nf3"] },
-      { text: "Black develops.", fen: "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3", moves: ["Nf6"] },
-      { text: "White develops.", fen: "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4", moves: ["Nc3"] },
-      { text: "And out it comes, before the pawn chain closes it in. This is the whole argument for the Slav.", fen: "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4", moves: ["Bf5"] },
-      { text: "White clarifies the centre.", fen: "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5", moves: ["cxd5"] },
-      { text: "Black recaptures with the c-pawn and the c-file opens.", fen: "rn1qkb1r/pp2pppp/2p2n2/3P1b2/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 0 5", moves: ["cxd5"] },
-      { text: "The standard trick. The queen hits b7 and d5 at the same time, and Black has to be careful about which one to defend.", fen: "rn1qkb1r/pp2pppp/5n2/3p1b2/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6", moves: ["Qb3"] },
+    "id": "popular-d4-openings",
+    "title": "Popular 1.d4 Openings",
+    "summary": "The Queen's Gambit Accepted, the Slav and the Queen's Gambit Declined, in the order the course takes them.",
+    "steps": [
+      {
+        "text": "The other big first move. It is slower than e4 and the positions are richer in plans: White is not trying to mate in fifteen moves, White is trying to get a better structure.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4"
+        ]
+      },
+      {
+        "text": "Black's most solid answer, and the point of it is negative: it stops White from playing e4 with a pawn in the centre.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5"
+        ]
+      },
+      {
+        "text": "The Queen's Gambit. White puts a pawn on c4 and attacks d5 at once, because removing that pawn is what makes e4 possible. It is not really a gambit, since the c4 pawn is nearly always recovered. (The other popular plan here is the London system, Bf4 first.)",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4"
+        ]
+      },
+      {
+        "text": "The first of the three answers, and the least common: Black takes the pawn. This is the Queen's Gambit Accepted. Black does not usually try to keep it, because holding on to c4 costs too much time. The idea is the other way round: give up the centre, open the d-file, and put pressure on d4.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "dxc4"
+        ]
+      },
+      {
+        "text": "a4 stops the one way Black would defend the extra pawn, which is b5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "dxc4",
+          "a4"
+        ]
+      },
+      {
+        "text": "So the bishop comes out while it still can, developing toward the centre.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "dxc4",
+          "a4",
+          "Bf5"
+        ]
+      },
+      {
+        "text": "And e3 prepares to take on c4 with the bishop and to hold d4. This is the main line: White gets the centre and the open lines, Black gets a free tempo or two of development. Giving up the centre is a real decision, which is why most players defend d5 instead.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "dxc4",
+          "a4",
+          "Bf5",
+          "e3"
+        ]
+      },
+      {
+        "text": "The Slav. Black holds d5 with the c-pawn instead of the e-pawn, and the point is the bishop on c8: with e6 still unmade, the c8-h3 diagonal stays open.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6"
+        ]
+      },
+      {
+        "text": "Both sides develop toward the centre, and White plays Nc3 to add a third attacker to d5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3"
+        ]
+      },
+      {
+        "text": "Now Black has a choice that names the opening. The Slav proper is developing the light-squared bishop before playing e6. The Semi-Slav is playing e6 and leaving the bishop at home. Order matters: if Black plays Bf5 at once, White has the trick cxd5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3",
+          "Bf5",
+          "cxd5",
+          "cxd5"
+        ]
+      },
+      {
+        "text": "Qb3 hits b7 and adds a second attacker to the d5 pawn at the same time. Black has to decide which one to defend, and there is no comfortable answer: b6 weakens the light squares, and the bishop has to go back to c8.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3",
+          "Bf5",
+          "cxd5",
+          "cxd5",
+          "Qb3",
+          "Qb6"
+        ]
+      },
+      {
+        "text": "So Black tries Qb6, defending b7 and offering the queens. White takes the pawn on d5, and if Black trades queens, White has the in-between move Nf6+ before recapturing. White has won a pawn after all the trades, which is why the move order matters.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3",
+          "Bf5",
+          "cxd5",
+          "cxd5",
+          "Qb3",
+          "Qb6",
+          "Nxd5",
+          "Qxb3",
+          "Nf6+"
+        ]
+      },
+      {
+        "text": "So the correct Slav move order is to take on c4 first. Black gives up the centre but threatens to hold the pawn with b5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3",
+          "dxc4"
+        ]
+      },
+      {
+        "text": "a4 stops b5, exactly as in the Queen's Gambit Accepted, and Bf5 develops the bishop toward the centre and covers e4. e3 protects d4 and prepares to recapture on c4 with the bishop. That is the main line of the Slav.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "c6",
+          "Nf3",
+          "Nf6",
+          "Nc3",
+          "dxc4",
+          "a4",
+          "Bf5",
+          "e3"
+        ]
+      },
+      {
+        "text": "The third and most popular answer: the Queen's Gambit Declined. Black defends d5 with the e-pawn and gets a rock-solid centre, at the price of the bishop on c8, which now has nowhere good to go.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6"
+        ]
+      },
+      {
+        "text": "Both sides develop knights toward the centre, and White pins with Bg5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "Bg5"
+        ]
+      },
+      {
+        "text": "Be7 unpins, e3 holds the centre and opens the way for the other bishop, and Black castles. This is the classical Queen's Gambit Declined: cramped but solid, and the whole fight is about freeing that c8 bishop.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "Bg5",
+          "Be7",
+          "e3",
+          "O-O"
+        ]
+      },
+      {
+        "text": "Here is the difference from e4 openings. After e4 e5, White's light-squared bishop goes to c4 and stares at f7. In d4 d5 that diagonal is blocked by Black's own pawn on d5, so the bishop wants the other one: b1-h7, which means Bd3, with the knight on f3 and castling. Black's matching plan is b6 and Bb7, to control the long diagonal and hold d5.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "Bg5",
+          "Be7",
+          "e3",
+          "O-O",
+          "Bd3"
+        ]
+      },
+      {
+        "text": "And if Black wants to sharpen it, the Queen's Gambit Declined can get very sharp indeed. Black can take on c4, give the centre away, and try to keep a pawn with b5. Then e4, b5, e5, h6, Bh4, g5: White attacks the pinned knight, Black attacks the pinning bishop, and both sides have to know the theory. This is the line where a careless move loses on the spot.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "Bg5",
+          "dxc4",
+          "e4",
+          "b5",
+          "e5",
+          "h6",
+          "Bh4",
+          "g5"
+        ]
+      },
+      {
+        "text": "So the three answers to the Queen's Gambit, in the order the video takes them: take the pawn and give up the centre (Accepted), defend it with the c-pawn and keep the bishop's diagonal (Slav), or defend it with the e-pawn and accept a cramped but safe game (Declined). The Queen's Gambit Declined is the safety-first choice, and the fight in it is always the same: can White make e4 work, and can Black free the c8 bishop.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "Bg5",
+          "Be7",
+          "e3",
+          "O-O"
+        ]
+      }
     ],
-    question: {
-      "prompt": "Why does Black play c6 before developing the bishop in the Slav?",
+    "question": {
+      "prompt": "The Queen's Gambit Declined. White has castled and the d5 pawn blocks the c4 diagonal. Where does the light-squared bishop belong?",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+      "turn": "w",
       "options": [
-        "So the c8 bishop keeps the c8-h3 diagonal",
-        "To attack d4 with the c-pawn",
-        "To prepare e5"
+        "Bd3, on the b1-h7 diagonal",
+        "Bc4, aiming at f7",
+        "b3 and Bb2, on the long diagonal"
       ],
       "answer_index": 0,
-      "explain": "Holding d5 with the c-pawn instead of the e-pawn leaves the bishop's diagonal open, and it comes out to f5 before the position closes."
-    },
+      "explain": "With d5 on the board the c4 diagonal is closed, so the bishop goes to d3, where it looks at h7 through the black king's future castled position. Black's answer is b6 and Bb7."
+    }
   },
   {
     id: "nf6-dutch",
