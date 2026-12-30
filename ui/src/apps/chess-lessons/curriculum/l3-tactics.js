@@ -166,11 +166,12 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "Why is a discovered check worth so much?",
+          "prompt": "Black's queen on b7 looks safe. How does White use a discovered check to win it?",
+          "fen": "4k3/1qp5/8/3p4/8/8/4BPPP/4R1K1 w - - 0 1",
           "options": [
-                "The opponent must answer the check, so your moving piece gets a free move",
-                "Because it always wins the queen",
-                "Because checks win material automatically"
+                "Ba6",
+                "Bf3",
+                "Bd3"
           ],
           "answer_index": 0,
           "explain": "The king comes first. Whatever the moving piece does is a free hit."
