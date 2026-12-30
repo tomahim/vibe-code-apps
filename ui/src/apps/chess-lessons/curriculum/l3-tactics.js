@@ -445,11 +445,12 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "What is a zwischenzug?",
+          "prompt": "Black's g4 pawn forks your queen and rook, and the rook cannot be saved. What should White do before moving the queen?",
+          "fen": "r2q3k/1p1r3n/p1p1p3/4Pp2/2NP1Pp1/2P2Q1R/PP4P1/2KR4 w - - 0 1",
           "options": [
-                "An in-between move played before the expected recapture",
-                "A sacrifice to open a file",
-                "A move that attacks two pieces"
+                "Rxh7+",
+                "Qd3",
+                "Rdh1"
           ],
           "answer_index": 0,
           "explain": "You are not forced to recapture. Play the more forcing move first, then take."
