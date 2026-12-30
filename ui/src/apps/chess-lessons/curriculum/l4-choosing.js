@@ -92,6 +92,121 @@ export const choosingTheBestMove = [
           "g4"
         ]
       },
+      {
+        "text": "A third position, and this time the plan is an endgame one. Material is level and nothing is loose, so there is no tactic to look for. Look instead at what cannot change. Black's pawns on a5, c5 and e5 cannot move at all: White's pawns on a4, c4 and e4 are standing right in front of them, and every one of those black pawns is on a dark square. That makes them fixed targets for White's dark-squared bishop, and it leaves Black's bishop stuck behind its own pawns. White's pawns are all on light squares, where the black bishop can never touch them.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1"
+      },
+      {
+        "text": "So the plan is to trade queens and take the position down to the ending where the dark squares matter. Qd5+ forces it. Note the recapture: cxd5 lets Black play c4, the bishop comes alive and Black has chances. exd5 is the move, keeping the c-pawn where it blocks the c5 pawn and leaves the bishop shut in.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5"
+        ]
+      },
+      {
+        "text": "White is already threatening Be1 and Bb4, hitting a5 and c5 together, so Black has to answer that first. Bd6 defends both pawns and keeps an eye on c7, from where the bishop can look after a5 as well.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6"
+        ]
+      },
+      {
+        "text": "The king is the next piece to improve. Kf3, Kf7, Ke4, Kf6: both kings come to the middle, but White's arrives on a square where it attacks e5, and Black's can only hold things together.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6",
+          "Kf3",
+          "Kf7",
+          "Ke4",
+          "Kf6"
+        ]
+      },
+      {
+        "text": "Now the bishop. Be1 threatens b4, Black has to answer with Bc7, and then Bc3 hits a5 and e5 at the same time. Black's bishop is tied to c7 because it has to cover both, and the black king cannot move without losing one of the pawns. Two weaknesses, one bishop: that is how a level ending is won.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6",
+          "Kf3",
+          "Kf7",
+          "Ke4",
+          "Kf6",
+          "Be1",
+          "Bc7",
+          "Bc3"
+        ]
+      },
+      {
+        "text": "Black can only wait, and the waiting moves run out. h6 is one. White waits too, with h3, and now Black has to find another move.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6",
+          "Kf3",
+          "Kf7",
+          "Ke4",
+          "Kf6",
+          "Be1",
+          "Bc7",
+          "Bc3",
+          "h6",
+          "h3"
+        ]
+      },
+      {
+        "text": "h5 stops White playing h5 himself, so White simply freezes the kingside with h4. Black's pawns cannot move, the bishop cannot move without giving up a pawn, and the king cannot move either. Black is in zugzwang.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6",
+          "Kf3",
+          "Kf7",
+          "Ke4",
+          "Kf6",
+          "Be1",
+          "Bc7",
+          "Bc3",
+          "h6",
+          "h3",
+          "h5",
+          "h4"
+        ]
+      },
+      {
+        "text": "From here it is a matter of technique, and the technique is Bxe5+. The black king cannot cover e5 and g5 at the same time, so after the bishop takes the pawn, hxg5+ follows and the white king walks in. The d5 pawn, passed and protected by the king, wins the game on its own. That is what the whole plan was for: trade queens, fix the targets, improve every piece, and only then take something.",
+        "fen": "5bk1/1q5p/6p1/p1p1p3/P1P1P3/3Q2P1/5BKP/8 w - - 0 1",
+        "moves": [
+          "Qd5+",
+          "Qxd5",
+          "exd5",
+          "Bd6",
+          "Kf3",
+          "Kf7",
+          "Ke4",
+          "Kf6",
+          "Be1",
+          "Bc7",
+          "Bc3",
+          "h6",
+          "h3",
+          "h5",
+          "h4"
+        ]
+      }
     ],
     question: {
       "prompt": "Black's bishop on d7 is the worst piece on the board. What is the two-move plan that improves it and attacks the knight on f3?",
