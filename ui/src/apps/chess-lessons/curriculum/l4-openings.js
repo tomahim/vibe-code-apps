@@ -433,6 +433,80 @@ export const keyOpenings = [
         fen: "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9",
         moves: ["Kxd8"],
       },
+      {
+        text: "One more trap, and this one is about the Queen's Gambit itself, which is not really a gambit at all: the c4 pawn is usually recovered. The trap comes when Black decides to keep it.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      },
+      {
+        text: "White starts with the queen's pawn, and Black takes the centre.",
+        fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        moves: ["d4"],
+      },
+      {
+        text: "Black takes the centre.",
+        fen: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+        moves: ["d5"],
+      },
+      {
+        text: "The Queen's Gambit.",
+        fen: "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2",
+        moves: ["c4"],
+      },
+      {
+        text: "Black accepts the pawn.",
+        fen: "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+        moves: ["dxc4"],
+      },
+      {
+        text: "White chooses the quiet e3 rather than the aggressive e4. Black's sound plan here is to develop the kingside and castle.",
+        fen: "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        moves: ["e3"],
+      },
+      {
+        text: "Instead Black holds on to the extra pawn with b5, defending c4 with the b pawn.",
+        fen: "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+        moves: ["b5"],
+      },
+      {
+        text: "White attacks the defender at once.",
+        fen: "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq b6 0 4",
+        moves: ["a4"],
+      },
+      {
+        text: "Black props the pawn up again with c6, so the b5 pawn has a second defender.",
+        fen: "rnbqkbnr/p1p1pppp/8/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR b KQkq a3 0 4",
+        moves: ["c6"],
+      },
+      {
+        text: "White takes on b5, and Black has to recapture with the c pawn.",
+        fen: "rnbqkbnr/p3pppp/2p5/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 5",
+        moves: ["axb5"],
+      },
+      {
+        text: "And that is the point: the c6 pawn is no longer on c6, so the diagonal from h1 to a8 has opened.",
+        fen: "rnbqkbnr/p3pppp/2p5/1P6/2pP4/4P3/1P3PPP/RNBQKBNR b KQkq - 0 5",
+        moves: ["cxb5"],
+      },
+      {
+        text: "The queen comes to f3, and the rook on a8 is attacked with no good square to go to. The threat is to win it outright.",
+        fen: "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        moves: ["Qf3"],
+      },
+      {
+        text: "Black blocks the diagonal with the knight, which gives up a whole piece to save the rook.",
+        fen: "rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq - 1 6",
+        moves: ["Nc6"],
+      },
+      {
+        text: "The queen takes the knight with check, and Black has to block with the bishop, which finally lets the queen on d8 protect a8 again.",
+        fen: "r1bqkbnr/p3pppp/2n5/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq - 2 7",
+        moves: ["Qxc6+"],
+      },
+      {
+        text: "The bishop blocks and attacks the white queen. The rook is safe now, but Black has given a knight for nothing: this is what happens when you try to hold the c4 pawn in the Queen's Gambit.",
+        fen: "r1bqkbnr/p3pppp/2Q5/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq - 0 7",
+        moves: ["Bd7"],
+      },
     ],
     question: {
       "prompt": "In the Russian game, why is 4...Nxe4 a mistake?",
