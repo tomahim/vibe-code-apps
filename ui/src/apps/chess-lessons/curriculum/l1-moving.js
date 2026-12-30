@@ -268,10 +268,10 @@ export const howToMove = [
         show: "e4",
       },
       {
-        text: "Pawns capture one square diagonally forward, and only one square, even on their first move.",
-        pieces: { d4: "P", c5: "p", e5: "p" },
-        show: "d4",
-        note: "The pawn on d4 can take either black pawn, but it cannot move forward.",
+        text: "Pawns capture one square diagonally forward, and only one square, even on their first move. Nothing can stand in the way of that: a piece on either diagonal is fair game.",
+        pieces: { e4: "P", d5: "n", f5: "r" },
+        show: "e4",
+        note: "The pawn on e4 can take either piece, but it cannot move forward.",
       },
       {
         text: "How many of these white pawns can move? The one on f2 is blocked straight away; the one on d2 can go one square but not two.",
