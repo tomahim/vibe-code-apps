@@ -154,9 +154,14 @@ export const openingPrinciples = [
         moves: ["Bc4"],
       },
       {
-        text: "Nd7 and Ne7 follow, and Black's pieces end up in each other's way: neither bishop can move. Ng5 joins the attack on f7, and f6 turns a bad position into a lost one.",
-        fen: "rnbqkbnr/ppppppp1/7p/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        text: "That is the rim. Black's knight on a6 controls four squares and not one of them is in the center.",
+        fen: "rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1",
         moves: ["Na6"],
+      },
+      {
+        text: "Black tries a third square, Nd7. Nc3, Ne7: now the knights stand in each other's way and neither bishop can move. Ng5 joins the bishop on the f7 pawn, and f6 turns a bad position into a lost one.",
+        fen: "rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+        moves: ["Nd7", "Nc3", "Ne7", "Ng5", "f6"],
       },
       {
         text: "Bxf7 is checkmate: the king cannot take the bishop because the knight on g5 protects it, and Black's own pieces block every escape.",
