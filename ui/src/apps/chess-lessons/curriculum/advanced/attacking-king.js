@@ -594,11 +594,11 @@ const topic = {
       steps: [
         {
           text: "Defending is a skill worth having on its own: it saves lost games and it wins games when the attack turns out to be unsound. The habit that matters most is to keep looking for resources even when the position looks resignable. Here Black is in trouble: the pawn on h2 is one step from promoting, but the king on g8 is trapped on the back rank, and White is about to mate on it.",
-          fen: "6k1/8/5KP1/5P2/8/8/6rp/R7 w - - 0 1",
+          fen: "6k1/8/5KP1/5P2/8/7R/6rp/8 w - - 0 1",
         },
         {
-          text: "Any rook move to the third rank threatens mate on the eighth, and White picks a3. The mate looks unavoidable: the king has no flight squares, because the white king covers f7 and g7 and the pawn on g6 covers h7.",
-          fen: "6k1/8/5KP1/5P2/8/8/6rp/R7 w - - 0 1",
+          text: "The rook is already on the third rank, but on h3 it does nothing: the king can simply take it. So White swings it to the other end of the rank, a3. Now the mate is unavoidable: the king has no flight squares, because the white king covers f7 and g7 and the pawn on g6 covers h7.",
+          fen: "6k1/8/5KP1/5P2/8/7R/6rp/8 w - - 0 1",
           moves: ["Ra3"],
         },
         {
