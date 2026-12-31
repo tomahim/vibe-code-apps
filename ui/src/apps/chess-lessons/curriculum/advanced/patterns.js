@@ -146,52 +146,52 @@ const topic = {
         },
         {
           text: "Now the other side of the argument: pawns fighting pieces. Labourdonnais, playing black, has three passed pawns planted in White's position, on d3, e4 and f2. White has a queen and two rooks, and none of it helps.",
-          fen: "2b2r1k/2P3pp/8/p7/1Q2p3/2Rpq3/PP3pPP/5R1K b - - 0 1",
+          fen: "3b1r1k/3P2pp/8/p7/2Q1p3/2Rpq3/PP3pPP/5R1K b - - 0 1",
           highlight: ["d3", "e4", "f2"],
         },
         {
           text: "The move that breaks White's position is Qe1: the queen drops in behind the f2 pawn and dares White to take her.",
-          fen: "2b2r1k/2P3pp/8/p7/1Q2p3/2Rpq3/PP3pPP/5R1K b - - 0 1",
+          fen: "3b1r1k/3P2pp/8/p7/2Q1p3/2Rpq3/PP3pPP/5R1K b - - 0 1",
           moves: ["Qe1"],
         },
         {
           text: "Taking the queen loses on the spot: the f2 pawn promotes with check and the white king does not survive. So McDonnell plays Rc1, hitting the queen along the first rank.",
-          fen: "2b2r1k/2P3pp/8/p7/1Q2p3/2Rp4/PP3pPP/4qR1K w - - 1 2",
+          fen: "3b1r1k/3P2pp/8/p7/2Q1p3/2Rp4/PP3pPP/4qR1K w - - 1 2",
           moves: ["Rc1"],
         },
         {
           text: "Black simply supports her with d2. Now two pawns hold the queen on e1, both of them one square from promoting, and the queen is untouchable.",
-          fen: "2b2r1k/2P3pp/8/p7/1Q2p3/3p4/PP3pPP/2R1qR1K b - - 2 2",
+          fen: "3b1r1k/3P2pp/8/p7/2Q1p3/3p4/PP3pPP/2R1qR1K b - - 2 2",
           moves: ["d2"],
         },
         {
           text: "White tries to create counterplay with Qc5, attacking the rook on f8.",
-          fen: "2b2r1k/2P3pp/8/p7/1Q2p3/8/PP1p1pPP/2R1qR1K w - - 0 3",
+          fen: "3b1r1k/3P2pp/8/p7/2Q1p3/8/PP1p1pPP/2R1qR1K w - - 0 3",
           moves: ["Qc5"],
         },
         {
           text: "Black ignores it and moves the rook out of the way to g8.",
-          fen: "2b2r1k/2P3pp/8/p1Q5/4p3/8/PP1p1pPP/2R1qR1K b - - 1 3",
+          fen: "3b1r1k/3P2pp/8/p1Q5/4p3/8/PP1p1pPP/2R1qR1K b - - 1 3",
           moves: ["Rg8"],
         },
         {
           text: "White brings the other rook across to d1, and Black marches another pawn: e3.",
-          fen: "2b3rk/2P3pp/8/p1Q5/4p3/8/PP1p1pPP/2R1qR1K w - - 2 4",
+          fen: "3b2rk/3P2pp/8/p1Q5/4p3/8/PP1p1pPP/2R1qR1K w - - 2 4",
           moves: ["Rd1", "e3"],
         },
         {
           text: "Qc3, and Black's pawns simply overwhelm the defence.",
-          fen: "2b3rk/2P3pp/8/p1Q5/8/4p3/PP1p1pPP/3RqR1K w - - 0 5",
+          fen: "3b2rk/3P2pp/8/p1Q5/8/4p3/PP1p1pPP/3RqR1K w - - 0 5",
           moves: ["Qc3"],
         },
         {
           text: "The queen goes: Qxd1. White takes back with Rxd1, and e2.",
-          fen: "2b3rk/2P3pp/8/p7/8/2Q1p3/PP1p1pPP/3RqR1K b - - 1 5",
+          fen: "3b2rk/3P2pp/8/p7/8/2Q1p3/PP1p1pPP/3RqR1K b - - 1 5",
           moves: ["Qxd1", "Rxd1", "e2"],
         },
         {
           text: "White resigned. A queen and two rooks could not handle three pawns: the pawns are stronger than the pieces that were supposed to be worth more than them.",
-          fen: "2b3rk/2P3pp/8/p7/8/2Q5/PP1pppPP/3R3K w - - 0 7",
+          fen: "3b2rk/3P2pp/8/p7/8/2Q5/PP1pppPP/3R3K w - - 0 7",
         },
         {
           text: "The last example is the Halloween Gambit in the Four Knights. White plays Nxe5, giving up a whole piece for a pawn centre and a lead in development. This is the position after the sacrifice, with Black to move.",
