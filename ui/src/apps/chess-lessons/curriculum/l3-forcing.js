@@ -130,7 +130,7 @@ export const forcingMoves = [
       },
       {
         text: "Not every queen sacrifice is brilliancy. Sometimes the queen goes to force a draw by stalemate, and that is just as good a move.",
-        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/K6R w - - 0 1",
       },
     ],
     question: {
@@ -151,16 +151,16 @@ export const forcingMoves = [
     steps: [
       {
         text: "When you are losing, look for the draw. A perpetual check is the most common rescue: the queen checks from squares the king cannot escape.",
-        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/K6R w - - 0 1",
       },
       {
         text: "Rh8+ sacrifices the rook to drag the king out, and the queen starts checking.",
-        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/7R w - - 0 1",
+        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/K6R w - - 0 1",
         moves: ["Rh8+"],
       },
       {
         text: "Kxh8, Qh5+ and the king has no way to hide: Kg8, Qe8+, Kh7, Qh5+ and the game is drawn.",
-        fen: "7k/6p1/r1p5/7Q/1p6/qPp5/P1P5/8 b - - 0 1",
+        fen: "7k/6p1/r1p5/7Q/1p6/qPp5/P1P5/K7 b - - 0 1",
       },
       {
         text: "A skewer can also save the game: Bd5+ hits the king and the pawn that was about to promote, and the bishop takes it next move.",
