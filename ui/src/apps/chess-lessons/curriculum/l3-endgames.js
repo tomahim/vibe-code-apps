@@ -36,14 +36,11 @@ export const understandingEndgames = [
       },
     ],
     question: {
-          "prompt": "What makes a pawn passed?",
-          "options": [
-                "No enemy pawn is in front of it or able to catch it",
-                "It has reached the sixth rank",
-                "It is protected by another pawn"
-          ],
+          "prompt": "Which of White's pawns is passed?",
+          "fen": "7k/8/5p2/1P3P2/8/8/8/7K w - - 0 1",
+          "options": ["The pawn on b5", "The pawn on f5", "Neither of them"],
           "answer_index": 0,
-          "explain": "Passed means the road to promotion is clear of enemy pawns, now and later."
+          "explain": "The pawn on f5 is blocked by the pawn on f6, so it is going nowhere. The pawn on b5 has nothing in front of it and no enemy pawn can catch it from the side, so b5 is the passed pawn."
     },
   },
   {
