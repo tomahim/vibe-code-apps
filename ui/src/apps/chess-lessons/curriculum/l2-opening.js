@@ -225,10 +225,12 @@ export const openingPrinciples = [
       },
     ],
     question: {
-      prompt: "Why castle early?",
-      options: ["The king gets safe and the rook comes into the game", "It wins a pawn", "It attacks the enemy queen"],
+      prompt: "White to move. The queen on g2 is hitting h3. How does White get the king to safety and cover the rook on h1 in one move?",
+      fen: "r3r1k1/pp3ppp/2pb1n2/3p4/3P4/1B2B2P/PPPQ1Pq1/R3K2R w KQ - 0 1",
+      turn: "w",
+      options: ["O-O-O", "Kd1", "Rf1"],
       answer_index: 0,
-      explain: "One move does two jobs: the king goes behind pawns and a rook reaches the center.",
+      explain: "Castling queenside does both jobs at once: the king goes behind the pawns on c1 and the rook on h1 is no longer hanging, because the king is not on e1 any more.",
     },
   },
   {

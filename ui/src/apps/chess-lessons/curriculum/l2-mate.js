@@ -172,10 +172,12 @@ export const findingCheckmate = [
       },
     ],
     question: {
-      prompt: "After castling, what should you keep watching?",
-      options: ["The squares around your king, and which pawn can open a line", "Only your own attack", "The opponent's clock"],
+      prompt: "White to move. Black's queen and knight are aimed at h2. How does White stop the mate?",
+      fen: "4r1k1/5ppp/1p6/1P2p3/P3P1nq/3B4/4QPPP/5RK1 w - - 0 1",
+      turn: "w",
+      options: ["h3", "Qxg4", "Rd1"],
       answer_index: 0,
-      explain: "Most mates come from a file or diagonal opened near the king, often by a pawn capture.",
+      explain: "h3 takes the h2 square away from the queen and the knight and attacks the knight at the same time. Grabbing the knight with Qxg4 walks into the mate.",
     },
   },
   {
