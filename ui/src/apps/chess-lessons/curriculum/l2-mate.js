@@ -167,7 +167,7 @@ export const findingCheckmate = [
       },
       {
         text: "And sometimes you must move a pawn in front of the king to keep him safe: here ...Qxh2 is threatened, and h3 blocks the queen and the knight, and attacks the knight.",
-        fen: "4r1k1/5ppp/1p6/1P2p3/P3P1nq/3B4/4QPPP/5R2 w - - 0 1",
+        fen: "4r1k1/5ppp/1p6/1P2p3/P3P1nq/3B4/4QPPP/5RK1 w - - 0 1",
         moves: ["h3"],
       },
     ],

@@ -205,17 +205,17 @@ export const openingPrinciples = [
       },
       {
         text: "The king cannot step off the file because the bishop covers the escape square. Blocking with the bishop only loses it, and Qe7 runs into Rxe7+.",
-        fen: "r2qk2r/2pp1ppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2QR3 b kq - 1 12",
+        fen: "r2qk2r/2pp1ppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2QR1K1 b kq - 1 12",
         moves: ["Qe7"],
       },
       {
         text: "Rxe7+ wins the queen: two attackers, one defender. Black cannot recapture and cannot castle out of check.",
-        fen: "r3k2r/2ppqppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2QR3 w kq - 0 12",
+        fen: "r3k2r/2ppqppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2QR1K1 w kq - 0 12",
         moves: ["Rxe7+"],
       },
       {
         text: "There was something even stronger. Qe2+ first, and after Qe7 comes Qxe7 checkmate: the queen takes the queen, gives check, and the bishop protects her.",
-        fen: "r2qk2r/2pp1ppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2Q1R2 w kq - 0 1",
+        fen: "r2qk2r/2pp1ppp/1pb4n/8/p2P4/B1P2N2/P1P2PPP/R2Q1RK1 w kq - 0 1",
         moves: ["Qe2+"],
       },
       {
