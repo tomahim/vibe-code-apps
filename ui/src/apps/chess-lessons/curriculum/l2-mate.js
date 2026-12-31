@@ -84,10 +84,12 @@ export const findingCheckmate = [
       },
     ],
     question: {
-      prompt: "How do you defend against a back rank mate?",
-      options: ["Push a pawn to make an escape square for the king", "Trade rooks", "Bring the king forward"],
+      prompt: "White would like to take the pawn on b6. What should he play instead?",
+      fen: "3r2k1/5pp1/1p2b2p/8/8/P4N2/5PPP/1R4K1 w - - 0 1",
+      turn: "w",
+      options: ["h3", "Rxb6", "g3"],
       answer_index: 0,
-      explain: "h3 (or g3 in some positions) gives the king a square, so a check on the back rank is no longer mate.",
+      explain: "h3 gives the king a flight square on h2 without weakening anything. Taking on b6 leaves the back rank bare and loses to ...Rd1+, and g3 opens a window but weakens the light squares, so ...Bh3 shuts it again.",
     },
   },
   {
