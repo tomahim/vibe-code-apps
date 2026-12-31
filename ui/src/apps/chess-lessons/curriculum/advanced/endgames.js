@@ -147,14 +147,13 @@ const topic = {
         }
       ],
       "question": {
-        "prompt": "What is the point of putting the rook on the fourth rank in the Lucena position?",
-        "options": [
-          "It shields the white king from the checks once the king leaves the pawn",
-          "It attacks the black king from behind",
-          "It stops the black rook from reaching the eighth rank"
-        ],
+        "prompt": "White to move. What is the key Lucena move that builds a bridge for the pawn?",
+        "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 2 2",
+        "turn": "w",
+        "options": ["Rf4", "Rf2", "Ke8"],
         "answer_index": 0,
-        "explain": "The rook on the fourth rank is the bridge: the king walks out from in front of the pawn, the black rook checks from behind, and the white rook steps between them on the fourth rank. With the king shielded and the pawn guarded, the pawn promotes."
+        "explain": "Rf4 is the bridge. When the king steps to d5 the rook can go to d4 and block the checks, so the pawn on d7 walks home."
+
       }
     },
     {
