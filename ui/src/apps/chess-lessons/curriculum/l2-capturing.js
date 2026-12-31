@@ -73,12 +73,12 @@ export const capturingPieces = [
       },
       {
         text: "It works both ways. Here Black notices two loose white pieces, the rook on d2 and the knight on a3, and one move attacks both.",
-        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/NP6/1P6/P2R1PPP/1B3RK1 b - - 0 1",
+        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/2P5/NP6/P2R1PPP/1B3RK1 b - - 0 1",
         show: "d2",
       },
       {
         text: "Qa5 hits the rook and the knight at once, and it looks like Black has won one of them. But White's queen already covers a5, so the black queen is the one hanging.",
-        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/NP6/1P6/P2R1PPP/1B3RK1 b - - 0 1",
+        fen: "2rq1rk1/bp2npp1/p2pp2p/7Q/2P5/NP6/P2R1PPP/1B3RK1 b - - 0 1",
         moves: ["Qa5", "Qxa5"],
       },
       {

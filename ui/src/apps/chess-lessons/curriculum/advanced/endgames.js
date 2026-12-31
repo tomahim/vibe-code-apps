@@ -326,11 +326,11 @@ const topic = {
         },
         {
           "text": "Checking was the mistake. The right defence is the one already learned: the rook on the third rank, here g6, where it guards the squares in front of the white king and waits for the pawn.",
-          "fen": "2k5/7R/8/2PK4/6r1/8/8/8 w - - 0 1"
+          "fen": "2k5/7R/6r1/2P5/1K6/8/8/8 w - - 0 1"
         },
         {
           "text": "The pawn eventually goes to c6, level with the rook, and only then does the rook leave the rank for the first rank. From there it checks the white king, the king has nowhere to hide in front of the pawn, and the game is drawn.",
-          "fen": "2k5/7R/2P5/1K6/6r1/8/8/8 b - - 0 1",
+          "fen": "2k5/7R/6r1/2P5/1K6/8/8/8 b - - 0 1",
           "moves": [
             "Rg1"
           ]
