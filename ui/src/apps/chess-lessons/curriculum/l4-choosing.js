@@ -728,18 +728,18 @@ export const choosingTheBestMove = [
     "steps": [
       {
         "text": "This is a game from the course author's own tournament: he is seventeen, rated 1791, against a 2394 who was the top seed. White has an isolated queen's pawn, which means two things at once: a target in the endgame, and open files and active pieces now. The whole game is about which of those two wins, and about not letting the rating play the moves.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1"
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1"
       },
       {
         "text": "Black starts on the pawn's blockade square. Nb6 hits the bishop on c4, which is the piece helping to hold d4 together.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6"
         ]
       },
       {
         "text": "The bishop steps back to d3, where it still points at the kingside.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3"
@@ -747,7 +747,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Nfd5 is the textbook plan against an isolated pawn: block the square in front of it, and start trading pieces. The knight also eyes the bishop on e3.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -756,7 +756,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "So the bishops come off. Bxe7 Qxe7, and Black is one trade closer to the ending he wants, where the d4 pawn is simply weak.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -767,7 +767,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "But the pawn is not weak yet. Rfe1 puts the rook on the semi-open e-file, where it looks straight through to the black queen on e7, and White's pieces are all working.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -779,7 +779,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black plays a normal-looking move with f5. It is the kind of move a much higher-rated player makes that looks scary: the pawns are coming, the king is going to be attacked. It threatens nothing yet. The e6 pawn is now backward, on an open file, with only pieces to defend it, and f5 has taken the pawn off the a2-g8 diagonal, which is where the black king lives.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -792,7 +792,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "The moment to notice is this one: the position, not the rating. Qb3 puts the queen on that same a2-g8 diagonal, pointing at the king, and adds a second attacker to the d5 knight.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -806,7 +806,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black sees it and moves the queen off the e-file with Qf6, because the e6 pawn was pinned and Nxd5 was in the air: after Nxd5 Nxd5 Qxd5 exd5 Rxe7, White wins a piece.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -821,7 +821,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "White keeps going at the knight. Nxd5, and Black recaptures with the knight rather than the pawn, because opening the e-file would hand White the attack as well.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -838,7 +838,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Bc4 adds another attacker to d5.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -856,7 +856,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black defends with Rd8, and White adds more pressure with Re5, which also clears the way for the other rook to come to e1.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -876,7 +876,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black has to move the knight, and Nc7 is the only safe square. Rae1 brings the last piece into the game: every white piece is developed and the e6 pawn is under real pressure.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -898,7 +898,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black defends the weak pawn again with Re8. The risky move has left Black passive, defending a pawn that cannot move.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -921,7 +921,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Now the technique. White would love to play d5 at once, but there is no hurry, and a strong position is easier to win when it stays simple. Black's only active idea is b5, so White stops it first with a4.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -945,7 +945,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black plays b5 anyway. Taking with the bishop would run into Rb8, pinning it to the queen, so White takes with the pawn: axb5, Rb8.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -972,7 +972,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "With b5 under control the pawn advance comes: d5, and Black cannot take it without opening the e-file. Bb7 finally develops the bishop, too late.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -1001,7 +1001,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "The pawn marches: d6, Nd5, d7, Re7. The isolated pawn has become a passed pawn, and it is pushing Black's pieces around instead of the other way.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -1034,7 +1034,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "And here is the hardest moment of the game: White is winning, which is exactly when it is easy to relax. The combination is Bxd5, and after Black recaptures, Qxd5 is a queen sacrifice. After exd5 and Rxe7, the e-file belongs to the rooks and the d7 pawn is one square from promoting.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -1071,7 +1071,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Black plays Qd6 and White checks with Re8+.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
@@ -1110,7 +1110,7 @@ export const choosingTheBestMove = [
       },
       {
         "text": "Kf7, and the last piece joins in: Ng5+, Kf6, and R1e6+ forks the king and the queen. After Qxe6 Nxe6 White is completely winning, and the d7 pawn decides it. The lesson is not the combination, it is what came before every move of it: stop, look at the position, and do not let the opponent's rating or your own nerves choose the move.",
-        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1R2 b - - 0 1",
+        "fen": "r1bq1rk1/pp1nbppp/4pn2/6B1/2BP4/2N2N2/PP3PPP/R2Q1RK1 b - - 0 1",
         "moves": [
           "Nb6",
           "Bd3",
