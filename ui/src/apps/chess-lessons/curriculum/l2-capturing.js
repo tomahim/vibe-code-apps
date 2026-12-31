@@ -92,10 +92,12 @@ export const capturingPieces = [
       },
     ],
     question: {
-      prompt: "What is a hanging piece?",
-      options: ["An attacked piece that nothing defends", "A piece on the edge of the board", "A piece that has not moved"],
+      prompt: "White to move. Which piece is going spare, and how does White take it?",
+      fen: "r3nrk1/p3qp1p/1p4p1/2p1P3/2P1QP2/1P1B4/P5PP/4RRK1 w - - 0 1",
+      turn: "w",
+      options: ["Qxa8", "Qh7+", "Qe2"],
       answer_index: 0,
-      explain: "Free material: attacked, and defended by nothing.",
+      explain: "The rook on a8 is the only black piece nothing defends, and White's queen reaches it down the a-file diagonal. Qh7+ loses the queen to Kxh7, and Qe2 just retreats.",
     },
   },
   {
