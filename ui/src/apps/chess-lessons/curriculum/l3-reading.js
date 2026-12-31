@@ -112,11 +112,11 @@ export const readingTheBoard = [
     steps: [
       {
         text: "Open positions have few pawns in the center, so the files and diagonals are clear. Bishops are the stars there: they can cross the board in one move.",
-        fen: "5r2/pbq3pp/1pnbrn2/8/8/1P1Q1NN1/PBBR1PPP/5RK1 w - - 0 1",
+        fen: "5rk1/pbq2ppp/1pnbrn2/8/8/1P1Q1NN1/PBBR1PPP/5RK1 w - - 0 1",
       },
       {
         text: "In open positions you attack down the open lines. Here the dark-squared bishop takes on f6: the diagonal is clear because there are no pawns to block it.",
-        fen: "5r2/pbq3pp/1pnbrn2/8/8/1P1Q1NN1/PBBR1PPP/5RK1 w - - 0 1",
+        fen: "5rk1/pbq2ppp/1pnbrn2/8/8/1P1Q1NN1/PBBR1PPP/5RK1 w - - 0 1",
         moves: ["Bxf6"],
       },
       {
