@@ -341,21 +341,21 @@ export const choosingTheBestMove = [
       steps: [
       {
         text: "Black is cramped here and there is no tactic to find, which is exactly when a plan is needed. The way to find one is to look for the piece doing the least. The knights are working, the bishop on d6 is well placed, and the bishop on e8 does nothing at all: it is not defending anything and it is in the way of the rooks.",
-        fen: "2r1brk1/pp1nq1pp/2pb1n2/3p1p2/8/1P2PNP1/PB1NQBP1/R3R1K1 b - - 0 1",
+        fen: "2r1brk1/pp1nq1pp/2pb1n2/3p1p2/3P4/1P2PNP1/PB1NQBPP/R3R1K1 b - - 0 1",
       },
       {
         text: "So it goes to h5. From there it pins the knight on f3 to the queen on e2, it lets the rooks look at each other, and it leaves the e8 square free for a rook on the half-open e-file. The worst piece has become a good one.",
-        fen: "2r1brk1/pp1nq1pp/2pb1n2/3p1p2/8/1P2PNP1/PB1NQBP1/R3R1K1 b - - 0 1",
+        fen: "2r1brk1/pp1nq1pp/2pb1n2/3p1p2/3P4/1P2PNP1/PB1NQBPP/R3R1K1 b - - 0 1",
         moves: ["Bh5"],
       },
       {
         text: "White centralises the queen, which unpins the knight and hits the pawn on f5.",
-        fen: "2r2rk1/pp1nq1pp/2pb1n2/3p1p1b/8/1P2PNP1/PB1NQBP1/R3R1K1 w - - 1 2",
+        fen: "2r2rk1/pp1nq1pp/2pb1n2/3p1p1b/3P4/1P2PNP1/PB1NQBPP/R3R1K1 w - - 1 2",
         moves: ["Qd3"],
       },
       {
         text: "The knight goes to e4, in the middle of the board. It blocks the queen's aim at f5, it cannot be pushed away easily, and f6 is now free for another piece. Two small improving moves, and the cramped side has a comfortable game: that is what positional play looks like.",
-        fen: "2r2rk1/pp1nq1pp/2pb1n2/3p1p1b/8/1P1QPNP1/PB1N1BP1/R3R1K1 b - - 2 2",
+        fen: "2r2rk1/pp1nq1pp/2pb1n2/3p1p1b/3P4/1P1QPNP1/PB1N1BPP/R3R1K1 b - - 2 2",
         moves: ["Ne4"],
       },
         {
