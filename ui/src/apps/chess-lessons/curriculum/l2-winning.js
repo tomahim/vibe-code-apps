@@ -103,10 +103,12 @@ export const winningTheGame = [
       },
     ],
     question: {
-      prompt: "Why can't the king take the checking queen in these mates?",
-      options: ["Because another white piece protects her", "Because queens cannot be captured", "Because the king is too far away"],
+      prompt: "White to move. Play the assisted checkmate: the knight on e7 does the protecting.",
+      fen: "7k/1r1r2pp/8/3Q4/8/8/8/6K1 w - - 0 1",
+      turn: "w",
+      options: ["Qg8#", "Qxd7", "Qg5"],
       answer_index: 0,
-      explain: "A king may never move onto an attacked square, so a protected checking piece cannot be taken.",
+      explain: "Qg8 is mate because the knight on e7 covers the queen: the king cannot take her, and g7 and h7 are blocked by his own pawns.",
     },
   },
   {
@@ -141,10 +143,12 @@ export const winningTheGame = [
       },
     ],
     question: {
-      prompt: "What must you avoid when mating with the queen?",
-      options: ["Stalemate: no check and no legal move", "Trading queens", "Moving your own king"],
+      prompt: "White to move. The kings are close, so the mate is there. Play it.",
+      fen: "8/k7/2K5/1Q6/8/8/8/8 w - - 0 1",
+      turn: "w",
+      options: ["Qb7#", "Qb6", "Qa5"],
       answer_index: 0,
-      explain: "A queen can take every square without giving check. If the king is not in check and has no move, it is a draw.",
+      explain: "Qb7 is mate: the white king on c6 protects the queen and covers b6 and b7, so the black king on a7 has nowhere to go. Qb6 is the stalemate trap instead, no check and no move.",
     },
   },
   {
