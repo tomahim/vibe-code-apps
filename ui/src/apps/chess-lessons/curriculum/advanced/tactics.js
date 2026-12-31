@@ -331,11 +331,7 @@ const topic = {
           ]
         },
         {
-          "text": "Taking with the queen is Black's best try. Giving the queen for the rook is better than being mated.",
-          "fen": "2r1r2k/pb3p1Q/1p5p/6P1/7q/1P6/P4P2/1B3RK1 b - - 1 2"
-        },
-        {
-          "text": "The pawn takes back. White has traded a rook for a queen, and the attack on a king with no defenders left is worth more than the material.",
+          "text": "Black can also step the king aside instead of giving up the queen. That loses her anyway: the rook that was blocking her simply takes her.",
           "fen": "2r1r2k/pb3pp1/1p5R/6P1/7q/1P1Q4/P4P2/1B3RK1 b - - 1 1",
           "moves": [
             "Kg8"
