@@ -498,16 +498,41 @@ export const keyOpenings = [
       { text: "Black grabs a third pawn, which is exactly what the gambit invites.", fen: "rnbqkbnr/pppp1ppp/8/8/2B1P3/2p5/PP3PPP/RNBQK1NR b KQkq - 1 4", moves: ["cxb2"] },
       { text: "White recaptures, and the bishops on b2 and c4 both point at the black king. Black is three pawns up and completely undeveloped, and White has every piece ready to attack. This is the position gambit players are looking for.", fen: "rnbqkbnr/pppp1ppp/8/8/2B1P3/8/Pp3PPP/RNBQK1NR w KQkq - 0 5", moves: ["Bxb2"] },
       { text: "The correct way for Black to give material back: return a pawn to get pieces out and close the diagonals.", fen: "rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5", moves: ["d5"] },
+      { text: "White takes, because a bishop on d5 in the middle of the board is exactly what the gambit player wants.", fen: "rnbqkbnr/ppp2ppp/8/3p4/2B1P3/8/PB3PPP/RN1QK1NR w KQkq d6 0 6", moves: ["Bxd5"] },
+      { text: "The knight comes out and hits the bishop: Black's first piece is developed, and the bishop has to move again.", fen: "rnbqkbnr/ppp2ppp/8/3B4/4P3/8/PB3PPP/RN1QK1NR b KQkq - 0 6", moves: ["Nf6"] },
+      { text: "Now the deflection. The black king is doing two jobs at once, guarding f7 and standing in front of the queen on d8, and the bishop can use that.", fen: "rnbqkb1r/ppp2ppp/5n2/3B4/4P3/8/PB3PPP/RN1QK1NR w KQkq - 1 7", moves: ["Bxf7+"] },
+      { text: "The king has to take, since nothing else gets out of check.", fen: "rnbqkb1r/ppp2Bpp/5n2/8/4P3/8/PB3PPP/RN1QK1NR b KQkq - 0 7", moves: ["Kxf7"] },
+      { text: "And the queen goes to the other bishop's line. Black has lost a queen for a bishop, which looks like the end of the game.", fen: "rnbq1b1r/ppp2kpp/5n2/8/4P3/8/PB3PPP/RN1QK1NR w KQ - 0 8", moves: ["Qxd8"] },
+      { text: "It is not. The white queen has landed on d8 in line with the bishop on f8 and the rook on h8, and the bishop can step aside with check. The check and the attack on the queen are the same move.", fen: "rnbQ1b1r/ppp2kpp/5n2/8/4P3/8/PB3PPP/RN2K1NR b KQ - 0 8", moves: ["Bb4+"] },
+      { text: "White blocks with the queen, which is the best White has: the queen leaves the rook's line and picks up a bishop on the way out.", fen: "rnbQ3r/ppp2kpp/5n2/8/1b2P3/8/PB3PPP/RN2K1NR w KQ - 1 9", moves: ["Qd2"] },
+      { text: "The bishop takes the queen anyway.", fen: "rnb4r/ppp2kpp/5n2/8/1b2P3/8/PB1Q1PPP/RN2K1NR b KQ - 2 9", moves: ["Bxd2+"] },
+      { text: "The knight recaptures.", fen: "rnb4r/ppp2kpp/5n2/8/4P3/8/PB1b1PPP/RN2K1NR w KQ - 0 10", moves: ["Nxd2"] },
+      { text: "And the rook comes to e8. Both queens are gone, the material is level, and the wild part of the game is over. This is what a gambit looks like when the defence holds.", fen: "rnb4r/ppp2kpp/5n2/8/4P3/8/PB1N1PPP/R3K1NR b KQ - 0 10", moves: ["Re8"] },
+      { text: "Not every gambit belongs to White. In the Budapest Gambit, Black gives up a pawn on move two to open lines for the queen and the dark-squared bishop and to hit White's centre.", fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" },
+      { text: "White takes the centre.", fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", moves: ["d4"] },
+      { text: "Black develops first.", fen: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1", moves: ["Nf6"] },
+      { text: "White builds the big pawn centre.", fen: "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2", moves: ["c4"] },
+      { text: "The gambit: the e-pawn is offered to blow the centre open.", fen: "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2", moves: ["e5"] },
+      { text: "The critical test is to take the pawn and hit the knight at the same time.", fen: "rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3", moves: ["dxe5"] },
+      { text: "Black starts on the e5 pawn. The point of the gambit is activity and pressure, not the pawn itself.", fen: "rnbqkb1r/pppp1ppp/5n2/4P3/2P5/8/PP2PPPP/RNBQKBNR b KQkq - 0 3", moves: ["Ng4"] },
+      { text: "White props the pawn up with the bishop.", fen: "rnbqkb1r/pppp1ppp/8/4P3/2P3n1/8/PP2PPPP/RNBQKBNR w KQkq - 1 4", moves: ["Bf4"] },
+      { text: "A second attacker arrives.", fen: "rnbqkb1r/pppp1ppp/8/4P3/2P2Bn1/8/PP2PPPP/RN1QKBNR b KQkq - 2 4", moves: ["Nc6"] },
+      { text: "White defends the pawn again and finishes developing.", fen: "r1bqkb1r/pppp1ppp/2n5/4P3/2P2Bn1/8/PP2PPPP/RN1QKBNR w KQkq - 3 5", moves: ["Nf3"] },
+      { text: "A check on the b4-e1 diagonal. White can block with either knight.", fen: "r1bqkb1r/pppp1ppp/2n5/4P3/2P2Bn1/5N2/PP2PPPP/RN1QKB1R b KQkq - 4 5", moves: ["Bb4+"] },
+      { text: "White picks the solid block and keeps the pawns together.", fen: "r1bqk2r/pppp1ppp/2n5/4P3/1bP2Bn1/5N2/PP2PPPP/RN1QKB1R w KQkq - 5 6", moves: ["Nbd2"] },
+      { text: "The queen joins in: it lines up on the e-file behind the white king and adds a third attacker to e5.", fen: "r1bqk2r/pppp1ppp/2n5/4P3/1bP2Bn1/5N2/PP1NPPPP/R2QKB1R b KQkq - 6 6", moves: ["Qe7"] },
+      { text: "White wants the knight on d2 unpinned, so a pawn comes to a3 and hits the bishop.", fen: "r1b1k2r/ppppqppp/2n5/4P3/1bP2Bn1/5N2/PP1NPPPP/R2QKB1R w KQkq - 7 7", moves: ["a3"] },
+      { text: "Black ignores the threat completely. The knight takes the e5 pawn and the white king is suddenly short of squares.", fen: "r1b1k2r/ppppqppp/2n5/4P3/1bP2Bn1/P4N2/1P1NPPPP/R2QKB1R b KQkq - 0 7", moves: ["Ngxe5"] },
+      { text: "White takes the bishop, and that loses on the spot. White was still fine after taking the knight and playing e3, but grabbing the bishop is fatal.", fen: "r1b1k2r/ppppqppp/2n5/4n3/1bP2B2/P4N2/1P1NPPPP/R2QKB1R w KQkq - 0 8", moves: ["axb4"] },
+      { text: "Mate. The pawn on e2 is pinned by the queen, every square round the king is covered, and the knight on d3 cannot be taken by anything. A gambit wins by force against a greedy defender.", fen: "r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8", moves: ["Nd3#"] },
     ],
     question: {
-      "prompt": "In the Danish Gambit, what should Black do after winning the pawns?",
-      "options": [
-        "Give one back with d5 to develop and close the diagonals",
-        "Defend all three pawns",
-        "Castle queenside"
-      ],
+      "prompt": "Black to move. White has just taken the queen on d8. How does Black get a queen back?",
+      "fen": "rnbQ1b1r/ppp2kpp/5n2/8/4P3/8/PB3PPP/RN2K1NR b KQ - 0 8",
+      "turn": "b",
+      "options": ["Bb4+", "Nxe4", "Bd6"],
       "answer_index": 0,
-      "explain": "Three pawns are worthless if every white piece is out and the bishops fire at the king. Returning a pawn for development is the way to survive."
+      "explain": "Bb4+ checks the king and moves the f8 bishop out of the way, so the rook on h8 attacks the white queen down the eighth rank. White has to answer the check first, and the queen is lost anyway."
     },
   },
   {
@@ -764,14 +789,12 @@ export const keyOpenings = [
       },
     ],
     question: {
-      "prompt": "In the Russian game, why is 4...Nxe4 a mistake?",
-      "options": [
-        "The e-file is open, so Qe2 wins the knight",
-        "It loses the right to castle",
-        "It allows Nxf7"
-      ],
+      "prompt": "White to move. Black has just recaptured on b5 with the c-pawn. How does White punish Black for holding on to the c4 pawn?",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "turn": "w",
+      "options": ["Qf3", "Qd3", "Bd3"],
       "answer_index": 0,
-      "explain": "Copying the opponent's moves is not a plan. 4...d6 first is the main line, and after the knight retreats Black recaptures on e4 with a solid game."
+      "explain": "The c6 pawn has left, so the h1-a8 diagonal is open and Qf3 hits the rook on a8. Black's only way to save it is to give up a knight with Nc6, so White wins a whole piece."
     },
   },
 ];
