@@ -245,14 +245,12 @@ export const understandingEndgames = [
       },
     ],
     question: {
-          "prompt": "How do you use the rule of the square?",
-          "options": [
-                "Draw the square from the pawn to its promotion square; if the king can step inside, it catches the pawn",
-                "Count the moves one by one",
-                "Compare the number of pawns each side has"
-          ],
+          "prompt": "Black to move. Can the king catch the pawn, and with which move?",
+          "fen": "8/8/8/8/P7/5k2/8/6K1 b - - 0 1",
+          "turn": "b",
+          "options": ["Ke4", "Kf4", "Kg3"],
           "answer_index": 0,
-          "explain": "It is a one-glance test. If the king is inside the square, the pawn is caught."
+          "explain": "Ke4 steps inside the square of the pawn - a4, a8, e8, e4 - so the king catches it: a5 Kd5, a6 Kc6, a7 Kb7. Any other king move stays outside the square and the pawn promotes."
     },
   },
   {
