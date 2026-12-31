@@ -362,14 +362,12 @@ export const winningWithTactics = [
       },
     ],
     question: {
-          "prompt": "What is deflection?",
-          "options": [
-                "Forcing a defending piece away from the square it protects",
-                "Trading a piece for a better one",
-                "Attacking two pieces at once"
-          ],
+          "prompt": "White to move. How does White deflect the black king away from the defence of the queen?",
+          "fen": "r7/p1Qqk1pp/4p3/1p6/8/P6P/1P4P1/5RK1 w - - 0 1",
+          "turn": "w",
+          "options": ["Rf7+", "Qxa7", "Re1+"],
           "answer_index": 0,
-          "explain": "The defender is not captured, it is lured away, and the piece behind it falls."
+          "explain": "The rook checks on f7, right next to the king and the queen. If the king takes it, Qxd7 wins the queen; if the king steps away, the rook takes the queen. The defender is lured away and the piece behind it falls."
     },
   },
   {
