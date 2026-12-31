@@ -576,37 +576,32 @@ const topic = {
           moves: ["Ke5"],
         },
         {
-          text: "One more, and this time White is the side that wants the distant opposition. The pawn is on c2 and the kings stand on b3 and b7 with three squares between them, so it is Black who has to give way first.",
-          fen: "8/1k6/8/8/8/1K6/2P5/8 b - - 0 1",
+          text: "One more, and this time White is the side pressing. The pawn is on c2 and the kings are far apart on a2 and b7, so White can walk the king up without ever letting the black king get in front of the pawn.",
+          fen: "8/1k6/8/8/8/8/K1P5/8 w - - 0 1",
         },
         {
-          text: "Black keeps the king in front of the pawn and steps down to b6.",
-          fen: "8/1k6/8/8/8/1K6/2P5/8 b - - 0 1",
-          moves: ["Kb6"],
+          text: "White steps to b3, closing in on the squares in front of the pawn.",
+          fen: "8/1k6/8/8/8/8/K1P5/8 w - - 0 1",
+          moves: ["Kb3"],
         },
         {
-          text: "White answers Kb4 and now holds the opposition himself: Black is the one who must move.",
-          fen: "8/8/1k6/8/8/1K6/2P5/8 w - - 1 2",
-          moves: ["Kb4"],
-        },
-        {
-          text: "Black sidesteps to c6, still in front of the pawn.",
-          fen: "8/8/1k6/8/1K6/8/2P5/8 b - - 2 2",
-          moves: ["Kc6"],
-        },
-        {
-          text: "White follows to c4. The white king is now two ranks in front of the pawn, which is exactly where it wants to be.",
-          fen: "8/8/2k5/8/1K6/8/2P5/8 w - - 3 3",
-          moves: ["Kc4"],
-        },
-        {
-          text: "Black steps back to c7, waiting for the chance to take the opposition again.",
-          fen: "8/8/2k5/8/2K5/8/2P5/8 b - - 4 3",
+          text: "Black shadows the white king on c7, but shadowing is all it can do: the white king still reaches the square in front of the pawn first.",
+          fen: "8/1k6/8/8/8/1K6/2P5/8 b - - 1 1",
           moves: ["Kc7"],
         },
         {
-          text: "This is the point of being two ranks in front. When Black takes the opposition, White pushes the pawn with c3, keeps the opposition, and the black king has to give way again. The pawn walks up the board behind its king.",
-          fen: "8/2k5/8/8/2K5/8/2P5/8 w - - 5 4",
+          text: "White steps up to c4, two ranks in front of the pawn, which is exactly where the king wants to be.",
+          fen: "8/2k5/8/8/8/1K6/2P5/8 w - - 2 2",
+          moves: ["Kc4"],
+        },
+        {
+          text: "Black comes back to c6 to stay in touch, but the white king has already arrived.",
+          fen: "8/2k5/8/8/2K5/8/2P5/8 b - - 3 2",
+          moves: ["Kc6"],
+        },
+        {
+          text: "This is the point of being two ranks in front. White pushes the pawn with c3, keeps the opposition, and the black king has to give way again. The pawn walks up the board behind its king.",
+          fen: "8/8/2k5/8/2K5/8/2P5/8 w - - 4 3",
           moves: ["c3"],
         },
         {
