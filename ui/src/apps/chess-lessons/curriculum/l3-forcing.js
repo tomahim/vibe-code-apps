@@ -64,16 +64,33 @@ export const forcingMoves = [
         fen: "2krr3/pp1n1ppp/2p1pn2/8/5B2/2PB1Q1P/PPP2PP1/3RR1K1 w - - 0 1",
         moves: ["Qxc6+"],
       },
+      {
+        text: "The video's last combination. The d-file is wide open, so White's queen and the black queen are looking at each other, but the black king on e8 is guarding d8. Break the guard and the queen falls.",
+        fen: "r1bqkb1r/1pp1nppp/p7/4p3/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      },
+      {
+        text: "Bxf7+ is the deflection. The bishop gives itself up to drag the king off d8.",
+        fen: "r1bqkb1r/1pp1nppp/p7/4p3/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 1",
+        moves: ["Bxf7+"],
+      },
+      {
+        text: "The king has to take, and the guard on d8 is gone.",
+        fen: "r1bqkb1r/1pp1nBpp/p7/4p3/4P3/2N5/PPP2PPP/R1BQ1RK1 b - - 0 1",
+        moves: ["Kxf7"],
+      },
+      {
+        text: "Qxd8, and Black has given a queen for a bishop. That is the whole combination: two forcing moves and the queen is won.",
+        fen: "r1bq1b1r/1pp1nkpp/p7/4p3/4P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 2",
+        moves: ["Qxd8"],
+      },
     ],
     question: {
-          "prompt": "What is a combination?",
-          "options": [
-                "A chain of forcing moves with a known end",
-                "Any two-move plan",
-                "A trade of pieces"
-          ],
+          "prompt": "White to move. The d-file is open but the black king is guarding d8. How does White win the queen?",
+          "fen": "r1bqkb1r/1pp1nppp/p7/4p3/2B1P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "turn": "w",
+          "options": ["Bxf7+", "Bg5", "Re1"],
           "answer_index": 0,
-          "explain": "Every move in the chain forces the reply, so you can calculate it to the end."
+          "explain": "Bxf7+ drags the king off d8: the king has to take the bishop, and then Qxd8 wins the queen. Two forcing moves, and the whole line is checked to the end, which is what makes it a combination."
     },
   },
   {
