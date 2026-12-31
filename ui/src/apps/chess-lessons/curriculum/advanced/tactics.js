@@ -193,10 +193,13 @@ const topic = {
         },
       ],
       question: {
-        prompt: "What is a clearance sacrifice?",
-        options: ["Giving up material to open a line or a square for your own pieces","Trading a rook for a knight","Sacrificing a pawn to win a pawn back"],
+        prompt: "White to move. How does White clear the e5 square for the bishop?",
+        fen: "2r2r1k/pb5p/1p3qp1/4R2n/3P4/1B4B1/P1Q2PPP/3R2K1 w - - 0 1",
+        turn: "w",
+        options: ["Rxh5", "Re8", "Qxg6"],
         answer_index: 0,
-        explain: "The point is the space you open, not the material you give. Tal's Bh8 and Réti's Be8 clear a line, and Rxh5 clears the e5 square for the bishop.",
+        explain: "Rxh5 wins the knight and empties e5, so the bishop lands there and pins the black queen to the king. The threat cannot be met.",
+
       },
     },
     {
@@ -699,14 +702,13 @@ const topic = {
         }
       ],
       "question": {
-        "prompt": "When is a rook the right piece to promote to?",
-        "options": [
-          "When a queen would leave the enemy king with no legal move, so the game is drawn",
-          "When the rook attacks more squares than the queen",
-          "Only when the promotion square is attacked"
-        ],
+        "prompt": "White to move. How does White win?",
+        "fen": "2R5/8/8/8/r7/8/2K5/k7 w - - 1 3",
+        "turn": "w",
+        "options": ["Kb3", "Rc4", "Ra8"],
         "answer_index": 0,
-        "explain": "A queen covers more squares than a rook, and sometimes one of those squares is the only one the enemy king could still move to. Take that square away and the position is stalemate; leave it open with a rook and the king has to move, which is enough to win."
+        "explain": "Kb3 steps off the c-file, so the rook threatens mate on c1 and the black rook on a4 is attacked in the same move. Black cannot answer both."
+
       }
     },
   ],

@@ -155,14 +155,12 @@ export const understandingEndgames = [
       },
     ],
     question: {
-          "prompt": "What is the point of the g6 breakthrough?",
-          "options": [
-                "It forces a pawn trade that creates a passed pawn",
-                "It wins a pawn immediately",
-                "It gives the king a square"
-          ],
+          "prompt": "White to move. How does White force the breakthrough on the kingside?",
+          "fen": "8/k4p2/5pp1/7P/8/8/K7/8 w - - 0 1",
+          "turn": "w",
+          "options": ["h6", "hxg6", "Kb3"],
           "answer_index": 0,
-          "explain": "Every capture opens a file, and one of White's pawns gets a clear road."
+          "explain": "h6 attacks the g6 pawn, and if Black takes it with gxh6 the f6 pawn is left without a partner, so f6 goes next and the white pawns run. Taking on g6 first gets nowhere.",
     },
   },
   {
