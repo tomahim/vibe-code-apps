@@ -28,16 +28,27 @@ export const forcingMoves = [
         text: "And a powerful move can simply gain time: develop with a threat, and the opponent spends a move answering instead of developing.",
         fen: "r1b2rk1/p1ppqppp/1pnb1n2/8/2BPP3/2P2N2/PP3PPP/RNBQR1K1 w - - 0 1",
       },
+      {
+        text: "The video's last example. Black has just retreated the queen to f6, which costs a move. White can develop and hit the queen in the same move, and the queen has to move again.",
+        fen: "r1b1kb1r/ppp1nppp/2n2qp1/4p3/2B1P3/2NP1N1P/PPP2PP1/R1BQK2R w KQkq - 0 1",
+      },
+      {
+        text: "Bg5 does both jobs: the dark-squared bishop comes out and the queen is under attack.",
+        fen: "r1b1kb1r/ppp1nppp/2n2qp1/4p3/2B1P3/2NP1N1P/PPP2PP1/R1BQK2R w KQkq - 0 1",
+        moves: ["Bg5"],
+      },
+      {
+        text: "The queen has to move a second time, and Black falls further behind in development. That is what a powerful move buys: tempo, not material.",
+        fen: "r1b1kb1r/ppp1nppp/2n2qp1/4p1B1/2B1P3/2NP1N1P/PPP2PP1/R2QK2R b KQkq - 1 1",
+      },
     ],
     question: {
-          "prompt": "What makes a move powerful?",
-          "options": [
-                "The opponent has to answer it, so you gain time",
-                "It wins material immediately",
-                "It is played with the queen"
-          ],
+          "prompt": "White to move. Black's queen has just come to f6, costing a move. How does White gain another tempo and develop at the same time?",
+          "fen": "r1b1kb1r/ppp1nppp/2n2qp1/4p3/2B1P3/2NP1N1P/PPP2PP1/R1BQK2R w KQkq - 0 1",
+          "turn": "w",
+          "options": ["Bg5", "Be3", "Qe2"],
           "answer_index": 0,
-          "explain": "Force first. Every move your opponent must answer is a move they cannot use for their own plan."
+          "explain": "Bg5 brings the dark-squared bishop out and attacks the queen in the same move, so the queen has to move a second time and Black falls further behind in development."
     },
   },
   {
