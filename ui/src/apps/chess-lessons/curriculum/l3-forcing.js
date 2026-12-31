@@ -167,16 +167,28 @@ export const forcingMoves = [
         fen: "8/8/8/8/8/1kb5/p5B1/6K1 w - - 0 1",
         moves: ["Bd5+"],
       },
+      {
+        text: "The video's last rescue. Black is a whole queen down and White is ready to mate, but the black king in the corner is nearly smothered by its own pieces, and that is the resource.",
+        fen: "6qk/3K4/8/8/5Q2/P2P4/5P2/8 b - - 0 1",
+      },
+      {
+        text: "Qf7+ puts the queen where it attacks the white king and the white queen at the same time.",
+        fen: "6qk/3K4/8/8/5Q2/P2P4/5P2/8 b - - 0 1",
+        moves: ["Qf7+"],
+      },
+      {
+        text: "If White takes her, Black has no legal move at all and it is stalemate, a draw. If White does not, the black queen takes the white one and Black is winning. Either way the loss is gone.",
+        fen: "7k/3K1q2/8/8/5Q2/P2P4/5P2/8 w - - 1 2",
+        moves: ["Qxf7"],
+      },
     ],
     question: {
-          "prompt": "What is a perpetual check?",
-          "options": [
-                "Checking forever so the opponent cannot escape the draw",
-                "A check that wins the queen",
-                "A checkmate in one"
-          ],
+          "prompt": "Black to move. A queen down and about to be mated, how does Black save the game?",
+          "fen": "6qk/3K4/8/8/5Q2/P2P4/5P2/8 b - - 0 1",
+          "turn": "b",
+          "options": ["Qf7+", "Qf8", "Qg7"],
           "answer_index": 0,
-          "explain": "If the checks never stop, the game is drawn by repetition, and a draw beats a loss."
+          "explain": "Qf7+ attacks the king and the queen together. Take her and Black is stalemated, with no legal move and no check; leave her and she takes the white queen."
     },
   },
 ];
