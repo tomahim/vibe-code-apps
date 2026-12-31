@@ -157,8 +157,8 @@ export const forcingMoves = [
         moves: ["Re8+"],
       },
       {
-        text: "Not every queen sacrifice is brilliancy. Sometimes the queen goes to force a draw by stalemate, and that is just as good a move.",
-        fen: "6k1/6p1/r1p5/8/1p6/qPp2Q2/P1P5/K6R w - - 0 1",
+        text: "A queen sacrifice does not have to end in mate. This is where one finished: White's h-pawns are doubled, the f-pawn is isolated, and after Nd2 White is a whole knight down with pawn weaknesses everywhere. A master like Marshall wins this without trouble.",
+        fen: "5rk1/pp4pp/4p3/2R5/8/7P/P1Pn1P1P/6K1 w - - 0 1",
       },
     ],
     question: {
