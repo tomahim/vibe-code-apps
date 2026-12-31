@@ -162,12 +162,12 @@ export const playingTheGame = [
       },
       {
         text: "Often the best answer is to take the piece that is giving check. Here White gives check with the queen on h8, and Black simply takes it.",
-        pieces: { a8: "q", f8: "k", f7: "p", g6: "n", h3: "Q", g3: "P", f2: "P", h2: "P" },
+        pieces: { a8: "q", f8: "k", f7: "p", g6: "n", h3: "Q", g3: "P", f2: "P", h2: "P", g1: "K" },
         moves: ["Qh8+"],
       },
       {
         text: "The knight takes the queen and the check is gone.",
-        pieces: { a8: "q", f8: "k", f7: "p", h8: "Q", g6: "n", g3: "P", f2: "P", h2: "P" },
+        pieces: { a8: "q", f8: "k", f7: "p", h8: "Q", g6: "n", g3: "P", f2: "P", h2: "P", g1: "K" },
         turn: "b",
         moves: ["Nxh8"],
       },
