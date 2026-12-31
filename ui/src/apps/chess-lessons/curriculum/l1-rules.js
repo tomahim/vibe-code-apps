@@ -330,7 +330,7 @@ export const playingTheGame = [
       },
       {
         text: "The simplest draw is agreement: one player offers, and the other accepts or declines. It usually happens when neither side can see a way to win, as here, where the pawns are jammed against each other and both kings are stuck behind them.",
-        fen: "8/8/6p1/k1p1pP1p/1pPpP2P/1P1P4/K7/8 w - - 0 1",
+        fen: "8/8/5p2/k1p1pPp1/1pPpP1P1/1P1P4/K7/8 w - - 0 1",
       },
       {
         text: "The same position three times is also a draw. Either player can claim it on their turn, and online it is usually called automatically. Shuffling a queen and king back and forth is how it happens.",
