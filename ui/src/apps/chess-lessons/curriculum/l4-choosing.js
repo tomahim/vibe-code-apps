@@ -438,14 +438,14 @@ export const choosingTheBestMove = [
       },
       {
         "text": "A different position, and the same question. Black's first instinct is to hit the bishop on c4 with the knight: Na5 attacks it, and if White takes, the pawns in front of the king come apart. It looks active, and it is the move most players make.",
-        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "fen": "r1b1r1k1/1pqpbppp/p1n1p3/2p1P3/2B2B2/P1PP1N2/1P2QPPP/3R1RK1 b - - 0 1",
         "moves": [
           "Na5"
         ]
       },
       {
         "text": "White simply steps the bishop back to a2, where it is still a good piece: it looks down the a2-g8 diagonal, and once the d3 pawn moves it will point at the black king along b1-h7. The knight, though, has left c6, where it controlled the centre, and landed on the rim with half the squares it had a move ago and nothing to do. One move turned a good piece into a bad one.",
-        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "fen": "r1b1r1k1/1pqpbppp/p1n1p3/2p1P3/2B2B2/P1PP1N2/1P2QPPP/3R1RK1 b - - 0 1",
         "moves": [
           "Na5",
           "Ba2"
@@ -453,14 +453,14 @@ export const choosingTheBestMove = [
       },
       {
         "text": "So what should Black have played? Look for the piece that is doing nothing, and here it is the bishop on c8, which has not moved all game. The move is b5: it attacks the bishop and gains a tempo, it takes queenside space, and it opens b7 for that bishop.",
-        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "fen": "r1b1r1k1/1pqpbppp/p1n1p3/2p1P3/2B2B2/P1PP1N2/1P2QPPP/3R1RK1 b - - 0 1",
         "moves": [
           "b5"
         ]
       },
       {
         "text": "After the bishop steps back to a2, Black plays Bb7. Now the bishop sits on the long h1-a8 diagonal, one of the best pieces on the board, and the rooks are connected. Nothing was won and nothing was lost, but Black's worst piece became a good one, and the whole position is easier to play.",
-        "fen": "r1b1r1k1/1pq1bppp/p1n1p3/3pP3/2B2B2/P2PP1N1/1P2QPPP/3R1RK1 b - - 0 1",
+        "fen": "r1b1r1k1/1pqpbppp/p1n1p3/2p1P3/2B2B2/P1PP1N2/1P2QPPP/3R1RK1 b - - 0 1",
         "moves": [
           "b5",
           "Ba2",
