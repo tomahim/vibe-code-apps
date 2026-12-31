@@ -120,12 +120,12 @@ export const readingTheBoard = [
         moves: ["Bxf6"],
       },
       {
-        text: "Closed positions have the pawns locked together. Knights become the strong pieces, because they can jump over the wall, and the game becomes slow manoeuvring.",
-        fen: "6k1/5pbp/2p3p1/2p5/4P3/2P2PP1/2BP2KP/8 w - - 0 1",
+        text: "Closed positions have the pawns locked together: here the chains meet on both wings and in the centre, and nothing can cross. Knights become the strong pieces, because they can jump over the wall, and the game becomes slow manoeuvring.",
+        fen: "r3qrk1/3n2b1/3p4/p1pPp1p1/P3Pp1p/2P2P1P/2QNB1P1/1R3RK1 w - - 0 1",
       },
       {
         text: "Semi-open is in between: one or two files are open and the rest is locked. You have to stay flexible, ready to open the position or keep it closed.",
-        fen: "r1bq1rk1/p1p1p1pp/np1pPp2/3P1P2/2P3PQ/1PN1N2P/P5R1/6RK w - - 0 1",
+        fen: "2r2rk1/pb1n1pbp/1p1q2p1/2pp4/3P4/P1PB1N2/1P1N1PPP/R2QR1K1 w - - 0 1",
       },
     ],
     question: {
